@@ -1,18 +1,24 @@
 # Procsigma
 
-An open, differentiable process simulator where every number carries its uncertainty and its source.
+The open process simulator you can trust for uncertainty: every number carries an error bar
+that has been checked against measured data, and a record of where it came from.
 
-Procsigma does the standard work of a sequential-modular simulator like Aspen Plus (property methods,
-flash, unit operations, recycle convergence) and adds what those tools lack:
+Procsigma is not a free Aspen Plus, and does not try to match its breadth. Commercial
+simulators give one number per property and no way to know how wrong it might be. Procsigma
+aims at the research use that needs that answer:
 
-- **Uncertainty and provenance on every number.** Each property is tagged measured, correlated,
-  fitted, predicted or assumed, with a standard uncertainty that flows through to the final results.
-- **ML-filled property data.** Where measured data is missing, thermodynamically consistent ML models
-  predict it, and say how confident they are.
-- **A differentiable core in JAX.** The same unit equations are solved unit by unit (robust, easy to
-  debug) or all at once (fast optimization), with exact gradients.
-- **Physics has the final say.** Every result, including anything an AI suggests, must pass mass and
-  energy balance, Gibbs-Duhem and phase stability checks.
+- **Error bars checked against reality.** Parameters are fitted to open measured data with their
+  covariance, and the remaining model error is calibrated on studies held out from the fit, so
+  roughly 95 % of new measurements should fall within 2 sigma. That claim is tested, not assumed.
+- **Provenance on every number.** Each value is tagged measured, correlated, fitted, predicted or
+  assumed, with its reference, and every result reports which inputs drive its uncertainty.
+- **A differentiable core in JAX.** Solvers end in one implicit Newton step, so every result has
+  exact derivatives with respect to every parameter: for uncertainty now, for optimization later.
+- **Physics has the final say.** Results must pass balance, equilibrium and stability checks,
+  including anything an ML model or AI assistant suggests later.
+
+Standard simulator features (more property methods, reactors, recycles, units of measure) grow
+over the years, benchmarked in the open against Aspen Plus and DWSIM.
 
 > **Status: experimental (early phase 1).** Nothing here is ready for real use. The property
 > engine's first slice works (pure-component data, Peng-Robinson, NRTL, bubble/dew/flash, a
@@ -75,9 +81,19 @@ Where the sigmas come from:
   (`scripts/fit_ethanol_water_nrtl.py`). Bubble-T RMSE drops from 0.49 K (ChemSep) to 0.35 K.
   **What the data says about our uncertainties:** the studies disagree with each other by more
   than their typical stated precision (reduced chi-square 8.8), and only 65 to 78 % of measured
-  points fall within 2 sigma of our predictions where 95 % should. The current sigmas are too
-  small. Calibrating them against held-out studies is the next step.
-- **Critical constants**: still documented defaults per source table (`DEFAULT_REL_SIGMA`).
+  points fall within 2 sigma of our predictions where 95 % should. The fit's covariance
+  alone is too small.
+- **Model error, calibrated on held-out studies**: `procsigma.calibrate.loso_calibrate` refits with
+  one study left out at a time and sizes a Gibbs-Duhem-consistent model-error term
+  (g^E/RT = delta x1 x2) so the held-out residuals match their predicted sigma. For ethanol-water,
+  sigma_delta = 0.11. Within-2-sigma coverage of held-out measurements goes from 58 % to 94 %,
+  and in a nested check (calibrate on four studies, score the fifth) it is 93 % (T 94 %, y 91 %).
+  `procsigma.data.ethanol_water_calibrated()` loads this parameter set.
+- **Heat of vaporization**: like vapor pressure, sigma from RMS deviation against CoolProp
+  reference EOS (water 0.5 %, ethanol 3.7 % over 267 to 489 K; nearer 1 % around its boiling
+  point, so this is conservative for B1).
+- **Critical constants and ideal-gas Cp**: still documented defaults (`DEFAULT_REL_SIGMA`,
+  `CP_REL_SIGMA`).
 
 Every reference says which of these applies.
 
@@ -92,14 +108,15 @@ NRTL excess enthalpy. Every output carries uncertainty through the same implicit
 
 Benchmark B1 (ethanol-water, 30 stages) runs end to end: `python benchmarks/run.py b1`.
 
-| Output | Procsigma |
-| --- | --- |
-| Distillate ethanol | 0.845 ± 0.015 |
-| Bottoms ethanol | 0.0079 ± 0.0018 |
-| Condenser duty | 479 ± 8 kW |
-| Reboiler duty | 489 ± 8 kW |
+| Output | ChemSep parameters, default sigmas | Calibrated to measured data |
+| --- | --- | --- |
+| Distillate ethanol | 0.845 ± 0.015 | 0.861 ± 0.028 |
+| Bottoms ethanol | 0.0079 ± 0.0018 | 0.0060 ± 0.0035 |
+| Condenser duty | 479 ± 15 kW | 479 ± 15 kW |
+| Reboiler duty | 489 ± 15 kW | 491 ± 15 kW |
 
-The linear sigmas agree with a 200-sample Monte Carlo within 5 %. The Aspen Plus and DWSIM
+The first column is for the solver test against Aspen with shared parameters; the second is the
+honest answer. Linear sigmas agree with a 200-sample Monte Carlo within 5 %. The Aspen Plus and DWSIM
 reference runs are still to come, so B1 is not yet a comparison.
 
 ## Benchmarks

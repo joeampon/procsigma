@@ -39,9 +39,19 @@ BIP_REL_SIGMA = 0.05  # on NRTL b_ij
 ALPHA_SIGMA = 0.02  # absolute, on NRTL alpha_ij
 KIJ_SIGMA = 0.01  # absolute, on PR k_ij
 CP_REL_SIGMA = 0.01  # ideal-gas heat capacity
-HVAP_REL_SIGMA = 0.02  # enthalpy of vaporization
 # A DIPPR-101 fit used outside its temperature range is no longer a validated correlation.
 EXTRAP_REL_SIGMA = 0.05
+
+
+def _discrepancy_ln_gamma(delta, x):
+    """Activity coefficients of the model-error term g^E/RT = delta * sum_{i<j} x_i x_j.
+
+    It vanishes for pure components and obeys Gibbs-Duhem, so adding it keeps the model
+    thermodynamically consistent. delta has mean 0; its sigma, calibrated on studies held
+    out from the fit, stands for what the activity model and its data cannot explain."""
+    s = jnp.sum(x)
+    pair = 0.5 * (s**2 - jnp.sum(x**2))
+    return delta * ((s - x) - pair)
 
 
 def _sym(m):
@@ -124,9 +134,12 @@ class PropertyPackage:
         p.set("cp_f", [Value(1.0, CP_REL_SIGMA, Source.CORRELATED,
                              "ideal-gas Cp multiplier: Poling polynomial via chemicals (default sigma)")
                        for _ in components])
-        p.set("dhvap_f", [Value(1.0, HVAP_REL_SIGMA, Source.CORRELATED,
-                                "Hvap multiplier: Perry's DIPPR-106 via chemicals (default sigma)")
-                          for _ in components])
+        p.set("dhvap_f", [Value(1.0, c.hvap_value_source[0], Source.CORRELATED,
+                                f"Hvap multiplier: Perry's DIPPR-106 via chemicals "
+                                f"({c.hvap_value_source[1]})")
+                          for c in components])
+        p.set("gE_delta", [Value(0.0, 0.0, Source.MEASURED,
+                                 "activity model error term (not calibrated: sigma 0)")])
         return p
 
     @classmethod
@@ -201,8 +214,10 @@ class PropertyPackage:
     def ln_gamma(self, theta, T, x):
         if self.method == "nrtl":
             alpha = _sym(theta["nrtl_alpha"])
-            return nrtl.ln_gamma(T, x, theta["nrtl_a"], theta["nrtl_b"], alpha)
-        return jnp.zeros_like(x)
+            lng = nrtl.ln_gamma(T, x, theta["nrtl_a"], theta["nrtl_b"], alpha)
+        else:
+            lng = jnp.zeros_like(x)
+        return lng + _discrepancy_ln_gamma(theta["gE_delta"][0], x)
 
     def _ln_K(self, theta, T, P, x, y):
         if self.method == "pr":

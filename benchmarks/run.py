@@ -26,7 +26,7 @@ def _est(e):
                                   "sigma": c.variance**0.5, "ref": c.ref} for c in e.top(3)]}
 
 
-def run_b1(spec):
+def run_b1(spec, calibrated=False):
     comps = spec["components"]
     feed = spec["feeds"]["F1"]
     c1 = spec["units"]["C1"]
@@ -34,7 +34,12 @@ def run_b1(spec):
     col = ColumnSpec(stages=c1["stages"], feed_stage=c1["feed_stage"],
                      pressure=c1["pressure_bar"] * 1e5, reflux_ratio=c1["reflux_ratio_molar"],
                      distillate=c1["distillate_kmol_h"], feed_flow=feed["flow_kmol_h"], feed_z=z)
-    pkg = PropertyPackage.nrtl(comps)
+    if calibrated:
+        from procsigma.data import ethanol_water_calibrated
+
+        pkg = ethanol_water_calibrated()
+    else:
+        pkg = PropertyPackage.nrtl(comps)
     t = time.time()
     r = distillation_column(pkg, col)
     return {
@@ -54,7 +59,9 @@ RUNNERS = {"b1": ("b1_ethanol_water_column.yaml", run_b1)}
 def main(bid):
     fname, runner = RUNNERS[bid]
     spec = yaml.safe_load((HERE / "specs" / fname).read_text())
-    results = runner(spec)
+    results = {"chemsep_defaults (shared parameters for the solver test)": runner(spec),
+               "calibrated (fitted to measured data, error bars checked on held-out studies)":
+                   runner(spec, calibrated=True)}
     out = {"benchmark": spec["id"], "procsigma": results,
            "compare": [dict(c, status="pending Aspen Plus and DWSIM reference runs")
                        for c in spec["compare"]]}

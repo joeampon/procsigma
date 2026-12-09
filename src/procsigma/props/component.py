@@ -40,8 +40,16 @@ _FALLBACK = (Source.ASSUMED, 0.05, 0.10, 0.20)
 # Relative standard uncertainty of a DIPPR-101 vapor pressure fit inside its range, used
 # when the compound has no reference EOS to check the fit against.
 PSAT_REL_SIGMA = 0.01
+HVAP_REL_SIGMA = 0.02  # DIPPR-106 heat of vaporization, when no reference EOS check exists
 
 _PSAT_SIGMA_FILE = Path(__file__).resolve().parents[1] / "data" / "psat_sigma.json"
+
+
+@lru_cache(maxsize=1)
+def hvap_sigma_table() -> dict:
+    """Per-compound DIPPR-106 sigma from deviations against CoolProp reference EOS
+    (see scripts/hvap_sigma_from_reference_eos.py). Keyed by CAS number."""
+    return json.loads((_PSAT_SIGMA_FILE.parent / "hvap_sigma.json").read_text())["compounds"]
 
 
 @lru_cache(maxsize=1)
@@ -113,6 +121,16 @@ class Component:
             hv_rng = (float(row["Tmin"]), float(row["Tmax"]))
         return cls(meta.common_name or name, cas, float(meta.MW), Tc, Pc, omega, coeffs, rng, ref,
                    cp, hv, hv_rng)
+
+    @property
+    def hvap_value_source(self) -> tuple[float, str]:
+        """Relative sigma of the DIPPR-106 heat of vaporization and where it comes from."""
+        checked = hvap_sigma_table().get(self.cas)
+        if checked is None:
+            return HVAP_REL_SIGMA, "default sigma"
+        lo, hi = checked["T_range"]
+        return checked["rel_sigma"], (f"sigma = RMS deviation from CoolProp {checked['fluid']} "
+                                      f"reference EOS, {lo:.0f} to {hi:.0f} K")
 
     @property
     def psat_value_source(self) -> tuple[Source, float, str, tuple[float, float] | None]:
