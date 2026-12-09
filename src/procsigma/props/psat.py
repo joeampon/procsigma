@@ -21,3 +21,21 @@ def lee_kesler(T, Tc, Pc, omega):
 def wilson_K(T, P, Tc, Pc, omega):
     """Wilson's K-value correlation, used for initial guesses."""
     return Pc / P * jnp.exp(5.373 * (1.0 + omega) * (1.0 - Tc / T))
+
+
+T_REF = 298.15  # K, enthalpy reference: ideal gas at T_REF has H = 0
+
+
+def cp_ig_integral(T, a0, a1, a2, a3, a4, R=8.314462618):
+    """Ideal-gas enthalpy change from T_REF to T [J/mol], Poling polynomial Cp/R."""
+
+    def F(t):
+        return a0 * t + a1 * t**2 / 2 + a2 * t**3 / 3 + a3 * t**4 / 4 + a4 * t**5 / 5
+
+    return R * (F(T) - F(T_REF))
+
+
+def dippr106(T, Tc, C1, C2, C3, C4):
+    """DIPPR equation 106 for enthalpy of vaporization [J/mol]; zero at and above Tc."""
+    Tr = jnp.minimum(T / Tc, 1.0 - 1e-12)
+    return C1 * (1.0 - Tr) ** (C2 + C3 * Tr + C4 * Tr**2)

@@ -75,6 +75,25 @@ Every reference says which of these applies.
 
 Units are SI throughout: K, Pa, mole fractions.
 
+## First unit operation: rigorous distillation column (experimental)
+
+`procsigma.units.distillation_column` solves the full MESH equations (RadFrac-style numbering,
+total condenser, kettle reboiler, reflux ratio and distillate specs) with Newton, after a
+bubble-point initialization. Liquid enthalpy is ideal gas minus DIPPR-106 heat of vaporization plus
+NRTL excess enthalpy. Every output carries uncertainty through the same implicit step.
+
+Benchmark B1 (ethanol-water, 30 stages) runs end to end: `python benchmarks/run.py b1`.
+
+| Output | Procsigma |
+| --- | --- |
+| Distillate ethanol | 0.845 ± 0.015 |
+| Bottoms ethanol | 0.0079 ± 0.0018 |
+| Condenser duty | 479 ± 8 kW |
+| Reboiler duty | 489 ± 8 kW |
+
+The linear sigmas agree with a 200-sample Monte Carlo within 5 %. The Aspen Plus and DWSIM
+reference runs are still to come, so B1 is not yet a comparison.
+
 ## Benchmarks
 
 See [`benchmarks/`](benchmarks). Five flowsheets are checked against Aspen Plus and DWSIM on every

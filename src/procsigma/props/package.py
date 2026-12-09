@@ -38,6 +38,8 @@ from procsigma.value import Source, Value
 BIP_REL_SIGMA = 0.05  # on NRTL b_ij
 ALPHA_SIGMA = 0.02  # absolute, on NRTL alpha_ij
 KIJ_SIGMA = 0.01  # absolute, on PR k_ij
+CP_REL_SIGMA = 0.01  # ideal-gas heat capacity
+HVAP_REL_SIGMA = 0.02  # enthalpy of vaporization
 # A DIPPR-101 fit used outside its temperature range is no longer a validated correlation.
 EXTRAP_REL_SIGMA = 0.05
 
@@ -91,6 +93,10 @@ class PropertyPackage:
         self._dippr = jnp.asarray(
             [c.psat_coeffs if c.psat_coeffs is not None else (0.0,) * 5 for c in self.components]
         ).T
+        self._cp = jnp.asarray([c.cp_ig if c.cp_ig is not None else (np.nan,) * 5
+                                for c in self.components]).T
+        self._hv = jnp.asarray([c.hvap106 if c.hvap106 is not None else (np.nan,) * 5
+                                for c in self.components]).T
         self.n = n
         self._model = _Compiled(self._ln_K, self._ln_phi)
 
@@ -115,6 +121,12 @@ class PropertyPackage:
             src, rel, why, _ = c.psat_value_source
             psat_f.append(Value(1.0, rel, src, f"Psat multiplier: {c.psat_ref} ({why})"))
         p.set("psat_f", psat_f)
+        p.set("cp_f", [Value(1.0, CP_REL_SIGMA, Source.CORRELATED,
+                             "ideal-gas Cp multiplier: Poling polynomial via chemicals (default sigma)")
+                       for _ in components])
+        p.set("dhvap_f", [Value(1.0, HVAP_REL_SIGMA, Source.CORRELATED,
+                                "Hvap multiplier: Perry's DIPPR-106 via chemicals (default sigma)")
+                          for _ in components])
         return p
 
     @classmethod
@@ -197,6 +209,33 @@ class PropertyPackage:
             args = (theta["Tc"], theta["Pc"], theta["omega"], _sym(theta["kij"]))
             return cubic.ln_phi(T, P, x, *args, "l") - cubic.ln_phi(T, P, y, *args, "v")
         return self.ln_gamma(theta, T, x) + jnp.log(self.psat(theta, T)) - jnp.log(P)
+
+    # ------------------------------------------------------------ enthalpy (gamma-phi)
+
+    def h_ig(self, theta, T):
+        """Pure-component ideal-gas enthalpies [J/mol], relative to ideal gas at 298.15 K."""
+        return theta["cp_f"] * psat.cp_ig_integral(T, *self._cp)
+
+    def h_vapor(self, theta, T, y):
+        """Molar enthalpy of the vapor [J/mol] (ideal gas)."""
+        self._need_enthalpy()
+        return y @ self.h_ig(theta, T)
+
+    def h_liquid(self, theta, T, x):
+        """Molar enthalpy of the liquid [J/mol]: ideal gas minus Hvap plus excess enthalpy,
+        h^E = -R T^2 sum x_i d ln(gamma_i)/dT."""
+        self._need_enthalpy()
+        hvap = theta["dhvap_f"] * psat.dippr106(T, *self._hv)
+        dlng_dT = jax.jacfwd(lambda t: self.ln_gamma(theta, t, x))(T)
+        hE = -cubic.R * T**2 * (x @ dlng_dT)
+        return x @ (self.h_ig(theta, T) - hvap) + hE
+
+    def _need_enthalpy(self):
+        if self.method == "pr":
+            raise NotImplementedError("enthalpy departure functions for Peng-Robinson come later")
+        missing = [c.name for c in self.components if c.cp_ig is None or c.hvap106 is None]
+        if missing:
+            raise LookupError(f"no ideal-gas Cp or Hvap correlation for {missing}")
 
     def _ln_phi(self, theta, T, P, comp, phase):
         """Log fugacity coefficients, with f_i = comp_i phi_i P in both phases."""

@@ -16,6 +16,8 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
+import numpy as np
+
 from procsigma.value import Source, Value
 
 # Source table -> (provenance, relative sigma for Tc, Pc, omega).
@@ -62,6 +64,9 @@ class Component:
     psat_coeffs: tuple[float, ...] | None  # DIPPR-101 C1..C5 (Pa, K), None if unavailable
     psat_range: tuple[float, float] | None  # K
     psat_ref: str
+    cp_ig: tuple[float, ...] | None = None  # Poling a0..a4, Cp/R polynomial in T
+    hvap106: tuple[float, ...] | None = None  # DIPPR-106: Tc, C1 [J/mol], C2, C3, C4
+    hvap_range: tuple[float, float] | None = None  # K
 
     @classmethod
     def from_name(cls, name: str) -> Component:
@@ -94,7 +99,20 @@ class Component:
             coeffs = tuple(float(row[f"C{i}"]) for i in range(1, 6))
             rng = (float(row["Tmin"]), float(row["Tmax"]))
             ref = "Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals"
-        return cls(meta.common_name or name, cas, float(meta.MW), Tc, Pc, omega, coeffs, rng, ref)
+        from chemicals import heat_capacity as hc
+        from chemicals import phase_change as pc
+
+        cp = hv = hv_rng = None
+        if cas in hc.Cp_data_Poling.index:
+            row = hc.Cp_data_Poling.loc[cas]
+            if all(np.isfinite(float(row[f"a{i}"])) for i in range(5)):
+                cp = tuple(float(row[f"a{i}"]) for i in range(5))
+        if cas in pc.phase_change_data_Perrys2_150.index:
+            row = pc.phase_change_data_Perrys2_150.loc[cas]
+            hv = (float(row["Tc"]),) + tuple(float(row[f"C{i}"]) for i in range(1, 5))
+            hv_rng = (float(row["Tmin"]), float(row["Tmax"]))
+        return cls(meta.common_name or name, cas, float(meta.MW), Tc, Pc, omega, coeffs, rng, ref,
+                   cp, hv, hv_rng)
 
     @property
     def psat_value_source(self) -> tuple[Source, float, str, tuple[float, float] | None]:
