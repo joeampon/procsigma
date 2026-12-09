@@ -11,7 +11,10 @@ later without changing any model code.
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
+from functools import lru_cache
+from pathlib import Path
 
 from procsigma.value import Source, Value
 
@@ -32,8 +35,18 @@ DEFAULT_REL_SIGMA: dict[str, tuple[Source, float, float, float]] = {
 }
 _FALLBACK = (Source.ASSUMED, 0.05, 0.10, 0.20)
 
-# Relative standard uncertainty of a DIPPR-101 vapor pressure fit inside its range.
+# Relative standard uncertainty of a DIPPR-101 vapor pressure fit inside its range, used
+# when the compound has no reference EOS to check the fit against.
 PSAT_REL_SIGMA = 0.01
+
+_PSAT_SIGMA_FILE = Path(__file__).resolve().parents[1] / "data" / "psat_sigma.json"
+
+
+@lru_cache(maxsize=1)
+def psat_sigma_table() -> dict:
+    """Per-compound DIPPR-101 sigma from deviations against CoolProp reference EOS
+    (see scripts/psat_sigma_from_reference_eos.py). Keyed by CAS number."""
+    return json.loads(_PSAT_SIGMA_FILE.read_text())["compounds"]
 
 
 @dataclass(frozen=True)
@@ -84,8 +97,14 @@ class Component:
         return cls(meta.common_name or name, cas, float(meta.MW), Tc, Pc, omega, coeffs, rng, ref)
 
     @property
-    def psat_value_source(self) -> tuple[Source, float]:
-        """Provenance and relative sigma of this compound's vapor pressure model."""
-        if self.psat_coeffs is not None:
-            return Source.CORRELATED, PSAT_REL_SIGMA
-        return Source.PREDICTED, 0.05
+    def psat_value_source(self) -> tuple[Source, float, str, tuple[float, float] | None]:
+        """Provenance, relative sigma, sigma's origin and the T range where it was checked."""
+        if self.psat_coeffs is None:
+            return Source.PREDICTED, 0.05, "default sigma", None
+        checked = psat_sigma_table().get(self.cas)
+        if checked is None:
+            return Source.CORRELATED, PSAT_REL_SIGMA, "default sigma", None
+        lo, hi = checked["T_range"]
+        why = (f"sigma = RMS deviation from CoolProp {checked['fluid']} reference EOS, "
+               f"{lo:.0f} to {hi:.0f} K")
+        return Source.CORRELATED, checked["rel_sigma"], why, (lo, hi)

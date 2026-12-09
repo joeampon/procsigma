@@ -21,7 +21,7 @@ import jax.numpy as jnp
 import numpy as np
 
 from procsigma.props import cubic, nrtl, psat
-from procsigma.props.component import Component
+from procsigma.props.component import PSAT_REL_SIGMA, Component
 from procsigma.props.equilibrium import (
     ConvergenceError,
     _Compiled,
@@ -112,8 +112,8 @@ class PropertyPackage:
         p.set("omega", [c.omega for c in components])
         psat_f = []
         for c in components:
-            src, rel = c.psat_value_source
-            psat_f.append(Value(1.0, rel, src, f"Psat multiplier: {c.psat_ref} (default sigma)"))
+            src, rel, why, _ = c.psat_value_source
+            psat_f.append(Value(1.0, rel, src, f"Psat multiplier: {c.psat_ref} ({why})"))
         p.set("psat_f", psat_f)
         return p
 
@@ -254,6 +254,14 @@ class PropertyPackage:
                 params.sigma["psat_f"][i] = max(params.sigma["psat_f"][i], EXTRAP_REL_SIGMA)
                 params.source["psat_f"][i] = max(params.source["psat_f"][i], int(Source.PREDICTED))
                 params.ref["psat_f"][i] = f"{params.ref['psat_f'][i]}; extrapolated"
+                continue
+            checked = c.psat_value_source[3]
+            if checked is not None and not checked[0] <= T <= checked[1]:
+                # Inside the fit's range but outside where its sigma was checked.
+                if params is self.params:
+                    params = copy.deepcopy(self.params)
+                params.sigma["psat_f"][i] = max(params.sigma["psat_f"][i], PSAT_REL_SIGMA)
+                params.ref["psat_f"][i] = f"{params.ref['psat_f'][i]}; outside checked range"
         return params, warnings
 
     # ------------------------------------------------------------ equilibrium
@@ -306,6 +314,23 @@ class PropertyPackage:
         result["checks"] = checks
         result["warnings"] = warnings
         return result
+
+    def _saturation_fn(self, kind, spec, fixed, comp):
+        """Solve once at the current parameters; return ``theta -> outputs`` that is
+        exact in value at those parameters and carries exact first derivatives."""
+        comp = self._composition(comp, "x" if kind == "bubble" else "y")
+        fixed = self._positive(fixed, "P" if spec == "T" else "T")
+        th0 = self.params.means()
+        if spec == "T":
+            s0 = self._T_guess(fixed, comp, kind)
+            K0 = self._wilson(s0, fixed)
+        else:
+            P0 = self._P_guess(fixed, comp, kind)
+            s0, K0 = np.log(P0), self._wilson(fixed, P0)
+        u = solve_saturation(self._model, th0, kind, spec, fixed, comp, s0, K0)
+        imp = self._model.implicit((kind, spec), _SAT_OUT[(kind, spec)])
+        cj, uj = jnp.asarray(comp), jnp.asarray(u)
+        return lambda theta: imp(theta, uj, fixed, cj)
 
     def bubble_T(self, P, x, uncertainty=True):
         """Bubble temperature [K] and vapor composition at pressure P [Pa]."""

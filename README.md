@@ -57,13 +57,21 @@ What is in it:
 - **Domain checks.** Feeds and conditions are validated. Outside a vapor pressure fit's
   temperature range the result is flagged, its sigma widened and its source set to PREDICTED.
 
-Not handled yet: liquid-liquid splits, enthalpy and energy balances, SRK, correlated parameters
-(every parameter is treated as independent).
+Not handled yet: liquid-liquid splits, enthalpy and energy balances, SRK. A fit treats the
+parameters it does not fit (vapor pressure, alpha) as exact.
 
-Where the sigmas come from today: `chemicals` and ChemSep do not publish uncertainties, so each
-source table gets a documented default (`DEFAULT_REL_SIGMA`, `PSAT_REL_SIGMA`, `BIP_REL_SIGMA`),
-and the reference says "default sigma". Replacing them with uncertainties regressed from measured
-data is the next step, together with ML-predicted parameters for pairs with no data.
+Where the sigmas come from:
+
+- **Vapor pressure**: for 64 compounds, the sigma of each DIPPR-101 fit is its RMS deviation from
+  the CoolProp reference equation of state between 1 kPa and 0.98 Tc (0.2 % floor), regenerated
+  by `scripts/psat_sigma_from_reference_eos.py`. Water comes out at 0.2 %, ethanol 0.43 %,
+  methanol 1.5 %. Other compounds keep a 1 % default.
+- **Binary parameters**: `procsigma.fit.fit_vle` regresses NRTL (or any) parameters to bubble-point
+  data and stores their full covariance, so correlated parameters such as b12 and b21 propagate
+  correctly. Until measured VLE data is wired in, ChemSep parameters keep default sigmas.
+- **Critical constants**: still documented defaults per source table (`DEFAULT_REL_SIGMA`).
+
+Every reference says which of these applies.
 
 Units are SI throughout: K, Pa, mole fractions.
 
