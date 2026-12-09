@@ -76,19 +76,26 @@ Where the sigmas come from:
   methanol 1.5 %. Other compounds keep a 1 % default.
 - **Binary parameters**: `procsigma.fit.fit_vle` regresses NRTL (or any) parameters to bubble-point
   data and stores their full covariance, so correlated parameters such as b12 and b21 propagate
-  correctly. For ethanol-water, 107 measured points from five published studies (NIST ThermoML,
-  cited in `data/vle/README.md`) give b12 = 148 ± 12 K, b21 = 549 ± 6 K, alpha = 0.65 ± 0.02
-  (`scripts/fit_ethanol_water_nrtl.py`). Bubble-T RMSE drops from 0.49 K (ChemSep) to 0.35 K.
-  **What the data says about our uncertainties:** the studies disagree with each other by more
-  than their typical stated precision (reduced chi-square 8.8), and only 65 to 78 % of measured
-  points fall within 2 sigma of our predictions where 95 % should. The fit's covariance
-  alone is too small.
+  correctly. `scripts/fit_binary.py <system>` runs the whole pipeline on measured data from the
+  NIST ThermoML archive (every study cited in `data/vle/README.md`).
 - **Model error, calibrated on held-out studies**: `procsigma.calibrate.loso_calibrate` refits with
   one study left out at a time and sizes a Gibbs-Duhem-consistent model-error term
-  (g^E/RT = delta x1 x2) so the held-out residuals match their predicted sigma. For ethanol-water,
-  sigma_delta = 0.11. Within-2-sigma coverage of held-out measurements goes from 58 % to 94 %,
-  and in a nested check (calibrate on four studies, score the fifth) it is 93 % (T 94 %, y 91 %).
-  `procsigma.data.ethanol_water_calibrated()` loads this parameter set.
+  (g^E/RT = delta x1 x2) so the held-out residuals match their predicted sigma. The nested check
+  then calibrates without each study and scores it (by default only the sigma_delta step is
+  nested; `--full-nested` redoes the refits too).
+
+  | System | Points / studies | Reduced chi-square | Bubble-T RMSE, ChemSep -> fit | Held-out 2-sigma coverage, fit only -> calibrated (nested) | sigma_delta |
+  | --- | --- | --- | --- | --- | --- |
+  | Ethanol-water | 214 / 12 | 20.3 | 0.64 K -> 0.50 K | 59 % -> 94 % (94 %) | 0.17 |
+  | Methanol-water | 71 / 5 | 14.1 | 0.48 K -> 0.45 K | 73 % -> 94 % (94 %) | 0.15 |
+
+  **What the data says about our uncertainties:** published studies disagree with each other by
+  far more than their typical stated precision, so a fit's covariance alone undercovers held-out
+  data badly. A single calibrated model-error term fixes the coverage in both systems, and its size
+  is similar (0.15 to 0.17). With 12 ethanol-water studies the best fit has alpha = 0.03 and large
+  b12, b21 (-1870 and 2760 K): the data cannot pin down NRTL's three parameters separately, and
+  these values should not be reused outside this temperature and pressure range.
+  `procsigma.data.calibrated("<system>")` loads each calibrated parameter set.
 - **Heat of vaporization**: like vapor pressure, sigma from RMS deviation against CoolProp
   reference EOS (water 0.5 %, ethanol 3.7 % over 267 to 489 K; nearer 1 % around its boiling
   point, so this is conservative for B1).
@@ -110,13 +117,16 @@ Benchmark B1 (ethanol-water, 30 stages) runs end to end: `python benchmarks/run.
 
 | Output | ChemSep parameters, default sigmas | Calibrated to measured data |
 | --- | --- | --- |
-| Distillate ethanol | 0.845 ± 0.015 | 0.861 ± 0.028 |
-| Bottoms ethanol | 0.0079 ± 0.0018 | 0.0060 ± 0.0035 |
-| Condenser duty | 479 ± 15 kW | 479 ± 15 kW |
-| Reboiler duty | 489 ± 15 kW | 491 ± 15 kW |
+| Distillate ethanol | 0.845 ± 0.015 | 0.850 ± 0.044 |
+| Bottoms ethanol | 0.0079 ± 0.0018 | 0.0074 ± 0.0055 |
+| Condenser duty | 479 ± 15 kW | 483 ± 15 kW |
+| Reboiler duty | 489 ± 15 kW | 498 ± 15 kW |
 
 The first column is for the solver test against Aspen with shared parameters; the second is the
-honest answer. Linear sigmas agree with a 200-sample Monte Carlo within 5 %. The Aspen Plus and DWSIM
+honest answer. For the calibrated column, the linear sigmas agree with a 200-sample Monte Carlo
+within 7 % (199 converged, 1 failed). The distillate distribution is skewed, though: the
+azeotrope caps it, so its Monte Carlo 95 % range is 0.747 to 0.909 and the mean is 0.838, not
+0.850. Read ±2 sigma on distillate purity as approximate. The Aspen Plus and DWSIM
 reference runs are still to come, so B1 is not yet a comparison.
 
 ## Benchmarks

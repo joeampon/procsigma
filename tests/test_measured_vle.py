@@ -1,4 +1,4 @@
-"""NRTL regressed to measured ethanol-water VLE from the ThermoML archive."""
+"""NRTL regressed to measured VLE from the ThermoML archive."""
 
 import hashlib
 
@@ -13,20 +13,28 @@ from procsigma.props import PropertyPackage
 pytest.importorskip("thermo")
 
 
-def test_dataset_is_the_published_one():
-    data = (HERE / "vle" / "ethanol_water_thermoml.csv").read_bytes()
-    want = "9141c4e4a6be2bce94cc136cdd17a8fb9772dd811e1b48952dccaa719c9ed75b"
-    assert hashlib.sha256(data).hexdigest() == want
-    pts = load_vle()
-    assert len(pts) == 107
-    assert len({p["doi"] for p in pts}) == 5
+# system: (SHA-256 of the CSV, binary points, studies), as listed in data/vle/README.md
+DATASETS = {
+    "ethanol_water": ("084b68990cc3716b77c1e18bb8f06b165a66558e32d7fb7569043fb6c794d1d5", 214, 12),
+    "methanol_water": ("64fb85a75bfbd24244054c5cc6c8f16002d0cf4c23d0794d18c57ef5462ca0e4", 71, 5),
+}
+FREE = [("nrtl_b", (0, 1)), ("nrtl_b", (1, 0)), ("nrtl_alpha", (0, 1))]
+
+
+@pytest.mark.parametrize("system", sorted(DATASETS))
+def test_dataset_is_the_published_one(system):
+    sha, n, k = DATASETS[system]
+    data = (HERE / "vle" / f"{system}_thermoml.csv").read_bytes()
+    assert hashlib.sha256(data).hexdigest() == sha
+    pts = load_vle(system)
+    assert len(pts) == n
+    assert len({p["doi"] for p in pts}) == k
 
 
 @pytest.fixture(scope="module")
 def fitted():
     pkg = PropertyPackage.nrtl(["ethanol", "water"])
-    free = [("nrtl_b", (0, 1)), ("nrtl_b", (1, 0)), ("nrtl_alpha", (0, 1))]
-    return pkg, fit_vle(pkg, load_vle(), free, ref="ThermoML: 5 studies, see data/vle/README.md")
+    return pkg, fit_vle(pkg, load_vle(), FREE, ref="ThermoML: 12 studies, see data/vle/README.md")
 
 
 def _rmse_T(pkg, pts):
@@ -46,10 +54,18 @@ def test_fit_to_measured_data(fitted):
     assert az.value == pytest.approx(351.3, abs=0.3)
 
 
-def test_fitted_parameters_file_is_current(fitted):
+@pytest.mark.parametrize("system", sorted(DATASETS))
+def test_fitted_parameters_file_is_current(system, request):
     import json
 
-    _, res = fitted
-    saved = json.loads((HERE / "nrtl_fits" / "ethanol_water.json").read_text())
+    from procsigma.data import SYSTEMS
+
+    if system == "ethanol_water":
+        _, res = request.getfixturevalue("fitted")
+    else:
+        res = fit_vle(PropertyPackage.nrtl(list(SYSTEMS[system])), load_vle(system), FREE)
+    saved = json.loads((HERE / "nrtl_fits" / f"{system}.json").read_text())
+    assert saved["n_points"] == DATASETS[system][1]
+    assert saved["n_studies"] == DATASETS[system][2]
     np.testing.assert_allclose(saved["values"], res.values, rtol=1e-6)
     np.testing.assert_allclose(saved["cov"], res.cov, rtol=1e-4)

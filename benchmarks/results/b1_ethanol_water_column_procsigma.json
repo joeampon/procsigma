@@ -1132,12 +1132,12 @@
     "energy_balance_kW": 3.410605131648481e-13,
     "flows_positive": true
    },
-   "seconds": 14.4
+   "seconds": 13.4
   },
   "calibrated (fitted to measured data, error bars checked on held-out studies)": {
    "distillate ethanol mole fraction": {
-    "value": 0.860710152883801,
-    "sigma": 0.028259599318169997,
+    "value": 0.8496175847593049,
+    "sigma": 0.044361567285251265,
     "source": "FITTED",
     "top_contributors": [
      {
@@ -1145,28 +1145,28 @@
       "index": [
        0
       ],
-      "sigma": 0.028139190426151244,
-      "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+      "sigma": 0.04426272069587499,
+      "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
      },
      {
       "param": "psat_f",
       "index": [
        0
       ],
-      "sigma": 0.002034749552847942,
+      "sigma": 0.0023005558859255227,
       "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 504 K)"
      },
      {
       "param": "group:ethanol_water_fit",
       "index": [],
-      "sigma": 0.001322650795987245,
-      "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+      "sigma": 0.0015367031915348034,
+      "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
      }
     ]
    },
    "bottoms ethanol mole fraction": {
-    "value": 0.00597964402559749,
-    "sigma": 0.0034927594662906383,
+    "value": 0.0073506355915466,
+    "sigma": 0.005482890338626598,
     "source": "FITTED",
     "top_contributors": [
      {
@@ -1174,28 +1174,28 @@
       "index": [
        0
       ],
-      "sigma": 0.00347787746840068,
-      "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+      "sigma": 0.00547067334443403,
+      "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
      },
      {
       "param": "psat_f",
       "index": [
        0
       ],
-      "sigma": 0.0002514858997901967,
+      "sigma": 0.0002843383679233805,
       "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 504 K)"
      },
      {
       "param": "group:ethanol_water_fit",
       "index": [],
-      "sigma": 0.00016347369388606186,
-      "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+      "sigma": 0.0001899296079423384,
+      "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
      }
     ]
    },
    "condenser duty kW": {
-    "value": 479.10582340054555,
-    "sigma": 15.220254541346387,
+    "value": 483.0989781428078,
+    "sigma": 15.163915626601991,
     "source": "FITTED",
     "top_contributors": [
      {
@@ -1203,7 +1203,7 @@
       "index": [
        0
       ],
-      "sigma": 15.18852217469323,
+      "sigma": 14.984994414987865,
       "ref": "Hvap multiplier: Perry's DIPPR-106 via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 489 K)"
      },
      {
@@ -1211,22 +1211,20 @@
       "index": [
        0
       ],
-      "sigma": 0.9137430367664542,
-      "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+      "sigma": 2.237508619937563,
+      "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
      },
      {
-      "param": "dhvap_f",
-      "index": [
-       1
-      ],
-      "sigma": 0.3561960697099553,
-      "ref": "Hvap multiplier: Perry's DIPPR-106 via chemicals (sigma = RMS deviation from CoolProp Water reference EOS, 280 to 615 K)"
+      "param": "group:ethanol_water_fit",
+      "index": [],
+      "sigma": 0.48699169006018106,
+      "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
      }
     ]
    },
    "reboiler duty kW": {
-    "value": 490.63496450760385,
-    "sigma": 15.224305902849512,
+    "value": 498.4361425729644,
+    "sigma": 15.287087373901901,
     "source": "FITTED",
     "top_contributors": [
      {
@@ -1234,7 +1232,7 @@
       "index": [
        0
       ],
-      "sigma": 15.140635183703022,
+      "sigma": 14.939632257547451,
       "ref": "Hvap multiplier: Perry's DIPPR-106 via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 489 K)"
      },
      {
@@ -1242,23 +1240,21 @@
       "index": [
        0
       ],
-      "sigma": 1.5123478447948255,
-      "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+      "sigma": 3.003262824789256,
+      "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
      },
      {
-      "param": "dhvap_f",
-      "index": [
-       1
-      ],
-      "sigma": 0.4199276872191686,
-      "ref": "Hvap multiplier: Perry's DIPPR-106 via chemicals (sigma = RMS deviation from CoolProp Water reference EOS, 280 to 615 K)"
+      "param": "group:ethanol_water_fit",
+      "index": [],
+      "sigma": 1.1153187635189947,
+      "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
      }
     ]
    },
    "stage temperatures K": [
     {
-     "value": 351.2678618735484,
-     "sigma": 0.30594382669806375,
+     "value": 351.3986173625896,
+     "sigma": 0.4624658735026876,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1266,28 +1262,28 @@
        "index": [
         0
        ],
-       "sigma": 0.288655298185779,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 0.45186606150978004,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "psat_f",
        "index": [
         0
        ],
-       "sigma": 0.0958857002230012,
+       "sigma": 0.09510508241635071,
        "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 504 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.03244188494015074,
-       "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+       "sigma": 0.024754911356940187,
+       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
       }
      ]
     },
     {
-     "value": 351.27700911746444,
-     "sigma": 0.3160951399931718,
+     "value": 351.4122090204988,
+     "sigma": 0.4858802535714756,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1295,28 +1291,28 @@
        "index": [
         0
        ],
-       "sigma": 0.2993482050392654,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 0.47584551635217565,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "psat_f",
        "index": [
         0
        ],
-       "sigma": 0.09557655828118188,
+       "sigma": 0.09450648904903411,
        "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 504 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.033718626116034246,
-       "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+       "sigma": 0.026115208089080386,
+       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
       }
      ]
     },
     {
-     "value": 351.2876210272049,
-     "sigma": 0.3269409559442732,
+     "value": 351.4268820836347,
+     "sigma": 0.5091269628115997,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1324,28 +1320,28 @@
        "index": [
         0
        ],
-       "sigma": 0.31072649699909705,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 0.49959449738671274,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "psat_f",
        "index": [
         0
        ],
-       "sigma": 0.09525842823587306,
+       "sigma": 0.09392125083878347,
        "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 504 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.03504843866298993,
-       "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+       "sigma": 0.027456886265000046,
+       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
       }
      ]
     },
     {
-     "value": 351.29977397632433,
-     "sigma": 0.3384923275087482,
+     "value": 351.4426545308618,
+     "sigma": 0.5323122519960293,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1353,28 +1349,28 @@
        "index": [
         0
        ],
-       "sigma": 0.32279916025611316,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 0.523230599254845,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "psat_f",
        "index": [
         0
        ],
-       "sigma": 0.0949320332345326,
+       "sigma": 0.09334611416076181,
        "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 504 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.036424264279918496,
-       "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+       "sigma": 0.028785062596866237,
+       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
       }
      ]
     },
     {
-     "value": 351.3136532723334,
-     "sigma": 0.35084077179832307,
+     "value": 351.4596500361374,
+     "sigma": 0.5556246511921642,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1382,28 +1378,28 @@
        "index": [
         0
        ],
-       "sigma": 0.3356594332219574,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 0.5469525763952844,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "psat_f",
        "index": [
         0
        ],
-       "sigma": 0.09459607932212258,
+       "sigma": 0.0927761773614143,
        "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 504 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.03784654460828715,
-       "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+       "sigma": 0.03010908040441606,
+       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
       }
      ]
     },
     {
-     "value": 351.3295619430785,
-     "sigma": 0.3641493131598105,
+     "value": 351.4780908722947,
+     "sigma": 0.5793157654415074,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1411,28 +1407,28 @@
        "index": [
         0
        ],
-       "sigma": 0.3494741885228773,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 0.5710208475975526,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "psat_f",
        "index": [
         0
        ],
-       "sigma": 0.0942477721973948,
+       "sigma": 0.09220541868392057,
        "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 504 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.03932065784654246,
-       "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+       "sigma": 0.031441191710721156,
+       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
       }
      ]
     },
     {
-     "value": 351.34794693970014,
-     "sigma": 0.3786569569077711,
+     "value": 351.49830750056725,
+     "sigma": 0.6036989453786068,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1440,28 +1436,28 @@
        "index": [
         0
        ],
-       "sigma": 0.3644876393571747,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 0.595756297741024,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "psat_f",
        "index": [
         0
        ],
-       "sigma": 0.09388296777406158,
+       "sigma": 0.09162680495833665,
        "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 504 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.0408554391212849,
-       "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+       "sigma": 0.03279617196150512,
+       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
       }
      ]
     },
     {
-     "value": 351.3694475212738,
-     "sigma": 0.39469558129992166,
+     "value": 351.52076534599087,
+     "sigma": 0.6291616781310907,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1469,28 +1465,28 @@
        "index": [
         0
        ],
-       "sigma": 0.3810379746617388,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 0.6215529330869869,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "psat_f",
        "index": [
         0
        ],
-       "sigma": 0.09349605494370565,
+       "sigma": 0.09103211924088823,
        "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 504 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.042462206889304334,
-       "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+       "sigma": 0.03419155188705211,
+       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
       }
      ]
     },
     {
-     "value": 351.39497661640036,
-     "sigma": 0.41272171264951973,
+     "value": 351.5461140131003,
+     "sigma": 0.6561920651116567,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1498,28 +1494,28 @@
        "index": [
         0
        ],
-       "sigma": 0.39958920483236643,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 0.6489046523718671,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "psat_f",
        "index": [
         0
        ],
-       "sigma": 0.09307958258217111,
+       "sigma": 0.09041154216230192,
        "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 504 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.04415385675537054,
-       "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+       "sigma": 0.035648360993319424,
+       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
       }
      ]
     },
     {
-     "value": 351.4258560570071,
-     "sigma": 0.43336968478525495,
+     "value": 351.5752709160025,
+     "sigma": 0.6854240594270694,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1527,28 +1523,28 @@
        "index": [
         0
        ],
-       "sigma": 0.42078464929628256,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 0.6784507788741587,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "psat_f",
        "index": [
         0
        ],
-       "sigma": 0.09262356797485696,
+       "sigma": 0.08975294526018344,
        "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 504 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.045943524254333894,
-       "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+       "sigma": 0.03719242026145056,
+       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
       }
      ]
     },
     {
-     "value": 351.4640456872817,
-     "sigma": 0.45753893248447663,
+     "value": 351.60956326334303,
+     "sigma": 0.7177122210500829,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1556,28 +1552,28 @@
        "index": [
         0
        ],
-       "sigma": 0.44553481626080593,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 0.71105111887599,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "psat_f",
        "index": [
         0
        ],
-       "sigma": 0.09211432662692727,
+       "sigma": 0.08904077082739859,
        "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 504 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.047842013550129604,
-       "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+       "sigma": 0.03885635427706677,
+       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
       }
      ]
     },
     {
-     "value": 351.51254535025396,
-     "sigma": 0.4865393450530568,
+     "value": 351.6509765096593,
+     "sigma": 0.7542578166970162,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1585,28 +1581,28 @@
        "index": [
         0
        ],
-       "sigma": 0.4751636467977829,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 0.747912402665186,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "psat_f",
        "index": [
         0
        ],
-       "sigma": 0.09153249590673934,
+       "sigma": 0.08825424507547303,
        "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 504 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.04985245771944619,
-       "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+       "sigma": 0.04068265691996408,
+       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
       }
      ]
     },
     {
-     "value": 351.57613377346064,
-     "sigma": 0.522340013266664,
+     "value": 351.7026107310847,
+     "sigma": 0.7968311816722539,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1614,28 +1610,28 @@
        "index": [
         0
        ],
-       "sigma": 0.5116585045202426,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 0.7908110803039513,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "psat_f",
        "index": [
         0
        ],
-       "sigma": 0.09084958880167796,
+       "sigma": 0.08736443736000522,
        "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 504 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.051959116641438534,
-       "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+       "sigma": 0.04272837697720539,
+       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
       }
      ]
     },
     {
-     "value": 351.66280718661045,
-     "sigma": 0.568009101366345,
+     "value": 351.7695747893284,
+     "sigma": 0.8481883770067455,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1643,28 +1639,28 @@
        "index": [
         0
        ],
-       "sigma": 0.558111531669534,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 0.8425106082193222,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "psat_f",
        "index": [
         0
        ],
-       "sigma": 0.09002167005244614,
+       "sigma": 0.08632920531291863,
        "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 504 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.05410416911556634,
-       "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+       "sigma": 0.045072298112825385,
+       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
       }
      ]
     },
     {
-     "value": 351.7867846937717,
-     "sigma": 0.6285163419473152,
+     "value": 351.86089009930555,
+     "sigma": 0.9129149186243867,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1672,28 +1668,28 @@
        "index": [
         0
        ],
-       "sigma": 0.6195229568825121,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 0.9076062109690778,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "psat_f",
        "index": [
         0
        ],
-       "sigma": 0.08897694586843884,
+       "sigma": 0.08508404264533832,
        "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 504 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.0561418793983524,
-       "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+       "sigma": 0.04782566665216338,
+       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
       }
      ]
     },
     {
-     "value": 351.9753562502983,
-     "sigma": 0.7122183179371613,
+     "value": 351.99400981766144,
+     "sigma": 0.9993125335001429,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1701,28 +1697,28 @@
        "index": [
         0
        ],
-       "sigma": 0.7042822928030166,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 0.9944135205034693,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "psat_f",
        "index": [
         0
        ],
-       "sigma": 0.08758923446039141,
+       "sigma": 0.08352450340445952,
        "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 504 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.05776368020842398,
-       "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+       "sigma": 0.051146135308714674,
+       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
       }
      ]
     },
     {
-     "value": 352.28627861611716,
-     "sigma": 0.8334516562363996,
+     "value": 352.2072578090791,
+     "sigma": 1.1241940954138745,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1730,28 +1726,28 @@
        "index": [
         0
        ],
-       "sigma": 0.8267355286544383,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 1.1197671418588198,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "psat_f",
        "index": [
         0
        ],
-       "sigma": 0.08561463135668174,
+       "sigma": 0.08147032149494864,
        "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 504 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.05848878334117792,
-       "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+       "sigma": 0.05524316537065961,
+       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
       }
      ]
     },
     {
-     "value": 352.8584940304804,
-     "sigma": 1.0151275049424766,
+     "value": 352.60220773811426,
+     "sigma": 1.327100201618633,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1759,28 +1755,28 @@
        "index": [
         0
        ],
-       "sigma": 1.009672097144878,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 1.3232423283010282,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "psat_f",
        "index": [
         0
        ],
-       "sigma": 0.08251559110558103,
+       "sigma": 0.07858844993980219,
        "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 504 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.0585930110760308,
-       "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+       "sigma": 0.060290837269884004,
+       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
       }
      ]
     },
     {
-     "value": 354.0864094746247,
-     "sigma": 1.2695695416714263,
+     "value": 353.5426453804606,
+     "sigma": 1.7105891493549636,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1788,28 +1784,28 @@
        "index": [
         0
        ],
-       "sigma": 1.2648895515690932,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 1.7074052075935893,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "psat_f",
        "index": [
         0
        ],
-       "sigma": 0.07682924472633162,
+       "sigma": 0.07417813045595519,
        "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 504 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.0640269835810219,
-       "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+       "sigma": 0.06577657273046535,
+       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
       }
      ]
     },
     {
-     "value": 357.18488143719514,
-     "sigma": 1.3132608065204983,
+     "value": 356.67883185570315,
+     "sigma": 2.0577457212473513,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1817,28 +1813,28 @@
        "index": [
         0
        ],
-       "sigma": 1.3089435912348313,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 2.054969286605761,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.06861237650463872,
-       "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+       "sigma": 0.06644185084027573,
+       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
       },
       {
        "param": "psat_f",
        "index": [
         0
        ],
-       "sigma": 0.06261389146882027,
+       "sigma": 0.06331747091746921,
        "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 504 K)"
       }
      ]
     },
     {
-     "value": 357.18498802618876,
-     "sigma": 1.3134628560045327,
+     "value": 356.6790948249561,
+     "sigma": 2.058510223008321,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1846,28 +1842,28 @@
        "index": [
         0
        ],
-       "sigma": 1.309145600060052,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 2.0557331188769288,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.06861803935540794,
-       "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+       "sigma": 0.06646837685588118,
+       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
       },
       {
        "param": "psat_f",
        "index": [
         0
        ],
-       "sigma": 0.06261078307382803,
+       "sigma": 0.06331017037602941,
        "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 504 K)"
       }
      ]
     },
     {
-     "value": 357.1854517645387,
-     "sigma": 1.314267166149384,
+     "value": 356.6801578147719,
+     "sigma": 2.0613207188691063,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1875,28 +1871,28 @@
        "index": [
         0
        ],
-       "sigma": 1.309949964095122,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 2.0585414195833014,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.06863952121899623,
-       "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+       "sigma": 0.06656585105900954,
+       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
       },
       {
        "param": "psat_f",
        "index": [
         0
        ],
-       "sigma": 0.0625963897772244,
+       "sigma": 0.06327850204925527,
        "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 504 K)"
       }
      ]
     },
     {
-     "value": 357.18746927515974,
-     "sigma": 1.3174410160701426,
+     "value": 356.6844540376143,
+     "sigma": 2.0715470927016493,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1904,28 +1900,28 @@
        "index": [
         0
        ],
-       "sigma": 1.3131250142337434,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 2.068760918368992,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.06871955566702903,
-       "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+       "sigma": 0.06692073987552552,
+       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
       },
       {
        "param": "psat_f",
        "index": [
         0
        ],
-       "sigma": 0.06252999062339211,
+       "sigma": 0.06314180900853793,
        "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 504 K)"
       }
      ]
     },
     {
-     "value": 357.1962449548285,
-     "sigma": 1.329829022388368,
+     "value": 356.7018070573005,
+     "sigma": 2.1082522951876403,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1933,28 +1929,28 @@
        "index": [
         0
        ],
-       "sigma": 1.3255218549966388,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 2.105445575805059,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.06901382132189599,
-       "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+       "sigma": 0.06819965576570582,
+       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
       },
       {
        "param": "psat_f",
        "index": [
         0
        ],
-       "sigma": 0.062224775344131594,
+       "sigma": 0.06255488343994185,
        "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 504 K)"
       }
      ]
     },
     {
-     "value": 357.2343867593521,
-     "sigma": 1.3774668197111597,
+     "value": 356.7717204166069,
+     "sigma": 2.237216159971685,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1962,28 +1958,28 @@
        "index": [
         0
        ],
-       "sigma": 1.3732052610613237,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 2.2343465478378346,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.07012242775988535,
-       "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+       "sigma": 0.07274978215199572,
+       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
       },
       {
        "param": "psat_f",
        "index": [
         0
        ],
-       "sigma": 0.06082798221370749,
+       "sigma": 0.0600560554761312,
        "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 504 K)"
       }
      ]
     },
     {
-     "value": 357.39955265626827,
-     "sigma": 1.5560245715791476,
+     "value": 357.0503837483585,
+     "sigma": 2.670041970010339,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1991,28 +1987,28 @@
        "index": [
         0
        ],
-       "sigma": 1.5518900525420236,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 2.666929283842285,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.07496833397915365,
-       "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+       "sigma": 0.08837921019209799,
+       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
       },
       {
        "param": "dhvap_f",
        "index": [
         0
        ],
-       "sigma": 0.058548207863231186,
+       "sigma": 0.07351979746001751,
        "ref": "Hvap multiplier: Perry's DIPPR-106 via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 489 K)"
       }
      ]
     },
     {
-     "value": 358.100669304651,
-     "sigma": 2.1769713015185985,
+     "value": 358.1084070521461,
+     "sigma": 3.920293783204832,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -2020,28 +2016,28 @@
        "index": [
         0
        ],
-       "sigma": 2.1724466217788816,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 3.916154417539857,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.10072312194133082,
-       "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+       "sigma": 0.1339244893586432,
+       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
       },
       {
        "param": "dhvap_f",
        "index": [
         0
        ],
-       "sigma": 0.08355565044239753,
+       "sigma": 0.10932944450952502,
        "ref": "Hvap multiplier: Perry's DIPPR-106 via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 489 K)"
       }
      ]
     },
     {
-     "value": 360.7281576390243,
-     "sigma": 3.6447452380119194,
+     "value": 361.36659519068166,
+     "sigma": 5.836190838624749,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -2049,28 +2045,28 @@
        "index": [
         0
        ],
-       "sigma": 3.636705358710267,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 5.829995597630596,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.1839554436538905,
-       "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+       "sigma": 0.20037927680908302,
+       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
       },
       {
        "param": "dhvap_f",
        "index": [
         0
        ],
-       "sigma": 0.11601881186844255,
+       "sigma": 0.13001044277576243,
        "ref": "Hvap multiplier: Perry's DIPPR-106 via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 489 K)"
       }
      ]
     },
     {
-     "value": 366.51487106767604,
-     "sigma": 3.617043210188315,
+     "value": 366.9911011194731,
+     "sigma": 4.802499346564805,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -2078,28 +2074,28 @@
        "index": [
         0
        ],
-       "sigma": 3.607535083395564,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 4.796589463941315,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.17889873528267236,
-       "ref": "fit to 107 ThermoML points, 5 studies (data/vle/README.md)"
+       "sigma": 0.16010795751104717,
+       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
       },
       {
        "param": "psat_f",
        "index": [
         0
        ],
-       "sigma": 0.1381131424869714,
+       "sigma": 0.12622358353375135,
        "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 504 K)"
       }
      ]
     },
     {
-     "value": 371.2864398049165,
-     "sigma": 1.2309868580554162,
+     "value": 371.2638800806346,
+     "sigma": 1.654901716554151,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -2107,15 +2103,15 @@
        "index": [
         0
        ],
-       "sigma": 1.2250999346678633,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+       "sigma": 1.6508744281941157,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 94%"
       },
       {
        "param": "psat_f",
        "index": [
         1
        ],
-       "sigma": 0.08569040464240232,
+       "sigma": 0.08255797000943332,
        "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Water reference EOS, 280 to 634 K)"
       },
       {
@@ -2123,19 +2119,19 @@
        "index": [
         0
        ],
-       "sigma": 0.06468931478517174,
+       "sigma": 0.05989704070943338,
        "ref": "Psat multiplier: Perry's 8th ed. Table 2-8 (DIPPR-101), via chemicals (sigma = RMS deviation from CoolProp Ethanol reference EOS, 267 to 504 K)"
       }
      ]
     }
    ],
    "checks": {
-    "max_residual": 2.927436071331613e-13,
-    "component_balance_kmol_h": 1.5432100042289676e-14,
-    "energy_balance_kW": 3.410605131648481e-13,
+    "max_residual": 5.638156608256395e-12,
+    "component_balance_kmol_h": 1.765254609153999e-14,
+    "energy_balance_kW": 1.7053025658242404e-13,
     "flows_positive": true
    },
-   "seconds": 8.0
+   "seconds": 7.9
   }
  },
  "compare": [
