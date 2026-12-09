@@ -1,0 +1,39 @@
+id: b5_propane_refrigeration
+name: Propane refrigeration cycle
+tests:
+  - closed material loop with no fresh feed
+  - compressor, valve, condenser and evaporator energy balances
+  - design spec (circulation rate set to meet a cooling duty)
+  - cross-check of the cubic EOS against CoolProp reference propane
+property_method: Peng-Robinson (CoolProp reference EOS as a second case)
+components: [propane]
+feeds:
+  LOOP_INIT:
+    flow_kmol_h: 100.0      # initial guess only; the design spec sets the real value
+    mole_fractions: {propane: 1.0}
+    condition: saturated vapor at evaporator pressure
+units:
+  EV1: {type: evaporator, outlet: saturated vapor, temperature_C: -30.0, duty_kW: 1000.0}
+  K1: {type: compressor, isentropic_efficiency: 0.75, outlet: condenser pressure}
+  CN1: {type: condenser, outlet: saturated liquid, temperature_C: 40.0}
+  V1: {type: isenthalpic valve, outlet: evaporator pressure}
+  DS1: {type: design spec, vary: circulation rate, target: "EV1 duty = 1000 kW"}
+aspen_blocks: [Heater, Compr, Valve, Design Spec]
+compare:
+  - {quantity: propane circulation rate, tolerance: "1% relative"}
+  - {quantity: compressor power, tolerance: "1% relative"}
+  - {quantity: coefficient of performance, tolerance: "1% relative"}
+  - {quantity: evaporator and condenser pressures, tolerance: "0.5% relative"}
+status: draft          # draft until every value below is determined; then frozen
+draft_values:
+  - propane critical constants and ideal-gas heat capacity source for PR (not chosen yet)
+parameters:
+  shared_set:
+    file: benchmarks/params/b5_propane_refrigeration.yaml
+    sha256: null         # pinned when the file is written; tests fail if the file changes
+  references:
+    - "Lemmon, E. W., McLinden, M. O. and Wagner, W. (2009). Thermodynamic properties of propane. III. A reference equation of state. Journal of Chemical & Engineering Data 54, 3141-3180. (CoolProp case)"
+    - "PR propane constants: to be chosen"
+  reference_tools:
+    aspen_plus: null     # exact version used for the reference results, e.g. "V14.0"
+    dwsim: null          # exact version, e.g. "10.0.x"

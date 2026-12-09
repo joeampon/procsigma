@@ -1,0 +1,50 @@
+id: b2_butanol_water_decanter
+name: n-Butanol-water heterogeneous azeotrope separation
+tests:
+  - vapor-liquid-liquid equilibrium and three-phase flash
+  - liquid-liquid split in a decanter
+  - two recycles closing through one decanter (tear streams)
+property_method: NRTL with a VLLE-capable parameter set (ideal vapor)
+components: [1-butanol, water]
+feeds:
+  F1:
+    flow_kmol_h: 100.0
+    mole_fractions: {1-butanol: 0.30, water: 0.70}
+    pressure_bar: 1.01325
+    condition: saturated liquid, fed to the decanter
+units:
+  D1:
+    type: decanter
+    temperature_C: 40.0
+    pressure_bar: 1.01325
+  C1:
+    type: stripping column, organic phase from D1 as top feed
+    stages: 10            # reboiler included, no condenser
+    pressure_bar: 1.01325
+    bottoms_spec: 0.995 mole fraction 1-butanol
+  C2:
+    type: stripping column, aqueous phase from D1 as top feed
+    stages: 10
+    pressure_bar: 1.01325
+    bottoms_spec: 0.9995 mole fraction water
+  H1:
+    type: total condenser for both column overheads, outlet returned to D1
+    outlet: saturated liquid
+aspen_blocks: [Decanter, RadFrac, Heater, Mixer]
+compare:
+  - {quantity: organic and aqueous phase compositions in D1, tolerance: "0.002 absolute"}
+  - {quantity: overhead recycle flows of C1 and C2, tolerance: "1% relative"}
+  - {quantity: reboiler duties of C1 and C2, tolerance: "1% relative"}
+  - {quantity: iterations to converge the recycle, tolerance: "reported, not judged"}
+status: draft          # draft until every value below is determined; then frozen
+draft_values:
+  - NRTL parameter set that reproduces the n-butanol-water liquid-liquid gap (source not chosen yet)
+parameters:
+  shared_set:
+    file: benchmarks/params/b2_butanol_water_decanter.yaml
+    sha256: null         # pinned when the file is written; tests fail if the file changes
+  references:
+    - "NRTL n-butanol-water VLLE parameters: to be chosen from an open, published regression"
+  reference_tools:
+    aspen_plus: null     # exact version used for the reference results, e.g. "V14.0"
+    dwsim: null          # exact version, e.g. "10.0.x"
