@@ -14,7 +14,8 @@ flash, unit operations, recycle convergence) and adds what those tools lack:
 - **Physics has the final say.** Every result, including anything an AI suggests, must pass mass and
   energy balance, Gibbs-Duhem and phase stability checks.
 
-> Status: phase 0 (foundations). Nothing here is ready for real use yet.
+> Status: early phase 1. The first slice of the property engine works (pure-component data,
+> Peng-Robinson, NRTL, bubble/dew/flash with uncertainty). Not ready for real use yet.
 
 ## Roadmap
 
@@ -25,6 +26,38 @@ flash, unit operations, recycle convergence) and adds what those tools lack:
 | 2. Differentiable flowsheet core | Apr 2028 to 2029 | Core units and solvers; benchmarks against Aspen Plus and DWSIM |
 | 3. Version 1.0 | 2030 | Rigorous columns and reactors, built-in TEA and LCA |
 | 4. AI assist and web interface | 2031 on | ML initialization, surrogates, MCP server, web UI |
+
+## Property engine (phase 1, first slice)
+
+```python
+from procsigma.props import PropertyPackage
+
+pkg = PropertyPackage.nrtl(["ethanol", "water"])  # ChemSep NRTL parameters
+res = pkg.bubble_T(P=101325.0, x=[0.894, 0.106])
+res["T"].value   # Value(351.24 ± 0.25, FITTED, ref='T'); measured azeotrope 351.3 K
+res["T"].top(3)  # the parameters that dominate that ± 0.25 K
+```
+
+What is in it:
+
+- **Pure components** from the open `chemicals` library: critical constants, acentric factor and
+  DIPPR-101 vapor pressure, each a `Value` tagged with its source table.
+- **Peng-Robinson** (1976) for mixtures with k_ij, matching the `thermo` library to 1e-9.
+- **NRTL** with ChemSep binary parameters, matching `thermo` and passing a Gibbs-Duhem check.
+- **Bubble T/P, dew T/P and isothermal flash** for ideal, NRTL (gamma-phi) and PR (phi-phi).
+- **Uncertainty through the solvers.** Each solve ends with one Newton step written in JAX, so
+  every result has exact derivatives with respect to every parameter (implicit function theorem).
+  `propagate` turns those into a standard uncertainty, an uncertainty budget and a source tag
+  (the weakest source among the parameters the result depends on). A test checks the linear
+  estimate against Monte Carlo.
+- **Physics checks** on every result: equilibrium residual, mass balance, no trivial K = 1 solution.
+
+Where the sigmas come from today: `chemicals` and ChemSep do not publish uncertainties, so each
+source table gets a documented default (`DEFAULT_REL_SIGMA`, `PSAT_REL_SIGMA`, `BIP_REL_SIGMA`),
+and the reference says "default sigma". Replacing them with uncertainties regressed from measured
+data is the next step, together with ML-predicted parameters for pairs with no data.
+
+Units are SI throughout: K, Pa, mole fractions.
 
 ## Benchmarks
 

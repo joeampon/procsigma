@@ -9,11 +9,12 @@ description = "Open, differentiable process simulator where every number carries
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11"
-dependencies = ["numpy>=1.26"]
+dependencies = ["numpy>=1.26", "jax>=0.4.30", "chemicals>=1.1"]
 
 [project.optional-dependencies]
-jax = ["jax>=0.4.30"]
-dev = ["pytest>=8", "pyyaml>=6", "ruff>=0.5"]
+# ChemSep binary parameters (NRTL, PR kij) are read through thermo.
+data = ["thermo>=0.4"]
+dev = ["pytest>=8", "pyyaml>=6", "ruff>=0.5", "thermo>=0.4"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
