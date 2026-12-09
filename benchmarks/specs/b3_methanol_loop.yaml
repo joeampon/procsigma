@@ -30,3 +30,18 @@ compare:
   - {quantity: recycle flow, tolerance: "1% relative"}
   - {quantity: purge composition, tolerance: "0.002 absolute"}
   - {quantity: total compressor power, tolerance: "1% relative"}
+status: draft          # draft until every value below is determined; then frozen
+draft_values:
+  - R1 catalyst mass (10000 kg is a placeholder; tune for 30-50 % single-pass CO conversion)
+  - which published parameter values of the Vanden Bussche and Froment model are used
+  - SRK and PR binary interaction parameters (source not chosen yet)
+parameters:
+  shared_set:
+    file: benchmarks/params/b3_methanol_loop.yaml
+    sha256: null         # pinned when the file is written; tests fail if the file changes
+  references:
+    - "Vanden Bussche, K. M. and Froment, G. F. (1996). A steady-state kinetic model for methanol synthesis and the water gas shift reaction on a commercial Cu/ZnO/Al2O3 catalyst. Journal of Catalysis 161, 1-10."
+    - "SRK/PR kij: to be chosen"
+  reference_tools:
+    aspen_plus: null     # exact version used for the reference results, e.g. "V14.0"
+    dwsim: null          # exact version, e.g. "10.0.x"

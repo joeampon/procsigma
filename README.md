@@ -14,8 +14,10 @@ flash, unit operations, recycle convergence) and adds what those tools lack:
 - **Physics has the final say.** Every result, including anything an AI suggests, must pass mass and
   energy balance, Gibbs-Duhem and phase stability checks.
 
-> Status: early phase 1. The first slice of the property engine works (pure-component data,
-> Peng-Robinson, NRTL, bubble/dew/flash with uncertainty). Not ready for real use yet.
+> **Status: experimental (early phase 1).** Nothing here is ready for real use. The property
+> engine's first slice works (pure-component data, Peng-Robinson, NRTL, bubble/dew/flash, a
+> rigorous column, all with uncertainty). Of the five benchmarks only B1 has a runner, and it has
+> no Aspen Plus or DWSIM reference results yet; the others are specifications only.
 
 ## Roadmap
 
@@ -96,8 +98,9 @@ reference runs are still to come, so B1 is not yet a comparison.
 
 ## Benchmarks
 
-See [`benchmarks/`](benchmarks). Five flowsheets are checked against Aspen Plus and DWSIM on every
-release.
+[`benchmarks/`](benchmarks) holds five benchmark **specifications**. Running them against Aspen Plus
+and DWSIM on every release is the goal, not current behavior: the reference cases, runners and
+comparisons are built in phases 0 to 2.
 
 ## Quick start
 
@@ -113,6 +116,16 @@ k = Value(0.82, 0.04, Source.PREDICTED, ref="ML gE model v0")
 x = Value(0.30, 0.001, Source.MEASURED)
 print(k * x)  # Value(0.246 ± 0.012028, PREDICTED)
 ```
+
+## Known limitations of `Value`
+
+- **Inputs are assumed independent.** Sigma is combined in quadrature, which is wrong for correlated
+  inputs such as NRTL parameter pairs or the coefficients of one correlation. Correlated inputs need
+  a covariance or Monte Carlo treatment, planned for the property engine.
+- **Arithmetic drops references and lineage.** A result keeps the weakest `Source` but loses each
+  input's `ref` and any record of which inputs contributed how much uncertainty. An uncertainty
+  budget is planned.
+- **No units yet.**
 
 ## License
 

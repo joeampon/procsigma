@@ -4,11 +4,18 @@ This is the core idea of Procsigma: a property or result is never a bare float.
 It carries a standard uncertainty (sigma) and a provenance tag saying whether it
 was measured, correlated, fitted, predicted by a model, or assumed.
 
-Arithmetic propagates sigma to first order, assuming the inputs are independent.
-The result's source is the least trustworthy source among its inputs, so a
-prediction can never be passed off as a measurement.
+Arithmetic propagates sigma to first order. The result's source is the least
+trustworthy source among its inputs, so a prediction can never be passed off as
+a measurement.
 
-Units are not handled yet; that comes with the property engine in phase 1.
+Limitations (read before trusting a sigma):
+
+* Inputs are assumed INDEPENDENT. Thermodynamic parameters are often correlated
+  (NRTL tau pairs, coefficients of one correlation); for those, this
+  understates or overstates the uncertainty. Use a covariance or Monte Carlo.
+* Arithmetic DROPS each input's ``ref`` and keeps no lineage or uncertainty
+  budget. The result's ``ref`` is empty.
+* Units are not handled yet.
 """
 
 from __future__ import annotations

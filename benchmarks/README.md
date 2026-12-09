@@ -1,8 +1,9 @@
-# Procsigma benchmarks
+# Procsigma benchmark specifications
 
-Five flowsheets that every release must reproduce against Aspen Plus and DWSIM. Together they
-exercise each layer of the simulator: activity models, equations of state, three-phase flash,
-columns, reactors, recycles and design specs.
+Five benchmark **specifications**. They are not runnable benchmarks yet: there are no Aspen or
+DWSIM input files, reference results, runners or comparisons. Once those exist, every release will
+be checked against them. Together they exercise each layer of the simulator: activity models,
+equations of state, three-phase flash, columns, reactors, recycles and design specs.
 
 | ID | Flowsheet | Main thing it tests | Property method |
 | --- | --- | --- | --- |
@@ -12,7 +13,19 @@ columns, reactors, recycles and design specs.
 | B4 | Steam methane reforming with shift | Gibbs minimization, equilibrium reactors | Peng-Robinson |
 | B5 | Propane refrigeration cycle | Closed loop, compressor and valve, design spec | PR, then CoolProp |
 
-Specs are in [`specs/`](specs). Values marked "draft" are set when the Aspen reference case is built.
+Specs are in [`specs/`](specs). Each spec has a `status` and a `draft_values` list. A spec is
+`draft` until every value is physically determined; B3's kinetics and catalyst loading and B2's
+VLLE parameter set are the main open items.
+
+## Pinned parameters
+
+Tolerances alone cannot make a benchmark reproducible, because parameter sets and solver versions
+change. Each spec's `parameters` block therefore pins:
+
+- `shared_set`: a parameter file in `params/` plus its SHA-256. The test suite fails if the file
+  changes without the hash being updated. `sha256: null` means the file is not written yet.
+- `references`: the published source of every parameter set and kinetic model.
+- `reference_tools`: the exact Aspen Plus and DWSIM versions the reference results come from.
 
 ## How each benchmark is run
 
