@@ -70,7 +70,13 @@ Where the sigmas come from:
   methanol 1.5 %. Other compounds keep a 1 % default.
 - **Binary parameters**: `procsigma.fit.fit_vle` regresses NRTL (or any) parameters to bubble-point
   data and stores their full covariance, so correlated parameters such as b12 and b21 propagate
-  correctly. Until measured VLE data is wired in, ChemSep parameters keep default sigmas.
+  correctly. For ethanol-water, 107 measured points from five published studies (NIST ThermoML,
+  cited in `data/vle/README.md`) give b12 = 148 ± 12 K, b21 = 549 ± 6 K, alpha = 0.65 ± 0.02
+  (`scripts/fit_ethanol_water_nrtl.py`). Bubble-T RMSE drops from 0.49 K (ChemSep) to 0.35 K.
+  **What the data says about our uncertainties:** the studies disagree with each other by more
+  than their typical stated precision (reduced chi-square 8.8), and only 65 to 78 % of measured
+  points fall within 2 sigma of our predictions where 95 % should. The current sigmas are too
+  small. Calibrating them against held-out studies is the next step.
 - **Critical constants**: still documented defaults per source table (`DEFAULT_REL_SIGMA`).
 
 Every reference says which of these applies.
