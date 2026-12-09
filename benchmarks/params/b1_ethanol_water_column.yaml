@@ -1,0 +1,32 @@
+# Pinned shared parameters for B1, ethanol-water distillation.
+# Changing anything here changes the SHA-256 pinned in specs/b1_ethanol_water_column.yaml.
+benchmark: b1_ethanol_water_column
+components:
+  ethanol: {cas: 64-17-5}
+  water: {cas: 7732-18-5}
+
+activity_model:
+  model: NRTL
+  form: "tau_ij = b_ij / T (T in K), G_ij = exp(-alpha_ij * tau_ij)"
+  b_ij_K:
+    ethanol-water: -29.166654483541816
+    water-ethanol: 624.8676222389441
+  alpha: 0.2937
+  source: "ChemSep NRTL binary table, as distributed in the thermo Python package 0.6.1 (thermo.interaction_parameters.IPDB, table 'ChemSep NRTL')"
+  procsigma_source: FITTED
+  sigma: null    # ChemSep gives no uncertainty; estimated in phase 1
+  aspen_entry: "NRTL-1 binary: AIJ=0, BIJ(ethanol,water)=-29.1667, BIJ(water,ethanol)=624.868, CIJ=0.2937, DIJ=EIJ=FIJ=0, temperature units K"
+
+vapor_pressure:
+  form: "DIPPR 101: ln(P/Pa) = C1 + C2/T + C3*ln(T) + C4*T^C5 (T in K)"
+  ethanol: {C1: 73.304, C2: -7122.3, C3: -7.1424, C4: 2.8853e-06, C5: 2.0, Tmin_K: 159.05, Tmax_K: 514.0}
+  water: {C1: 73.649, C2: -7258.2, C3: -7.3037, C4: 4.1653e-06, C5: 2.0, Tmin_K: 273.16, Tmax_K: 647.096}
+  source: "Perry's Chemical Engineers' Handbook, 8th ed., Table 2-8, as distributed in the chemicals Python package (Psat_data_Perrys2_8)"
+  procsigma_source: CORRELATED
+  aspen_entry: "PLXANT-1, pressure units N/sqm, temperature units K: C1..C7 = C1, C2, 0, 0, C3, C4, C5; C8 = Tmin, C9 = Tmax"
+
+vapor_phase: ideal gas
+
+not_pinned_yet:
+  - liquid and vapor enthalpy data (ideal-gas heat capacity and heat of vaporization), needed for condenser and reboiler duties
+  - liquid molar volume (not needed for VLE with ideal vapor)

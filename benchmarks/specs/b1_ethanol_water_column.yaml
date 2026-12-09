@@ -29,13 +29,14 @@ compare:
   - {quantity: stage temperature profile, tolerance: "0.2 K max on any stage"}
 status: draft          # draft until every value below is determined; then frozen
 draft_values:
-  - NRTL binary parameter set for ethanol-water (source not chosen yet)
+  - enthalpy data (ideal-gas heat capacity, heat of vaporization) for condenser and reboiler duties
 parameters:
   shared_set:
     file: benchmarks/params/b1_ethanol_water_column.yaml
-    sha256: null         # pinned when the file is written; tests fail if the file changes
+    sha256: 7f4fc81d8ae59c95ddc9e926c5851c3d8bf5c1e14f46c5db0ed0b97f9d506d2a
   references:
-    - "NRTL ethanol-water parameters: to be chosen from an open, published regression"
+    - "NRTL: ChemSep binary table via thermo 0.6.1 (IPDB 'ChemSep NRTL')"
+    - "Vapor pressure: Perry's Chemical Engineers' Handbook, 8th ed., Table 2-8 (DIPPR 101 form)"
   reference_tools:
-    aspen_plus: null     # exact version used for the reference results, e.g. "V14.0"
+    aspen_plus: "V14"    # from the group's Aspen 14 install folder; record the exact patch level from Help > About when the case is built
     dwsim: null          # exact version, e.g. "10.0.x"
