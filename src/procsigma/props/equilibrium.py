@@ -94,10 +94,13 @@ class _Compiled:
     """Jitted residual and Jacobian for one K-value model."""
 
     ln_K: LnK
+    ln_phi: Callable | None = None  # (theta, T, P, comp, phase) -> ln fugacity coefficients
 
     def __post_init__(self):
         self.lnK = jax.jit(self.ln_K)
         self._cache: dict = {}
+        if self.ln_phi is not None:
+            self.lnphi = jax.jit(self.ln_phi, static_argnums=4)
 
     def fj(self, key):
         if key not in self._cache:
@@ -233,3 +236,32 @@ def solve_flash(model: _Compiled, theta, T, P, z, K0):
     u = _newton(f, j, np.r_[np.log(K), beta], theta, (T, P, jnp.asarray(z)),
                 np.r_[np.full(len(z), 0.5), 0.1], bounds=(0.0, 1.0))
     return u, None
+
+
+def stability_test(model: _Compiled, theta, T, P, z, feed_phase, K_wilson, tol=-1e-8):
+    """Michelsen tangent-plane test of a single-phase feed against the other phase.
+
+    ``feed_phase`` is "l" or "v"; the trial phase is the other one. Returns
+    ``(stable, tm, K)``, where ``tm`` is the modified tangent-plane distance at the
+    stationary point (negative means unstable) and ``K`` = y/x from the trial phase,
+    a starting point for a two-phase flash. Liquid-liquid splits are not tested.
+    """
+    z = np.asarray(z, float)
+    trial = "v" if feed_phase == "l" else "l"
+    with np.errstate(divide="ignore"):
+        d = np.log(z) + np.asarray(model.lnphi(theta, T, P, jnp.asarray(z), feed_phase))
+        W = z * K_wilson if trial == "v" else z / K_wilson
+        for _ in range(300):
+            w = W / W.sum()
+            lnW = d - np.asarray(model.lnphi(theta, T, P, jnp.asarray(w), trial))
+            W_new = np.where(z > 0, np.exp(lnW), 0.0)
+            if np.max(np.abs(W_new - W)) < 1e-12 * max(W.sum(), 1.0):
+                W = W_new
+                break
+            W = W_new
+    tm = 1.0 - W.sum()
+    w = W / W.sum()
+    trivial = np.max(np.abs(w - z)) < 1e-5
+    with np.errstate(divide="ignore", invalid="ignore"):
+        K = np.where(z > 0, w / z if trial == "v" else z / w, 1.0)
+    return bool(tm >= tol or trivial), float(tm), K

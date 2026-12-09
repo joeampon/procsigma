@@ -27,7 +27,7 @@ flash, unit operations, recycle convergence) and adds what those tools lack:
 | 3. Version 1.0 | 2030 | Rigorous columns and reactors, built-in TEA and LCA |
 | 4. AI assist and web interface | 2031 on | ML initialization, surrogates, MCP server, web UI |
 
-## Property engine (phase 1, first slice)
+## Property engine (phase 1, first slice, experimental)
 
 ```python
 from procsigma.props import PropertyPackage
@@ -50,7 +50,15 @@ What is in it:
   `propagate` turns those into a standard uncertainty, an uncertainty budget and a source tag
   (the weakest source among the parameters the result depends on). A test checks the linear
   estimate against Monte Carlo.
-- **Physics checks** on every result: equilibrium residual, mass balance, no trivial K = 1 solution.
+- **Physics checks.** Two-phase results must pass the equilibrium residual and mass balance, and an
+  EOS bubble or dew point must not be the trivial root (both phases at the same density). A
+  single-phase flash is confirmed with a tangent-plane stability test, and reports its margin to
+  the phase boundary with uncertainty and the probability that the phase label is right.
+- **Domain checks.** Feeds and conditions are validated. Outside a vapor pressure fit's
+  temperature range the result is flagged, its sigma widened and its source set to PREDICTED.
+
+Not handled yet: liquid-liquid splits, enthalpy and energy balances, SRK, correlated parameters
+(every parameter is treated as independent).
 
 Where the sigmas come from today: `chemicals` and ChemSep do not publish uncertainties, so each
 source table gets a documented default (`DEFAULT_REL_SIGMA`, `PSAT_REL_SIGMA`, `BIP_REL_SIGMA`),

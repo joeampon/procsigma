@@ -201,3 +201,97 @@ def test_assumed_parameter_weakens_result_source():
     pkg = PropertyPackage.peng_robinson(["methane", "propane"], kij=[[0, 0], [0, 0]],
                                         source=Source.ASSUMED, ref="no data")
     assert pkg.bubble_P(250.0, [0.3, 0.7])["P"].value.source is Source.ASSUMED
+
+
+# ---------------------------------------------------------------- review follow-ups
+
+
+def test_pure_component_saturation_has_K_equal_one():
+    water = PropertyPackage.ideal(["water"])
+    r = water.bubble_T(P_ATM, [1.0])
+    assert r["T"].value.value == pytest.approx(373.124, abs=0.5)
+    assert r["y"][0].value.value == pytest.approx(1.0)
+    assert water.dew_T(P_ATM, [1.0])["T"].value.value == pytest.approx(r["T"].value.value, rel=1e-10)
+
+
+def test_pure_component_pr_saturation_matches_thermo(c1_c3):
+    propane = PropertyPackage.peng_robinson(["propane"], kij=[[0.0]])
+    m = propane.params.mean
+    ref = thermo.PR(Tc=m["Tc"][0], Pc=m["Pc"][0], omega=m["omega"][0], T=250.0, P=1e5)
+    Pb = propane.bubble_P(250.0, [1.0])["P"].value.value
+    assert Pb == pytest.approx(ref.Psat(250.0), rel=1e-6)
+    assert propane.dew_P(250.0, [1.0])["P"].value.value == pytest.approx(Pb, rel=1e-8)
+
+
+def test_exact_azeotrope(etoh_water):
+    from scipy.optimize import brentq
+
+    def gap(x1):
+        return etoh_water.bubble_T(P_ATM, [x1, 1 - x1], uncertainty=False)["y"][0] - x1
+
+    x_az = brentq(gap, 0.8, 0.99, xtol=1e-12)
+    x = [x_az, 1 - x_az]
+    b = etoh_water.bubble_T(P_ATM, x)
+    d = etoh_water.dew_T(P_ATM, x)
+    assert b["y"][0].value.value == pytest.approx(x_az, abs=1e-9)
+    assert d["T"].value.value == pytest.approx(b["T"].value.value, abs=1e-6)
+    assert b["T"].value.value == pytest.approx(351.3, abs=0.5)
+
+
+@pytest.mark.parametrize(
+    "z,match",
+    [([0.5, 0.6], "sum to 1"), ([1.2, -0.2], "non-negative"), ([np.nan, 1.0], "finite"),
+     ([0.2, 0.3, 0.5], "2 entries")],
+)
+def test_bad_feeds_are_rejected(benz_tol, z, match):
+    with pytest.raises(ValueError, match=match):
+        benz_tol.flash_TP(360.0, P_ATM, z)
+    with pytest.raises(ValueError, match=match):
+        benz_tol.bubble_T(P_ATM, z)
+
+
+@pytest.mark.parametrize("T,P", [(-1.0, P_ATM), (360.0, 0.0), (np.inf, P_ATM)])
+def test_bad_conditions_are_rejected(benz_tol, T, P):
+    with pytest.raises(ValueError, match="positive"):
+        benz_tol.flash_TP(T, P, [0.5, 0.5])
+
+
+def test_dippr_extrapolation_is_flagged_and_widened(benz_tol):
+    inside = benz_tol.bubble_P(330.0, [0.5, 0.5])
+    assert inside["warnings"] == []
+    assert inside["P"].value.source is Source.CORRELATED
+    lo = benz_tol.components[0].psat_range[0]  # benzene's fit starts near its triple point
+    outside = benz_tol.bubble_P(lo - 5.0, [0.5, 0.5])
+    assert any("outside the vapor pressure fit for benzene" in w for w in outside["warnings"])
+    assert outside["P"].value.source is Source.PREDICTED
+    assert outside["P"].value.rel_sigma > 2 * inside["P"].value.rel_sigma
+
+
+@pytest.mark.parametrize("pkg_name", ["etoh_water", "c1_c3"])
+def test_flash_near_phase_boundary(pkg_name, request):
+    pkg = request.getfixturevalue(pkg_name)
+    z, P = [0.4, 0.6], (P_ATM if pkg_name == "etoh_water" else 3e6)
+    Tb = pkg.bubble_T(P, z)["T"].value.value
+    above = pkg.flash_TP(Tb + 0.05, P, z)
+    assert above["phase"] == "two-phase"
+    assert 0.0 < above["beta"].value.value < 0.05
+    below = pkg.flash_TP(Tb - 0.05, P, z)
+    assert below["phase"] == "liquid"
+    assert below["checks"]["stability"]["stable"]
+    assert below["boundary_margin_K"].value == pytest.approx(0.05, abs=1e-6)
+    assert 0.5 < below["phase_probability"] < 0.99  # 0.05 K is well inside the uncertainty
+    far = pkg.flash_TP(Tb - 30.0, P, z)
+    assert far["phase_probability"] > 0.999
+
+
+def test_stability_test_catches_an_unstable_liquid(etoh_water):
+    from procsigma.props.equilibrium import stability_test
+
+    z = np.array([0.4, 0.6])
+    Tb = etoh_water.bubble_T(P_ATM, z, uncertainty=False)["T"]
+    th = etoh_water.params.means()
+    for T, expect in ((Tb - 1.0, True), (Tb + 1.0, False)):
+        stable, tm, _ = stability_test(etoh_water._model, th, T, P_ATM, z, "l",
+                                       etoh_water._wilson(T, P_ATM))
+        assert stable is expect
+        assert (tm >= 0) is expect

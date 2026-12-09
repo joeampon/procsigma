@@ -12,6 +12,7 @@ Methods: ``"ideal"`` (Raoult), ``"nrtl"`` (NRTL liquid, ideal gas), ``"pr"``
 from __future__ import annotations
 
 import copy
+import math
 from collections.abc import Sequence
 from functools import partial
 
@@ -28,14 +29,17 @@ from procsigma.props.equilibrium import (
     _scalar_newton,
     solve_flash,
     solve_saturation,
+    stability_test,
 )
-from procsigma.uncertainty import ParamSet, propagate
+from procsigma.uncertainty import Estimate, ParamSet, propagate
 from procsigma.value import Source, Value
 
 # Defaults for binary parameters that come without a reported uncertainty.
 BIP_REL_SIGMA = 0.05  # on NRTL b_ij
 ALPHA_SIGMA = 0.02  # absolute, on NRTL alpha_ij
 KIJ_SIGMA = 0.01  # absolute, on PR k_ij
+# A DIPPR-101 fit used outside its temperature range is no longer a validated correlation.
+EXTRAP_REL_SIGMA = 0.05
 
 
 def _sym(m):
@@ -88,7 +92,7 @@ class PropertyPackage:
             [c.psat_coeffs if c.psat_coeffs is not None else (0.0,) * 5 for c in self.components]
         ).T
         self.n = n
-        self._model = _Compiled(self._ln_K)
+        self._model = _Compiled(self._ln_K, self._ln_phi)
 
     def with_params(self, params: ParamSet) -> PropertyPackage:
         """Same components and method with different parameters, reusing compiled code.
@@ -194,6 +198,64 @@ class PropertyPackage:
             return cubic.ln_phi(T, P, x, *args, "l") - cubic.ln_phi(T, P, y, *args, "v")
         return self.ln_gamma(theta, T, x) + jnp.log(self.psat(theta, T)) - jnp.log(P)
 
+    def _ln_phi(self, theta, T, P, comp, phase):
+        """Log fugacity coefficients, with f_i = comp_i phi_i P in both phases."""
+        if self.method == "pr":
+            args = (theta["Tc"], theta["Pc"], theta["omega"], _sym(theta["kij"]))
+            return cubic.ln_phi(T, P, comp, *args, phase)
+        if phase == "v":
+            return jnp.zeros_like(comp)
+        return self.ln_gamma(theta, T, comp) + jnp.log(self.psat(theta, T)) - jnp.log(P)
+
+    # ------------------------------------------------------------ validation and domain
+
+    def _composition(self, comp, name="composition"):
+        c = np.asarray(comp, float)
+        if c.shape != (self.n,):
+            raise ValueError(f"{name} must have {self.n} entries, got shape {c.shape}")
+        if not np.all(np.isfinite(c)):
+            raise ValueError(f"{name} must be finite, got {c}")
+        if np.any(c < 0.0):
+            raise ValueError(f"{name} must be non-negative, got {c}")
+        if abs(c.sum() - 1.0) > 1e-8:
+            raise ValueError(f"{name} must sum to 1, got sum {c.sum():.12g}")
+        return c
+
+    @staticmethod
+    def _positive(v, name):
+        v = float(v)
+        if not (math.isfinite(v) and v > 0.0):
+            raise ValueError(f"{name} must be finite and positive, got {v}")
+        return v
+
+    def _params_at(self, T):
+        """Parameters valid at temperature T, plus warnings about the domain.
+
+        Outside a DIPPR-101 fit's temperature range the vapor pressure is an
+        extrapolation: its multiplier gets EXTRAP_REL_SIGMA and PREDICTED. Above a
+        component's critical temperature, vapor pressure has no physical meaning.
+        """
+        warnings: list[str] = []
+        if self.method == "pr":
+            return self.params, warnings
+        params = self.params
+        for i, c in enumerate(self.components):
+            if T > c.Tc.value:
+                warnings.append(f"T = {T:.2f} K is above the critical temperature of {c.name} "
+                                f"({c.Tc.value:.2f} K); its vapor pressure is extrapolated past Tc. "
+                                "A Henry's law or EOS model is needed here.")
+            if c.psat_range is not None and not c.psat_range[0] <= T <= c.psat_range[1]:
+                lo, hi = c.psat_range
+                warnings.append(f"T = {T:.2f} K is outside the vapor pressure fit for {c.name} "
+                                f"({lo:.2f} to {hi:.2f} K); sigma widened to "
+                                f"{EXTRAP_REL_SIGMA:.0%} and source set to PREDICTED.")
+                if params is self.params:
+                    params = copy.deepcopy(self.params)
+                params.sigma["psat_f"][i] = max(params.sigma["psat_f"][i], EXTRAP_REL_SIGMA)
+                params.source["psat_f"][i] = max(params.source["psat_f"][i], int(Source.PREDICTED))
+                params.ref["psat_f"][i] = f"{params.ref['psat_f'][i]}; extrapolated"
+        return params, warnings
+
     # ------------------------------------------------------------ equilibrium
 
     def _wilson(self, T, P):
@@ -220,9 +282,8 @@ class PropertyPackage:
         return float(np.sum(c * K1)) if kind == "bubble" else 1.0 / float(np.sum(c / K1))
 
     def _saturation(self, kind, spec, fixed, comp, uncertainty):
-        comp = np.asarray(comp, float)
-        if abs(comp.sum() - 1.0) > 1e-9:
-            raise ValueError("composition must sum to 1")
+        comp = self._composition(comp, "x" if kind == "bubble" else "y")
+        fixed = self._positive(fixed, "P" if spec == "T" else "T")
         th0 = self.params.means()
         if spec == "T":
             s0 = self._T_guess(fixed, comp, kind)
@@ -237,10 +298,13 @@ class PropertyPackage:
         def out(theta):
             return imp(theta, jnp.asarray(u), fixed, cj)
 
-        result = propagate(out, self.params) if uncertainty else out(th0)
+        checks = self._check_saturation(th0, u, kind, spec, fixed, comp)
+        params, warnings = self._params_at(float(u[-1]) if spec == "T" else fixed)
+        result = propagate(out, params) if uncertainty else out(th0)
         result["x" if kind == "bubble" else "y"] = list(comp)
         result["T" if spec == "P" else "P"] = fixed
-        result["checks"] = self._check_saturation(th0, u, kind, spec, fixed, comp)
+        result["checks"] = checks
+        result["warnings"] = warnings
         return result
 
     def bubble_T(self, P, x, uncertainty=True):
@@ -260,28 +324,79 @@ class PropertyPackage:
         return self._saturation("dew", "P", float(T), y, uncertainty)
 
     def flash_TP(self, T, P, z, uncertainty=True):
-        """Isothermal flash: vapor fraction and phase compositions."""
-        z = np.asarray(z, float)
-        T, P = float(T), float(P)
+        """Isothermal flash: vapor fraction, phase compositions and physics checks.
+
+        A single-phase answer from successive substitution is confirmed with a
+        tangent-plane stability test against the other phase. If the test finds the
+        feed unstable, the flash restarts from the test's K-values. Single-phase
+        results also report the margin to the phase boundary (bubble or dew
+        temperature minus T) with its uncertainty, and the probability that the
+        phase label is right. Liquid-liquid splits are not handled yet.
+        """
+        z = self._composition(z, "z")
+        T, P = self._positive(T, "T"), self._positive(P, "P")
         th0 = self.params.means()
-        u, single = solve_flash(self._model, th0, T, P, z, self._wilson(T, P))
+        Kw = self._wilson(T, P)
+        u, single = solve_flash(self._model, th0, T, P, z, Kw)
+        stability = None
+        if single is not None:
+            feed = "v" if single == 1.0 else "l"
+            stable, tm, K_trial = stability_test(self._model, th0, T, P, z, feed, Kw)
+            stability = {"feed_phase": feed, "tm": tm, "stable": stable}
+            if not stable:
+                u, single = solve_flash(self._model, th0, T, P, z, K_trial)
+                if single is not None:
+                    raise ConvergenceError(
+                        "stability test says two phases but the flash found one; "
+                        f"T = {T} K, P = {P} Pa, z = {z}")
+        params, warnings = self._params_at(T)
         zj = jnp.asarray(z)
 
         if single is not None:
-            phase = "vapor" if single == 1.0 else "liquid"
-            result = {"beta": single, "x": list(z), "y": list(z)}
-            result.update(phase=phase, T=T, P=P, checks={"mass_balance": 0.0})
-            return result
+            return self._single_phase(T, P, z, single, stability, warnings, uncertainty)
 
         imp = self._model.implicit(("flash", "TP"), _flash_out)
 
         def out(theta):
             return imp(theta, jnp.asarray(u), T, P, zj)
 
-        result = propagate(out, self.params) if uncertainty else out(th0)
+        result = propagate(out, params) if uncertainty else out(th0)
         x, y = _flash_xy(jnp.asarray(u[:-1]), u[-1], zj)
         mb = float(jnp.max(jnp.abs((1 - u[-1]) * x + u[-1] * y - zj)))
-        result.update(phase="two-phase", T=T, P=P, checks=self._check_flash(th0, u, T, P, zj, mb))
+        checks = self._check_flash(th0, u, T, P, zj, mb)
+        if stability is not None:
+            checks["stability"] = stability
+        result.update(phase="two-phase", T=T, P=P, checks=checks, warnings=warnings)
+        return result
+
+    def _single_phase(self, T, P, z, beta, stability, warnings, uncertainty):
+        phase = "vapor" if beta == 1.0 else "liquid"
+        ref = f"single {phase} phase (stability test passed): equals feed"
+
+        def exact(v):
+            val = Value(float(v), 0.0, Source.MEASURED, ref)
+            return Estimate(val, ()) if uncertainty else float(v)
+
+        result = {"beta": exact(beta), "x": [exact(v) for v in z], "y": [exact(v) for v in z]}
+        result.update(phase=phase, T=T, P=P, warnings=list(warnings))
+        checks = {"mass_balance": 0.0, "stability": stability}
+        # How far, and how surely, the state is from the phase boundary.
+        margin = prob = None
+        try:
+            if phase == "liquid":
+                Tb = self.bubble_T(P, z, uncertainty=uncertainty)
+                margin = Tb["T"].value - T if uncertainty else Tb["T"] - T
+            else:
+                Td = self.dew_T(P, z, uncertainty=uncertainty)
+                margin = T - Td["T"].value if uncertainty else T - Td["T"]
+        except (ConvergenceError, RuntimeError) as err:
+            result["warnings"].append(f"phase boundary not found ({err}); no phase margin")
+        if margin is not None and uncertainty:
+            prob = 1.0 if margin.sigma == 0 else 0.5 * (1 + math.erf(margin.value / margin.sigma
+                                                                       / math.sqrt(2)))
+        result["boundary_margin_K"] = margin
+        result["phase_probability"] = prob
+        result["checks"] = checks
         return result
 
     # ------------------------------------------------------------ physics checks
@@ -290,8 +405,18 @@ class PropertyPackage:
         f, _ = self._model.fj((kind, spec))
         r = f(jnp.asarray(u), theta, fixed, jnp.asarray(comp))
         checks = {"max_residual": float(jnp.max(jnp.abs(r)))}
-        if np.max(np.abs(u[:-1])) < 1e-4:
-            raise RuntimeError("bubble/dew solver converged to the trivial solution K = 1")
+        # K = 1 is a real answer for a pure component or at an azeotrope. It is only a
+        # false (trivial) root when an EOS gives both phases the same density.
+        if self.method == "pr" and np.max(np.abs(u[:-1])) < 1e-4:
+            T, P = (u[-1], fixed) if spec == "T" else (fixed, float(np.exp(u[-1])))
+            m = theta
+            args = (m["Tc"], m["Pc"], m["omega"], _sym(m["kij"]))
+            c = jnp.asarray(comp)
+            Vl = float(cubic.molar_volume(T, P, c, *args, "l"))
+            Vv = float(cubic.molar_volume(T, P, c, *args, "v"))
+            if abs(Vv - Vl) < 1e-6 * Vv:
+                raise RuntimeError("bubble/dew solver converged to the trivial solution: "
+                                   "both phases have the same density")
         if checks["max_residual"] > 1e-8:
             raise RuntimeError(f"physics check failed: equilibrium residual {checks}")
         return checks
