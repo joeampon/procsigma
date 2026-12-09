@@ -87,6 +87,13 @@ Correlations of the fitted parameters (from `data/nrtl_fits/*.json`):
   - Weakly non-ideal and ideal mixtures do not split.
   - Derivatives match finite differences to 1e-3.
   - Held-out 2-sigma coverage for butanol-water goes from 78 % to 90 % (nested 90 %).
+- Fixed after review: the VLE nested coverage numbers were wrong. `fit_binary.py`
+  matched held-out rows (grouped by study) to a study mask built in CSV order, so each
+  study was scored on another study's rows. Study labels now travel with the held-out
+  predictions (`Calibration.labels`, `nested_coverage`). The arrays are saved in the fit
+  JSON so the metric can be recomputed without refits, and a test checks the matching
+  with rows out of order. The LLE script grouped rows correctly, so its number did not
+  change.
 - Weak or not checked:
   - The LLE stability test starts trial phases near each pure component and at one more
     point. It is not a global minimization of the tangent-plane distance.
@@ -134,6 +141,12 @@ Correlations of the fitted parameters (from `data/nrtl_fits/*.json`):
 
 - Checked: outside a DIPPR-101 range, vapor pressure sigma widens to 5 %, the source
   becomes PREDICTED, and a warning is given. Above Tc, a warning is given.
+- Fixed after review: the column used to propagate the raw parameters. It now applies
+  the same widening over its whole temperature range (feed and all stages), including
+  the DIPPR-106 heat of vaporization range. It returns the warnings, and with
+  `strict=True` it raises instead. Tests: B1 gives no warnings; with an artificially
+  narrow water vapor pressure range, the column warns, gives the same solution with wider
+  sigma, and fails in strict mode.
 - Not handled:
   - Fitted NRTL parameters carry no temperature range, so using them outside the data
     (ethanol-water VLE 307 to 373 K, methanol-water 314 to 373 K, butanol-water LLE 288 to

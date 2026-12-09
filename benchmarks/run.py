@@ -49,6 +49,7 @@ def run_b1(spec, calibrated=False):
         "reboiler duty kW": _est(r["Q_reboiler_kW"]),
         "stage temperatures K": [_est(e) for e in r["T_stages"]],
         "checks": r["checks"],
+        "domain_warnings": r["warnings"],
         "seconds": round(time.time() - t, 1),
     }
 

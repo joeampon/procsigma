@@ -16,7 +16,7 @@ import sys
 
 import numpy as np
 
-from procsigma.calibrate import _coverage, loso_calibrate_lle, solve_sigma_delta
+from procsigma.calibrate import loso_calibrate_lle, nested_coverage
 from procsigma.data import HERE, LLE_SYSTEMS, load_lle
 from procsigma.fit import fit_lle
 from procsigma.props import PropertyPackage
@@ -54,16 +54,8 @@ def main(system):
     start = pkg.with_params(p)
     cal = loso_calibrate_lle(pkg, pts, FREE, SIGMA_LNX, start=start)
     log("calibration done")
-    doi = np.array([q["doi"] for q in sorted(pts, key=lambda q: (q["doi"], q["T"]))])
-    nR, nV = [], []
-    for s in cal.studies:
-        m = doi == s
-        sd = solve_sigma_delta(cal.residuals[~m], cal.var_param[~m], cal.var_unit[~m])
-        nR.append(cal.residuals[m])
-        nV.append(cal.var_param[m] + cal.var_unit[m] * sd**2)
-    nR, nV = np.vstack(nR).ravel(), np.vstack(nV).ravel()
-    per_study = {s: {"n": int(np.sum(doi == s)),
-                     "rmse_lnx_refit": float(np.sqrt(np.mean(cal.residuals[doi == s] ** 2)))}
+    per_study = {s: {"n": int(np.sum(cal.labels == s)),
+                     "rmse_lnx_refit": float(np.sqrt(np.mean(cal.residuals[cal.labels == s] ** 2)))}
                  for s in cal.studies}
     try:
         chemsep = rmse_lnx(pkg, pts)
@@ -88,8 +80,10 @@ def main(system):
             "coverage_held_out_before": cal.coverage_before,
             "coverage_held_out_after": cal.coverage_after,
             "nested_method": "fast (only sigma_delta nested)",
-            "coverage_nested": {"all": _coverage(nR, nV)},
+            "coverage_nested": nested_coverage(cal),
         },
+        "held_out": {"study": cal.labels.tolist(), "residual": cal.residuals.tolist(),
+                     "var_param": cal.var_param.tolist(), "var_unit": cal.var_unit.tolist()},
     }
     path = HERE / "nrtl_fits" / f"{system}_lle.json"
     path.write_text(json.dumps(out, indent=1) + "\n")

@@ -1,0 +1,6 @@
+# Pinned data files are checksummed byte for byte (data/*/README.md lists each SHA-256).
+# Keep their LF line endings on every platform: no CRLF conversion on Windows checkouts.
+src/procsigma/data/**/*.csv -text diff
+src/procsigma/data/**/*.json -text diff
+benchmarks/**/*.csv -text diff
+benchmarks/**/*.json -text diff

@@ -1132,7 +1132,8 @@
     "energy_balance_kW": 3.410605131648481e-13,
     "flows_positive": true
    },
-   "seconds": 13.4
+   "domain_warnings": [],
+   "seconds": 18.6
   },
   "calibrated (fitted to measured data, error bars checked on held-out studies)": {
    "distillate ethanol mole fraction": {
@@ -1160,7 +1161,7 @@
       "param": "group:ethanol_water_fit",
       "index": [],
       "sigma": 0.0015367031915348034,
-      "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+      "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
      }
     ]
    },
@@ -1189,7 +1190,7 @@
       "param": "group:ethanol_water_fit",
       "index": [],
       "sigma": 0.0001899296079423384,
-      "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+      "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
      }
     ]
    },
@@ -1218,7 +1219,7 @@
       "param": "group:ethanol_water_fit",
       "index": [],
       "sigma": 0.48699169006018106,
-      "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+      "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
      }
     ]
    },
@@ -1247,7 +1248,7 @@
       "param": "group:ethanol_water_fit",
       "index": [],
       "sigma": 1.1153187635189947,
-      "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+      "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
      }
     ]
    },
@@ -1277,7 +1278,7 @@
        "param": "group:ethanol_water_fit",
        "index": [],
        "sigma": 0.024754911356940187,
-       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
       }
      ]
     },
@@ -1306,7 +1307,7 @@
        "param": "group:ethanol_water_fit",
        "index": [],
        "sigma": 0.026115208089080386,
-       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
       }
      ]
     },
@@ -1335,7 +1336,7 @@
        "param": "group:ethanol_water_fit",
        "index": [],
        "sigma": 0.027456886265000046,
-       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
       }
      ]
     },
@@ -1364,7 +1365,7 @@
        "param": "group:ethanol_water_fit",
        "index": [],
        "sigma": 0.028785062596866237,
-       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
       }
      ]
     },
@@ -1393,7 +1394,7 @@
        "param": "group:ethanol_water_fit",
        "index": [],
        "sigma": 0.03010908040441606,
-       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
       }
      ]
     },
@@ -1422,7 +1423,7 @@
        "param": "group:ethanol_water_fit",
        "index": [],
        "sigma": 0.031441191710721156,
-       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
       }
      ]
     },
@@ -1451,7 +1452,7 @@
        "param": "group:ethanol_water_fit",
        "index": [],
        "sigma": 0.03279617196150512,
-       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
       }
      ]
     },
@@ -1480,7 +1481,7 @@
        "param": "group:ethanol_water_fit",
        "index": [],
        "sigma": 0.03419155188705211,
-       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
       }
      ]
     },
@@ -1509,7 +1510,7 @@
        "param": "group:ethanol_water_fit",
        "index": [],
        "sigma": 0.035648360993319424,
-       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
       }
      ]
     },
@@ -1538,7 +1539,7 @@
        "param": "group:ethanol_water_fit",
        "index": [],
        "sigma": 0.03719242026145056,
-       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
       }
      ]
     },
@@ -1567,7 +1568,7 @@
        "param": "group:ethanol_water_fit",
        "index": [],
        "sigma": 0.03885635427706677,
-       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
       }
      ]
     },
@@ -1596,7 +1597,7 @@
        "param": "group:ethanol_water_fit",
        "index": [],
        "sigma": 0.04068265691996408,
-       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
       }
      ]
     },
@@ -1625,7 +1626,7 @@
        "param": "group:ethanol_water_fit",
        "index": [],
        "sigma": 0.04272837697720539,
-       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
       }
      ]
     },
@@ -1654,7 +1655,7 @@
        "param": "group:ethanol_water_fit",
        "index": [],
        "sigma": 0.045072298112825385,
-       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
       }
      ]
     },
@@ -1683,7 +1684,7 @@
        "param": "group:ethanol_water_fit",
        "index": [],
        "sigma": 0.04782566665216338,
-       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
       }
      ]
     },
@@ -1712,7 +1713,7 @@
        "param": "group:ethanol_water_fit",
        "index": [],
        "sigma": 0.051146135308714674,
-       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
       }
      ]
     },
@@ -1741,7 +1742,7 @@
        "param": "group:ethanol_water_fit",
        "index": [],
        "sigma": 0.05524316537065961,
-       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
       }
      ]
     },
@@ -1770,7 +1771,7 @@
        "param": "group:ethanol_water_fit",
        "index": [],
        "sigma": 0.060290837269884004,
-       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
       }
      ]
     },
@@ -1799,7 +1800,7 @@
        "param": "group:ethanol_water_fit",
        "index": [],
        "sigma": 0.06577657273046535,
-       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
       }
      ]
     },
@@ -1820,7 +1821,7 @@
        "param": "group:ethanol_water_fit",
        "index": [],
        "sigma": 0.06644185084027573,
-       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
       },
       {
        "param": "psat_f",
@@ -1849,7 +1850,7 @@
        "param": "group:ethanol_water_fit",
        "index": [],
        "sigma": 0.06646837685588118,
-       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
       },
       {
        "param": "psat_f",
@@ -1878,7 +1879,7 @@
        "param": "group:ethanol_water_fit",
        "index": [],
        "sigma": 0.06656585105900954,
-       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
       },
       {
        "param": "psat_f",
@@ -1907,7 +1908,7 @@
        "param": "group:ethanol_water_fit",
        "index": [],
        "sigma": 0.06692073987552552,
-       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
       },
       {
        "param": "psat_f",
@@ -1936,7 +1937,7 @@
        "param": "group:ethanol_water_fit",
        "index": [],
        "sigma": 0.06819965576570582,
-       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
       },
       {
        "param": "psat_f",
@@ -1965,7 +1966,7 @@
        "param": "group:ethanol_water_fit",
        "index": [],
        "sigma": 0.07274978215199572,
-       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
       },
       {
        "param": "psat_f",
@@ -1994,7 +1995,7 @@
        "param": "group:ethanol_water_fit",
        "index": [],
        "sigma": 0.08837921019209799,
-       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
       },
       {
        "param": "dhvap_f",
@@ -2023,7 +2024,7 @@
        "param": "group:ethanol_water_fit",
        "index": [],
        "sigma": 0.1339244893586432,
-       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
       },
       {
        "param": "dhvap_f",
@@ -2052,7 +2053,7 @@
        "param": "group:ethanol_water_fit",
        "index": [],
        "sigma": 0.20037927680908302,
-       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
       },
       {
        "param": "dhvap_f",
@@ -2081,7 +2082,7 @@
        "param": "group:ethanol_water_fit",
        "index": [],
        "sigma": 0.16010795751104717,
-       "ref": "fit to 214 ThermoML points, 12 studies (data/vle/README.md)"
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/vle/README.md)"
       },
       {
        "param": "psat_f",
@@ -2131,7 +2132,8 @@
     "energy_balance_kW": 1.7053025658242404e-13,
     "flows_positive": true
    },
-   "seconds": 7.9
+   "domain_warnings": [],
+   "seconds": 11.4
   }
  },
  "compare": [

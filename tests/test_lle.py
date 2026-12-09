@@ -76,12 +76,10 @@ def test_lle_needs_an_activity_model():
 
 
 def test_butanol_water_lle_dataset_is_the_published_one():
-    import hashlib
 
-    from procsigma.data import HERE, load_lle
+    from procsigma.data import HERE, load_lle, sha256_lf
 
-    data = (HERE / "lle" / "butanol_water_thermoml.csv").read_bytes()
-    assert hashlib.sha256(data).hexdigest() == \
+    assert sha256_lf(HERE / "lle" / "butanol_water_thermoml.csv") == \
         "19fe71c00ada422cb8de2e198a520df3482181e19c06daa21523b97187a8d5cf"
     pts = load_lle("butanol_water")
     assert len(pts) == 51 and len({p["doi"] for p in pts}) == 17

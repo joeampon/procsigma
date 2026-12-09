@@ -177,9 +177,16 @@ def _compiled(pkg, spec):
     return _CACHE[key]
 
 
-def distillation_column(pkg, spec: ColumnSpec, uncertainty=True):
+def distillation_column(pkg, spec: ColumnSpec, uncertainty=True, strict=False):
     """Solve the column. Returns distillate and bottoms compositions, duties [kW],
-    stage temperatures [K], flows, and physics checks."""
+    stage temperatures [K], flows, physics checks and domain warnings.
+
+    Uncertainty is propagated with parameters adjusted to the column's temperature
+    range (feed and all stages): where a vapor pressure or heat of vaporization
+    correlation is used outside its fitted range, its sigma is widened and its source
+    set to PREDICTED, as in the property package. With ``strict=True`` any such
+    extrapolation raises ``ValueError`` instead.
+    """
     if pkg.method == "pr":
         raise NotImplementedError("columns need enthalpy, which PR does not have yet")
     pkg._composition(spec.feed_z, "feed_z")
@@ -192,15 +199,20 @@ def distillation_column(pkg, spec: ColumnSpec, uncertainty=True):
     u = _newton(lambda u_, th, *a: f(u_, th), lambda u_, th, *a: j(u_, th), u0, th0, (),
                 max_step, tol=1e-9, maxiter=100)
     uj = jnp.asarray(u)
+    _, T_st, L, V, TF = (np.asarray(a) for a in _unpack(uj, N, n))
+    T_lo, T_hi = float(min(T_st.min(), TF)), float(max(T_st.max(), TF))
+    params, warnings = pkg._params_over(T_lo, T_hi)
+    if strict and warnings:
+        raise ValueError("column runs outside the validated property range: "
+                         + " ".join(warnings))
 
     def outputs(theta):
         return out_fn(theta, uj)
 
-    result = propagate(outputs, pkg.params) if uncertainty else {
+    result = propagate(outputs, params) if uncertainty else {
         k: np.asarray(v) for k, v in outputs(th0).items()}
-    _, _, L, V, TF = (np.asarray(a) for a in _unpack(jnp.asarray(u), N, n))
-    result.update(L=L, V=V, T_feed=float(TF), checks=_checks(pkg, spec, u, th0, res, result,
-                                                                 uncertainty))
+    result.update(L=L, V=V, T_feed=float(TF), warnings=warnings,
+                  checks=_checks(pkg, spec, u, th0, res, result, uncertainty))
     return result
 
 

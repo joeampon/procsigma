@@ -56,3 +56,16 @@ def test_calibrated_package_carries_fit_and_model_error():
     params = {c.param for c in est.budget}
     assert "gE_delta" in params and "group:ethanol_water_fit" in params
     assert sum(c.variance for c in est.budget) == pytest.approx(est.value.sigma**2)
+
+
+def test_nested_coverage_matches_rows_by_study_label():
+    from procsigma.calibrate import _calibration, nested_coverage
+
+    # Study "b" is badly off; rows are deliberately not grouped or sorted by study.
+    labels = np.array(["b", "a", "c", "b", "a", "c"])
+    R = np.array([[5.0], [0.1], [-0.2], [5.0], [-0.1], [0.2]])
+    ones = np.ones_like(R)
+    cal = _calibration(labels, R, ones, ones)
+    nested = nested_coverage(cal)
+    # Scoring "b" with sigma_delta from "a" and "c" (which need none) must miss both b rows.
+    assert nested["all"]["within_2_sigma"] == pytest.approx(4 / 6)

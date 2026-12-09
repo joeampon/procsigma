@@ -21,7 +21,13 @@ import sys
 
 import numpy as np
 
-from procsigma.calibrate import _coverage, held_out_predictions, loso_calibrate, solve_sigma_delta
+from procsigma.calibrate import (
+    _coverage,
+    held_out_predictions,
+    loso_calibrate,
+    nested_coverage,
+    solve_sigma_delta,
+)
 from procsigma.data import HERE, SYSTEMS, load_vle
 from procsigma.fit import fit_vle
 from procsigma.props import PropertyPackage
@@ -63,27 +69,30 @@ def main(system, full_nested=False):
     res = fit_vle(pkg, pts, FREE, ref=f"ThermoML: {len(studies)} studies, see data/vle/README.md")
     log(f"{system}: full fit done, reduced chi2 {res.reduced_chi2:.2f}")
     start = warm_start(pkg, res.values)
-    loso = {}
-    for doi in sorted({p["doi"] for p in pts}):
-        train = [p for p in pts if p["doi"] != doi]
-        test = [p for p in pts if p["doi"] == doi]
-        r = fit_vle(start, train, FREE)
-        loso[doi] = {"n": len(test), "chemsep": rmse(pkg, test), "refit": rmse(r.package, test)}
-    log(f"{system}: {len(pts)} points, {len(studies)} studies; LOSO RMSE done")
     cal = loso_calibrate(start, pts, FREE)
-    log("calibration done; nested check", "full" if full_nested else "fast")
-    doi = np.array([p["doi"] for p in pts])
-    nested_R, nested_V = [], []
+    log(f"{system}: {len(pts)} points, {len(studies)} studies; held-out refits done")
+    # Held-out RMSE of the refits comes from the same refits as the calibration.
+    loso = {}
     for s in cal.studies:
-        m = doi == s
-        if full_nested:
+        m = cal.labels == s
+        test = [p for p in pts if p["doi"] == s]
+        loso[s] = {"n": int(m.sum()), "chemsep": rmse(pkg, test),
+                   "refit": {"T_K": float(np.sqrt(np.mean(cal.residuals[m, 0] ** 2))),
+                             "y": float(np.sqrt(np.mean(cal.residuals[m, 1] ** 2)))}}
+    if full_nested:
+        log("nested check: full (one more round of refits per study)")
+        nR, nV = [], []
+        for s in cal.studies:
+            m = cal.labels == s
             _, R, Vp, Vu = held_out_predictions(start, [p for p in pts if p["doi"] != s], FREE)
-        else:
-            R, Vp, Vu = cal.residuals[~m], cal.var_param[~m], cal.var_unit[~m]
-        sd = solve_sigma_delta(R, Vp, Vu)
-        nested_R.append(cal.residuals[m])
-        nested_V.append(cal.var_param[m] + cal.var_unit[m] * sd**2)
-    nR, nV = np.vstack(nested_R), np.vstack(nested_V)
+            sd = solve_sigma_delta(R, Vp, Vu)
+            nR.append(cal.residuals[m])
+            nV.append(cal.var_param[m] + cal.var_unit[m] * sd**2)
+        nR, nV = np.vstack(nR), np.vstack(nV)
+        nested = {"all": _coverage(nR.ravel(), nV.ravel()),
+                  "T": _coverage(nR[:, 0], nV[:, 0]), "y": _coverage(nR[:, 1], nV[:, 1])}
+    else:
+        nested = nested_coverage(cal)
     out = {
         "system": system,
         "n_points": len(pts),
@@ -102,10 +111,10 @@ def main(system, full_nested=False):
             "coverage_held_out_before": cal.coverage_before,
             "coverage_held_out_after": cal.coverage_after,
             "nested_method": "full" if full_nested else "fast (only sigma_delta nested)",
-            "coverage_nested": {"all": _coverage(nR.ravel(), nV.ravel()),
-                                "T": _coverage(nR[:, 0], nV[:, 0]),
-                                "y": _coverage(nR[:, 1], nV[:, 1])},
+            "coverage_nested": nested,
         },
+        "held_out": {"study": cal.labels.tolist(), "residual": cal.residuals.tolist(),
+                     "var_param": cal.var_param.tolist(), "var_unit": cal.var_unit.tolist()},
     }
     path = HERE / "nrtl_fits" / f"{system}.json"
     path.parent.mkdir(exist_ok=True)

@@ -8,6 +8,17 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 
+def sha256_lf(path) -> str:
+    """SHA-256 of a text data file with CRLF read as LF.
+
+    The published checksums are of the LF files in the repository. ``.gitattributes``
+    keeps them LF on checkout, and this makes the check independent of line endings
+    for copies that were converted anyway (e.g. a Windows checkout made before that)."""
+    import hashlib
+
+    return hashlib.sha256(Path(path).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
 # system -> component names (light component first, as in the CSV columns)
 SYSTEMS = {
     "ethanol_water": ("ethanol", "water"),

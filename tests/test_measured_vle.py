@@ -1,12 +1,11 @@
 """NRTL regressed to measured VLE from the ThermoML archive."""
 
-import hashlib
 
 import numpy as np
 import pytest
 
 from procsigma import Source
-from procsigma.data import HERE, load_vle
+from procsigma.data import HERE, load_vle, sha256_lf
 from procsigma.fit import fit_vle
 from procsigma.props import PropertyPackage
 
@@ -24,8 +23,7 @@ FREE = [("nrtl_b", (0, 1)), ("nrtl_b", (1, 0)), ("nrtl_alpha", (0, 1))]
 @pytest.mark.parametrize("system", sorted(DATASETS))
 def test_dataset_is_the_published_one(system):
     sha, n, k = DATASETS[system]
-    data = (HERE / "vle" / f"{system}_thermoml.csv").read_bytes()
-    assert hashlib.sha256(data).hexdigest() == sha
+    assert sha256_lf(HERE / "vle" / f"{system}_thermoml.csv") == sha
     pts = load_vle(system)
     assert len(pts) == n
     assert len({p["doi"] for p in pts}) == k
@@ -72,3 +70,10 @@ def test_fitted_parameters_file_is_current(system, request):
     sigma = np.sqrt(np.diag(res.cov))
     assert np.all(np.abs(np.asarray(saved["values"]) - res.values) < 1e-3 * sigma)
     np.testing.assert_allclose(saved["cov"], res.cov, rtol=1e-3, atol=1e-6 * np.abs(res.cov).max())
+
+
+def test_dataset_checksum_ignores_crlf_line_endings(tmp_path):
+    src = HERE / "vle" / "ethanol_water_thermoml.csv"
+    crlf = tmp_path / "crlf.csv"
+    crlf.write_bytes(src.read_bytes().replace(b"\n", b"\r\n"))
+    assert sha256_lf(crlf) == sha256_lf(src) == DATASETS["ethanol_water"][0]

@@ -328,6 +328,34 @@ class PropertyPackage:
                 params.ref["psat_f"][i] = f"{params.ref['psat_f'][i]}; outside checked range"
         return params, warnings
 
+    def _params_over(self, T_lo, T_hi):
+        """Parameters valid over a temperature range [T_lo, T_hi], plus warnings.
+
+        Applies ``_params_at`` at both ends (the domains are intervals, so the ends are
+        enough) and keeps the wider sigma and weaker source of the two. Also checks the
+        DIPPR-106 heat of vaporization range, which only matters where enthalpy is used.
+        """
+        lo, w_lo = self._params_at(float(T_lo))
+        hi, w_hi = self._params_at(float(T_hi))
+        params = copy.deepcopy(lo)
+        for k in params.sigma:
+            params.sigma[k] = np.maximum(lo.sigma[k], hi.sigma[k])
+            params.source[k] = np.maximum(lo.source[k], hi.source[k])
+            params.ref[k] = np.where(hi.sigma[k] > lo.sigma[k], hi.ref[k], lo.ref[k])
+        warnings = list(dict.fromkeys(w_lo + w_hi))
+        for i, c in enumerate(self.components):
+            r = c.hvap_range
+            if r is not None and (T_lo < r[0] or T_hi > r[1]):
+                warnings.append(f"{T_lo:.2f} to {T_hi:.2f} K reaches outside the heat of "
+                                f"vaporization fit for {c.name} ({r[0]:.2f} to {r[1]:.2f} K); "
+                                f"sigma widened to {EXTRAP_REL_SIGMA:.0%} and source set to "
+                                "PREDICTED.")
+                params.sigma["dhvap_f"][i] = max(params.sigma["dhvap_f"][i], EXTRAP_REL_SIGMA)
+                params.source["dhvap_f"][i] = max(params.source["dhvap_f"][i],
+                                                  int(Source.PREDICTED))
+                params.ref["dhvap_f"][i] = f"{params.ref['dhvap_f'][i]}; extrapolated"
+        return params, warnings
+
     # ------------------------------------------------------------ equilibrium
 
     def _wilson(self, T, P):

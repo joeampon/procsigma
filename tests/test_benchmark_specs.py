@@ -3,10 +3,11 @@
 These tests check the specifications only. They do not run any benchmark.
 """
 
-import hashlib
 from pathlib import Path
 
 import pytest
+
+from procsigma.data import sha256_lf
 
 yaml = pytest.importorskip("yaml")
 
@@ -63,8 +64,7 @@ def test_parameters_are_pinned(path):
     assert params["references"], "every spec must cite its parameter sources"
     assert {"aspen_plus", "dwsim"} <= params["reference_tools"].keys()
     if shared["sha256"] is not None:
-        data = (ROOT / shared["file"]).read_bytes()
-        assert hashlib.sha256(data).hexdigest() == shared["sha256"], (
+        assert sha256_lf(ROOT / shared["file"]) == shared["sha256"], (
             f"{shared['file']} changed without updating its pinned hash"
         )
     if spec["status"] == "frozen":

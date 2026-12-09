@@ -31,9 +31,10 @@ class Calibration:
     coverage_after: dict
     n_points: int
     studies: list
-    residuals: np.ndarray  # held-out residuals [T, y] per point
+    residuals: np.ndarray  # held-out residuals per point, one column per quantity
     var_param: np.ndarray  # predicted variance without the error term
     var_unit: np.ndarray  # variance per unit sigma_delta^2
+    labels: np.ndarray  # study of each row of residuals, var_param and var_unit
 
 
 def _coverage(r, var):
@@ -43,9 +44,12 @@ def _coverage(r, var):
 
 
 def held_out_predictions(pkg, points, free, sigma_meas=(0.1, 0.005), study_key="doi"):
-    """Leave-one-study-out residuals and predicted variances for T and y."""
+    """Leave-one-study-out residuals and predicted variances for T and y.
+
+    Returns ``(labels, R, Vp, Vu)``: ``labels[k]`` is the study that row k of the arrays
+    belongs to. Rows are grouped by study, not in the order of ``points``."""
     studies = sorted({p[study_key] for p in points})
-    R, Vp, Vu = [], [], []
+    R, Vp, Vu, labels = [], [], [], []
     for s in studies:
         train = [p for p in points if p[study_key] != s]
         test = [p for p in points if p[study_key] == s]
@@ -54,6 +58,7 @@ def held_out_predictions(pkg, points, free, sigma_meas=(0.1, 0.005), study_key="
         probe.sigma["gE_delta"][0] = 1.0
         probe_pkg = fitted.with_params(probe)
         for p in test:
+            labels.append(s)
             o = probe_pkg.bubble_T(p["P"], p["x"])
             for est, meas, sm in ((o["T"], p["T"], sigma_meas[0]),
                                   (o["y"][0], p["y"][0], sigma_meas[1])):
@@ -61,7 +66,7 @@ def held_out_predictions(pkg, points, free, sigma_meas=(0.1, 0.005), study_key="
                 R.append(est.value.value - meas)
                 Vp.append(est.value.sigma**2 - unit + sm**2)
                 Vu.append(unit)
-    return studies, np.array(R).reshape(-1, 2), np.array(Vp).reshape(-1, 2), \
+    return np.array(labels), np.array(R).reshape(-1, 2), np.array(Vp).reshape(-1, 2), \
         np.array(Vu).reshape(-1, 2)
 
 
@@ -81,11 +86,35 @@ def solve_sigma_delta(R, Vp, Vu):
 
 
 def loso_calibrate(pkg, points, free, sigma_meas=(0.1, 0.005), study_key="doi"):
-    studies, R, Vp, Vu = held_out_predictions(pkg, points, free, sigma_meas, study_key)
+    labels, R, Vp, Vu = held_out_predictions(pkg, points, free, sigma_meas, study_key)
+    return _calibration(labels, R, Vp, Vu)
+
+
+def _calibration(labels, R, Vp, Vu):
     sd = solve_sigma_delta(R, Vp, Vu)
     return Calibration(sd, _coverage(R.ravel(), Vp.ravel()),
-                       _coverage(R.ravel(), (Vp + Vu * sd**2).ravel()), len(R), studies,
-                       R, Vp, Vu)
+                       _coverage(R.ravel(), (Vp + Vu * sd**2).ravel()), len(R),
+                       sorted(set(labels.tolist())), R, Vp, Vu, labels)
+
+
+def nested_coverage(cal: Calibration) -> dict:
+    """Coverage when sigma_delta is calibrated without the study being scored.
+
+    For each study s, sigma_delta is solved from the other studies' held-out rows and
+    applied to the rows of s; rows are matched by ``cal.labels``. The refits behind the
+    held-out predictions are reused, so only the sigma_delta step is nested."""
+    R, V = [], []
+    for s in cal.studies:
+        m = cal.labels == s
+        sd = solve_sigma_delta(cal.residuals[~m], cal.var_param[~m], cal.var_unit[~m])
+        R.append(cal.residuals[m])
+        V.append(cal.var_param[m] + cal.var_unit[m] * sd**2)
+    R, V = np.vstack(R), np.vstack(V)
+    out = {"all": _coverage(R.ravel(), V.ravel())}
+    if R.shape[1] == 2:
+        out["T"] = _coverage(R[:, 0], V[:, 0])
+        out["y"] = _coverage(R[:, 1], V[:, 1])
+    return out
 
 
 def apply_calibration(pkg, sigma_delta, ref):
@@ -104,7 +133,7 @@ def held_out_lle_predictions(pkg, points, free, sigma_lnx=0.03, study_key="doi",
     Studies with a single point are kept: each still tests the model on data the
     refit has not seen. ``start``, if given, is the package refits start from."""
     studies = sorted({p[study_key] for p in points})
-    R, Vp, Vu = [], [], []
+    R, Vp, Vu, labels = [], [], [], []
     for s in studies:
         train = [p for p in points if p[study_key] != s]
         test = [p for p in points if p[study_key] == s]
@@ -118,16 +147,14 @@ def held_out_lle_predictions(pkg, points, free, sigma_lnx=0.03, study_key="doi",
                 est = o["x_" + p["phase"]][0]
                 x = est.value.value
                 unit = sum(c.variance for c in est.budget if c.param == "gE_delta") / x**2
+                labels.append(s)
                 R.append(np.log(x) - np.log(p["x"]))
                 Vp.append(est.value.sigma**2 / x**2 - unit + sigma_lnx**2)
                 Vu.append(unit)
-    return studies, np.array(R)[:, None], np.array(Vp)[:, None], np.array(Vu)[:, None]
+    return np.array(labels), np.array(R)[:, None], np.array(Vp)[:, None], np.array(Vu)[:, None]
 
 
 def loso_calibrate_lle(pkg, points, free, sigma_lnx=0.03, study_key="doi", start=None):
     """``loso_calibrate`` for binary liquid-liquid data (residuals in ln x)."""
-    studies, R, Vp, Vu = held_out_lle_predictions(pkg, points, free, sigma_lnx, study_key, start)
-    sd = solve_sigma_delta(R, Vp, Vu)
-    return Calibration(sd, _coverage(R.ravel(), Vp.ravel()),
-                       _coverage(R.ravel(), (Vp + Vu * sd**2).ravel()), len(R), studies,
-                       R, Vp, Vu)
+    labels, R, Vp, Vu = held_out_lle_predictions(pkg, points, free, sigma_lnx, study_key, start)
+    return _calibration(labels, R, Vp, Vu)

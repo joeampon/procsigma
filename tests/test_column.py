@@ -90,3 +90,25 @@ def test_bad_column_specs_are_rejected():
         ColumnSpec(30, 1, 101325.0, 3.0, 11.0, 100.0, (0.1, 0.9))
     with pytest.raises(ValueError):
         ColumnSpec(30, 20, 101325.0, 3.0, 120.0, 100.0, (0.1, 0.9))
+
+
+def test_b1_stays_inside_validated_ranges(b1):
+    _, _, r = b1
+    assert r["warnings"] == []
+
+
+def test_column_outside_a_correlation_range_widens_sigma_or_fails(b1):
+    import dataclasses
+
+    pkg, spec, base = b1
+    narrow = copy.copy(pkg)  # same compiled model; only the declared ranges change
+    narrow.components = [dataclasses.replace(c, psat_range=(300.0, 360.0))
+                         if c.name == "water" else c for c in pkg.components]
+    r = distillation_column(narrow, spec)
+    assert any("water" in w and "outside the vapor pressure fit" in w for w in r["warnings"])
+    # Same solution, wider error bars, weaker source.
+    assert r["x_bottoms"][0].value.value == pytest.approx(base["x_bottoms"][0].value.value)
+    assert r["Q_reboiler_kW"].value.sigma > base["Q_reboiler_kW"].value.sigma
+    assert r["Q_reboiler_kW"].value.source >= base["Q_reboiler_kW"].value.source
+    with pytest.raises(ValueError, match="outside the validated property range"):
+        distillation_column(narrow, spec, strict=True)
