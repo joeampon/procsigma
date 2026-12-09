@@ -1,0 +1,32 @@
+id: b3_methanol_loop
+name: Methanol synthesis loop with recycle and purge
+tests:
+  - cubic equation of state at high pressure
+  - kinetic plug-flow reactor (Vanden Bussche and Froment, 1996)
+  - recycle with purge, compressors, flash separation
+property_method: SRK (Peng-Robinson run as a second case)
+components: [hydrogen, carbon monoxide, carbon dioxide, methane, methanol, water]
+feeds:
+  MAKEUP:
+    flow_kmol_h: 100.0
+    mole_fractions: {hydrogen: 0.70, carbon monoxide: 0.20, carbon dioxide: 0.07, methane: 0.03}
+    pressure_bar: 50.0
+    temperature_C: 40.0
+units:
+  K1: {type: makeup compressor, outlet_bar: 75.0, isentropic_efficiency: 0.75}
+  R1:
+    type: plug-flow reactor, isothermal
+    temperature_C: 250.0
+    pressure_bar: 75.0
+    kinetics: Vanden Bussche and Froment (1996), Cu/ZnO/Al2O3
+    catalyst_kg: 10000.0   # draft value, to be tuned so single-pass CO conversion is 30-50 %
+  E1: {type: cooler, outlet_C: 35.0}
+  F1: {type: two-phase flash, temperature_C: 35.0, pressure_bar: 74.0}
+  S1: {type: splitter on F1 vapor, purge_fraction: 0.02}
+  K2: {type: recycle compressor, outlet_bar: 75.0, isentropic_efficiency: 0.75}
+aspen_blocks: [Compr, Mixer, RPlug, Heater, Flash2, FSplit]
+compare:
+  - {quantity: crude methanol flow from F1 liquid, tolerance: "1% relative"}
+  - {quantity: recycle flow, tolerance: "1% relative"}
+  - {quantity: purge composition, tolerance: "0.002 absolute"}
+  - {quantity: total compressor power, tolerance: "1% relative"}

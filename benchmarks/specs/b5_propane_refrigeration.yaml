@@ -1,0 +1,26 @@
+id: b5_propane_refrigeration
+name: Propane refrigeration cycle
+tests:
+  - closed material loop with no fresh feed
+  - compressor, valve, condenser and evaporator energy balances
+  - design spec (circulation rate set to meet a cooling duty)
+  - cross-check of the cubic EOS against CoolProp reference propane
+property_method: Peng-Robinson (CoolProp reference EOS as a second case)
+components: [propane]
+feeds:
+  LOOP_INIT:
+    flow_kmol_h: 100.0      # initial guess only; the design spec sets the real value
+    mole_fractions: {propane: 1.0}
+    condition: saturated vapor at evaporator pressure
+units:
+  EV1: {type: evaporator, outlet: saturated vapor, temperature_C: -30.0, duty_kW: 1000.0}
+  K1: {type: compressor, isentropic_efficiency: 0.75, outlet: condenser pressure}
+  CN1: {type: condenser, outlet: saturated liquid, temperature_C: 40.0}
+  V1: {type: isenthalpic valve, outlet: evaporator pressure}
+  DS1: {type: design spec, vary: circulation rate, target: "EV1 duty = 1000 kW"}
+aspen_blocks: [Heater, Compr, Valve, Design Spec]
+compare:
+  - {quantity: propane circulation rate, tolerance: "1% relative"}
+  - {quantity: compressor power, tolerance: "1% relative"}
+  - {quantity: coefficient of performance, tolerance: "1% relative"}
+  - {quantity: evaporator and condenser pressures, tolerance: "0.5% relative"}

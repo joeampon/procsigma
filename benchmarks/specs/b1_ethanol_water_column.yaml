@@ -1,0 +1,29 @@
+id: b1_ethanol_water_column
+name: Ethanol-water distillation
+tests:
+  - NRTL activity model near an azeotrope
+  - rigorous equilibrium-stage column (Aspen RadFrac equivalent)
+  - condenser and reboiler energy balances
+property_method: NRTL (ideal vapor)
+components: [ethanol, water]
+feeds:
+  F1:
+    flow_kmol_h: 100.0
+    mole_fractions: {ethanol: 0.10, water: 0.90}
+    pressure_bar: 1.01325
+    condition: saturated liquid (vapor fraction 0)
+units:
+  C1:
+    type: equilibrium-stage column
+    stages: 30            # Aspen numbering, stage 1 = total condenser, stage 30 = kettle reboiler
+    feed_stage: 20        # on-stage
+    pressure_bar: 1.01325 # uniform, no pressure drop
+    reflux_ratio_molar: 3.0
+    distillate_kmol_h: 11.0
+aspen_blocks: [RadFrac]
+compare:
+  - {quantity: distillate ethanol mole fraction, tolerance: "0.001 absolute"}
+  - {quantity: bottoms ethanol mole fraction, tolerance: "1% relative or 1e-6 absolute"}
+  - {quantity: condenser duty, tolerance: "1% relative"}
+  - {quantity: reboiler duty, tolerance: "1% relative"}
+  - {quantity: stage temperature profile, tolerance: "0.2 K max on any stage"}

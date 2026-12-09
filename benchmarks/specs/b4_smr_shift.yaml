@@ -1,0 +1,31 @@
+id: b4_smr_shift
+name: Steam methane reforming with water-gas shift
+tests:
+  - Gibbs free energy minimization reactor (Aspen RGibbs equivalent)
+  - equilibrium reactor for one reaction (Aspen REquil equivalent)
+  - high-temperature enthalpy and heat duties
+property_method: Peng-Robinson
+components: [methane, water, hydrogen, carbon monoxide, carbon dioxide]
+feeds:
+  NG:
+    flow_kmol_h: 100.0
+    mole_fractions: {methane: 1.0}
+    pressure_bar: 25.0
+    temperature_C: 25.0
+  STEAM:
+    flow_kmol_h: 300.0       # steam-to-carbon ratio 3
+    mole_fractions: {water: 1.0}
+    pressure_bar: 25.0
+    temperature_C: 400.0
+units:
+  R1: {type: Gibbs reactor, temperature_C: 850.0, pressure_bar: 25.0}
+  E1: {type: cooler, outlet_C: 350.0}
+  R2: {type: equilibrium reactor, reaction: "CO + H2O = CO2 + H2", temperature_C: 350.0}
+  E2: {type: cooler, outlet_C: 200.0}
+  R3: {type: equilibrium reactor, reaction: "CO + H2O = CO2 + H2", temperature_C: 200.0}
+aspen_blocks: [Mixer, RGibbs, Heater, REquil]
+compare:
+  - {quantity: methane conversion in R1, tolerance: "0.5 percentage points"}
+  - {quantity: hydrogen flow leaving R3, tolerance: "1% relative"}
+  - {quantity: CO mole fraction leaving R3, tolerance: "5% relative"}
+  - {quantity: R1 heat duty, tolerance: "1% relative"}
