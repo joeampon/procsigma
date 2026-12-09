@@ -62,7 +62,7 @@ def levenberg_marquardt(fun, x0, maxiter=100, tol=1e-10):
         try:
             r_new, J_new = fun(x + step)
             cost_new = float(r_new @ r_new)
-        except (RuntimeError, ValueError, np.linalg.LinAlgError):  # step left the domain
+        except (RuntimeError, ValueError, LookupError, np.linalg.LinAlgError):  # left the domain
             cost_new = np.inf
         if cost_new < cost:
             converged = cost - cost_new < tol * max(cost, 1e-300) and np.max(
@@ -92,11 +92,7 @@ def fit_vle(pkg, points, free, sigma_T=0.1, sigma_P_rel=0.005, sigma_y=0.005,
     base = copy.deepcopy(pkg.params)
     x0 = np.array([base.mean[n][i] for n, i in free])
 
-    def theta_of(xv):
-        th = {k: jnp.asarray(v) for k, v in base.mean.items()}
-        for k, (n, i) in enumerate(free):
-            th[n] = th[n].at[i].set(xv[k])
-        return th
+    theta_of = _theta_of(base, free)
 
     def fun(xv):
         trial = copy.deepcopy(base)
@@ -115,6 +111,63 @@ def fit_vle(pkg, points, free, sigma_T=0.1, sigma_P_rel=0.005, sigma_y=0.005,
         return np.concatenate(rows), np.vstack(jrows)
 
     xv, r, J, its = levenberg_marquardt(fun, x0)
+    return _result(pkg, base, free, xv, r, J, its, ref or "fit_vle", scale_by_chi2, group)
+
+
+def fit_lle(pkg, points, free, sigma_lnx=0.03, ref="", scale_by_chi2=True, group="lle_fit"):
+    """Fit parameters to binary liquid-liquid data (mutual solubilities).
+
+    ``points``: dicts with ``T`` [K], ``x`` (measured mole fraction of the first
+    component in that liquid) and ``phase``: "I" for the liquid richer in the first
+    component, "II" for the other. Residuals are in ln x with sigma ``sigma_lnx``
+    (3 % relative by default), so the dilute side counts as much as the rich side.
+    """
+    free = [(n, tuple(i)) for n, i in free]
+    base = copy.deepcopy(pkg.params)
+    x0 = np.array([base.mean[n][i] for n, i in free])
+    theta_of = _theta_of(base, free)
+    temps = sorted({p["T"] for p in points})
+    feeds: dict = {}  # T -> a feed inside the gap, carried between iterations
+
+    def fun(xv):
+        trial = copy.deepcopy(base)
+        for k, (n, i) in enumerate(free):
+            trial.mean[n][i] = xv[k]
+        model = pkg.with_params(trial)
+        rows, jrows = [], []
+        for T in temps:
+            fn = model._mutual_solubility_fn(T, feeds.get(T))
+            mid = fn(theta_of(xv))
+            feeds[T] = np.asarray(0.5 * (mid["x_I"] + mid["x_II"]))
+            pts = [p for p in points if p["T"] == T]
+
+            def g(v, fn=fn, pts=pts):
+                o = fn(theta_of(v))
+                return jnp.stack([(jnp.log(o["x_" + p["phase"]][0]) - np.log(p["x"])) / sigma_lnx
+                                  for p in pts])
+
+            rows.append(np.asarray(g(jnp.asarray(xv))))
+            jrows.append(np.asarray(jax.jacfwd(g)(jnp.asarray(xv))))
+        return np.concatenate(rows), np.vstack(jrows)
+
+    xv, r, J, its = levenberg_marquardt(fun, x0)
+    # Rows come out grouped by temperature; keep them in the order of ``points``.
+    order = [i for T in temps for i, p in enumerate(points) if p["T"] == T]
+    r, J = r[np.argsort(order)], J[np.argsort(order)]
+    return _result(pkg, base, free, xv, r, J, its, ref or "fit_lle", scale_by_chi2, group)
+
+
+def _theta_of(base, free):
+    def theta_of(xv):
+        th = {k: jnp.asarray(v) for k, v in base.mean.items()}
+        for k, (n, i) in enumerate(free):
+            th[n] = th[n].at[i].set(xv[k])
+        return th
+
+    return theta_of
+
+
+def _result(pkg, base, free, xv, r, J, its, ref, scale_by_chi2, group):
     chi2 = float(r @ r)
     dof = len(r) - len(free)
     cov = np.linalg.inv(J.T @ J)
@@ -127,7 +180,7 @@ def fit_vle(pkg, points, free, sigma_T=0.1, sigma_P_rel=0.005, sigma_y=0.005,
     for k, (n, i) in enumerate(free):
         out.mean[n][i] = xv[k]
         out.source[n][i] = int(Source.FITTED)
-        out.ref[n][i] = ref or "fit_vle"
+        out.ref[n][i] = ref
     out.correlate(group, free, cov)
     fitted = pkg.with_params(out)
     return FitResult(fitted, free, xv, cov, chi2, dof, r, its)

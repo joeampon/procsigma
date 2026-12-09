@@ -20,7 +20,7 @@ from dataclasses import dataclass
 import numpy as np
 from scipy.optimize import brentq
 
-from procsigma.fit import fit_vle
+from procsigma.fit import fit_lle, fit_vle
 from procsigma.value import Source
 
 
@@ -95,3 +95,39 @@ def apply_calibration(pkg, sigma_delta, ref):
     p.source["gE_delta"][0] = int(Source.FITTED)
     p.ref["gE_delta"][0] = ref
     return pkg.with_params(p)
+
+
+def held_out_lle_predictions(pkg, points, free, sigma_lnx=0.03, study_key="doi",
+                             start=None):
+    """Like ``held_out_predictions`` for binary liquid-liquid data, in ln x.
+
+    Studies with a single point are kept: each still tests the model on data the
+    refit has not seen. ``start``, if given, is the package refits start from."""
+    studies = sorted({p[study_key] for p in points})
+    R, Vp, Vu = [], [], []
+    for s in studies:
+        train = [p for p in points if p[study_key] != s]
+        test = [p for p in points if p[study_key] == s]
+        fitted = fit_lle(start or pkg, train, free, sigma_lnx=sigma_lnx).package
+        probe = copy.deepcopy(fitted.params)
+        probe.sigma["gE_delta"][0] = 1.0
+        probe_pkg = fitted.with_params(probe)
+        for T in sorted({p["T"] for p in test}):
+            o = probe_pkg.mutual_solubility(T)
+            for p in (q for q in test if q["T"] == T):
+                est = o["x_" + p["phase"]][0]
+                x = est.value.value
+                unit = sum(c.variance for c in est.budget if c.param == "gE_delta") / x**2
+                R.append(np.log(x) - np.log(p["x"]))
+                Vp.append(est.value.sigma**2 / x**2 - unit + sigma_lnx**2)
+                Vu.append(unit)
+    return studies, np.array(R)[:, None], np.array(Vp)[:, None], np.array(Vu)[:, None]
+
+
+def loso_calibrate_lle(pkg, points, free, sigma_lnx=0.03, study_key="doi", start=None):
+    """``loso_calibrate`` for binary liquid-liquid data (residuals in ln x)."""
+    studies, R, Vp, Vu = held_out_lle_predictions(pkg, points, free, sigma_lnx, study_key, start)
+    sd = solve_sigma_delta(R, Vp, Vu)
+    return Calibration(sd, _coverage(R.ravel(), Vp.ravel()),
+                       _coverage(R.ravel(), (Vp + Vu * sd**2).ravel()), len(R), studies,
+                       R, Vp, Vu)

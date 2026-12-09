@@ -244,7 +244,7 @@ def stability_test(model: _Compiled, theta, T, P, z, feed_phase, K_wilson, tol=-
     ``feed_phase`` is "l" or "v"; the trial phase is the other one. Returns
     ``(stable, tm, K)``, where ``tm`` is the modified tangent-plane distance at the
     stationary point (negative means unstable) and ``K`` = y/x from the trial phase,
-    a starting point for a two-phase flash. Liquid-liquid splits are not tested.
+    a starting point for a two-phase flash. For liquid-liquid splits see lle_stability.
     """
     z = np.asarray(z, float)
     trial = "v" if feed_phase == "l" else "l"
@@ -265,3 +265,45 @@ def stability_test(model: _Compiled, theta, T, P, z, feed_phase, K_wilson, tol=-
     with np.errstate(divide="ignore", invalid="ignore"):
         K = np.where(z > 0, w / z if trial == "v" else z / w, 1.0)
     return bool(tm >= tol or trivial), float(tm), K
+
+
+def lle_stability(lngamma, theta, T, z, tol=-1e-8):
+    """Tangent-plane test of a liquid feed against a second liquid (activity models).
+
+    ``lngamma(theta, T, x)`` gives ln activity coefficients. Trial phases start near each
+    pure component and at the feed's "mirror" (z_i / gamma_i), because a liquid-liquid
+    split can hide from a trial started on the wrong side. Returns ``(stable, tm, K)``
+    for the trial with the lowest tangent-plane distance; ``K`` = w / z is a start for
+    the two-liquid flash.
+    """
+    z = np.asarray(z, float)
+    n = len(z)
+    pos = z > 0
+    d = np.where(pos, np.log(np.where(pos, z, 1.0)) + np.asarray(lngamma(theta, T, jnp.asarray(z))),
+                 -np.inf)
+    starts = []
+    for i in range(n):
+        w = np.full(n, 0.02 / max(n - 1, 1))
+        w[i] = 0.98
+        starts.append(w)
+    starts.append(np.exp(d - np.max(d[pos])) * pos)
+    best = (np.inf, z.copy())
+    for W in starts:
+        W = np.where(pos, W, 0.0)
+        for _ in range(500):
+            w = W / W.sum()
+            W_new = np.where(pos, np.exp(d - np.asarray(lngamma(theta, T, jnp.asarray(w)))), 0.0)
+            if np.max(np.abs(W_new - W)) < 1e-12 * max(W.sum(), 1.0):
+                W = W_new
+                break
+            W = W_new
+        w = W / W.sum()
+        tm = 1.0 - W.sum()
+        if np.max(np.abs(w - z)) > 1e-5 and tm < best[0]:
+            best = (float(tm), w)
+    tm, w = best
+    if not np.isfinite(tm):
+        return True, 0.0, np.ones(n)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        K = np.where(pos, w / z, 1.0)
+    return bool(tm >= tol), tm, K

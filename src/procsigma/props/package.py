@@ -27,6 +27,7 @@ from procsigma.props.equilibrium import (
     _Compiled,
     _flash_xy,
     _scalar_newton,
+    lle_stability,
     solve_flash,
     solve_saturation,
     stability_test,
@@ -109,6 +110,8 @@ class PropertyPackage:
                                 for c in self.components]).T
         self.n = n
         self._model = _Compiled(self._ln_K, self._ln_phi)
+        self._lle_model = _Compiled(self._ln_K_lle) if method != "pr" else None
+        self._lngamma_jit = jax.jit(self.ln_gamma)
 
     def with_params(self, params: ParamSet) -> PropertyPackage:
         """Same components and method with different parameters, reusing compiled code.
@@ -224,6 +227,12 @@ class PropertyPackage:
             args = (theta["Tc"], theta["Pc"], theta["omega"], _sym(theta["kij"]))
             return cubic.ln_phi(T, P, x, *args, "l") - cubic.ln_phi(T, P, y, *args, "v")
         return self.ln_gamma(theta, T, x) + jnp.log(self.psat(theta, T)) - jnp.log(P)
+
+    def _ln_K_lle(self, theta, T, P, x, y):
+        """Liquid-liquid distribution ratios K_i = x''_i / x'_i = gamma'_i / gamma''_i.
+
+        Equal activities in both liquids; pressure drops out (incompressible liquids)."""
+        return self.ln_gamma(theta, T, x) - self.ln_gamma(theta, T, y)
 
     # ------------------------------------------------------------ enthalpy (gamma-phi)
 
@@ -410,7 +419,7 @@ class PropertyPackage:
         feed unstable, the flash restarts from the test's K-values. Single-phase
         results also report the margin to the phase boundary (bubble or dew
         temperature minus T) with its uncertainty, and the probability that the
-        phase label is right. Liquid-liquid splits are not handled yet.
+        phase label is right. Liquid-liquid splits are not checked here; use lle_TP.
         """
         z = self._composition(z, "z")
         T, P = self._positive(T, "T"), self._positive(P, "P")
@@ -447,6 +456,106 @@ class PropertyPackage:
             checks["stability"] = stability
         result.update(phase="two-phase", T=T, P=P, checks=checks, warnings=warnings)
         return result
+
+    def lle_TP(self, T, z, uncertainty=True):
+        """Liquid-liquid split of a liquid feed at temperature T [K].
+
+        Activity-coefficient methods only; pressure does not enter (incompressible
+        liquids). The tangent-plane test decides whether the feed splits. For two
+        liquids, ``x_I`` is the phase richer in the first component, ``x_II`` the
+        other, and ``beta`` the mole fraction of the feed in phase II. Every output
+        carries uncertainty from the same implicit step as the VLE flash. The vapor
+        phase is not considered: check separately that T is below the bubble point.
+        """
+        z = self._composition(z, "z")
+        T = self._positive(T, "T")
+        th0 = self.params.means()
+        solved = self._lle_solve(T, z, th0)
+        if solved is None:
+            def exact(v):
+                val = Value(float(v), 0.0, Source.MEASURED,
+                            "single liquid phase (liquid-liquid stability test passed)")
+                return Estimate(val, ()) if uncertainty else float(v)
+
+            stability = lle_stability(self._lngamma_jit, th0, T, z)
+            return {"phase": "one liquid", "T": T, "beta": exact(0.0),
+                    "x_I": [exact(v) for v in z], "x_II": [exact(v) for v in z],
+                    "checks": {"stability": {"tm": stability[1], "stable": True}},
+                    "warnings": []}
+        out, checks = solved
+        params, warnings = self._params_at(T)
+        result = propagate(out, params) if uncertainty else out(th0)
+        result.update(phase="two liquids", T=T, checks=checks, warnings=warnings)
+        return result
+
+    def _lle_solve(self, T, z, th0):
+        """Solve the two-liquid split once. Returns None for one liquid, else
+        ``(theta -> {beta, x_I, x_II}, checks)`` exact at th0 with exact derivatives."""
+        if self._lle_model is None:
+            raise NotImplementedError("liquid-liquid equilibrium needs an activity "
+                                      "coefficient method (nrtl or ideal)")
+        stable, tm, K = lle_stability(self._lngamma_jit, th0, T, z)
+        if stable:
+            return None
+        u, single = solve_flash(self._lle_model, th0, T, 1.0, z, K)
+        if single is not None:
+            raise ConvergenceError("liquid-liquid stability test says two liquids but the "
+                                   f"flash found one; T = {T} K, z = {z}")
+        zj = jnp.asarray(z)
+        x, y = _flash_xy(jnp.asarray(u[:-1]), u[-1], zj)
+        swap = float(y[0]) > float(x[0])  # phase I = richer in the first component
+        imp = self._lle_model.implicit(("flash", "TP"), _flash_out)
+        uj = jnp.asarray(u)
+
+        def out(theta):
+            r = imp(theta, uj, T, 1.0, zj)
+            if swap:
+                return {"beta": 1.0 - r["beta"], "x_I": r["y"], "x_II": r["x"]}
+            return {"beta": r["beta"], "x_I": r["x"], "x_II": r["y"]}
+
+        f, _ = self._lle_model.fj(("flash", "TP"))
+        res = float(jnp.max(jnp.abs(f(uj, th0, T, 1.0, zj))))
+        mb = float(jnp.max(jnp.abs((1 - u[-1]) * x + u[-1] * y - zj)))
+        checks = {"max_residual": res, "mass_balance": mb,
+                  "stability": {"tm": tm, "stable": False},
+                  "phases_distinct": float(jnp.max(jnp.abs(x - y)))}
+        if res > 1e-8 or mb > 1e-10 or checks["phases_distinct"] < 1e-6:
+            raise RuntimeError(f"physics check failed: {checks}")
+        return out, checks
+
+    def _gap_feed(self, T, th0=None):
+        """A binary feed inside the miscibility gap at T, found with the stability test."""
+        if self.n != 2:
+            raise ValueError("mutual_solubility is for binaries; use lle_TP for mixtures")
+        th0 = self.params.means() if th0 is None else th0
+        grid = np.linspace(0.005, 0.995, 100)
+        unstable = [z1 for z1 in grid
+                    if not lle_stability(self._lngamma_jit, th0, float(T), np.array([z1, 1 - z1]))[0]]
+        if not unstable:
+            raise LookupError(f"no liquid-liquid split at T = {T} K for this model")
+        z1 = 0.5 * (min(unstable) + max(unstable))
+        return np.array([z1, 1.0 - z1])
+
+    def mutual_solubility(self, T, uncertainty=True):
+        """Binary liquid-liquid compositions at T [K]: finds a feed inside the miscibility
+        gap with the stability test, then splits it. Raises LookupError if the pair is
+        fully miscible at T according to the model."""
+        return self.lle_TP(T, self._gap_feed(T), uncertainty=uncertainty)
+
+    def _mutual_solubility_fn(self, T, feed=None):
+        """``theta -> {beta, x_I, x_II}`` at T, solved once at the current parameters.
+
+        ``feed``, if given, is tried first (e.g. the gap midpoint from a nearby
+        parameter set); the gap is searched again only if it no longer splits."""
+        th0 = self.params.means()
+        solved = None
+        if feed is not None:
+            solved = self._lle_solve(float(T), np.asarray(feed, float), th0)
+        if solved is None:
+            solved = self._lle_solve(float(T), self._gap_feed(T, th0), th0)
+        if solved is None:
+            raise LookupError(f"no liquid-liquid split at T = {T} K for this model")
+        return solved[0]
 
     def _single_phase(self, T, P, z, beta, stability, warnings, uncertainty):
         phase = "vapor" if beta == 1.0 else "liquid"

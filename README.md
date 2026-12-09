@@ -129,6 +129,33 @@ azeotrope caps it, so its Monte Carlo 95 % range is 0.747 to 0.909 and the mean 
 0.850. Read ±2 sigma on distillate purity as approximate. The Aspen Plus and DWSIM
 reference runs are still to come, so B1 is not yet a comparison.
 
+## Liquid-liquid equilibrium (experimental)
+
+`PropertyPackage.lle_TP(T, z)` splits a liquid feed into two liquids, and
+`mutual_solubility(T)` gives a binary's two liquid compositions. A tangent-plane test with
+several trial phases decides whether a split exists. The two-liquid flash then reuses the
+VLE flash's implicit step, so compositions and phase fractions carry uncertainty too.
+Activity-coefficient methods only. The vapor phase is not checked, so three-phase (VLLE)
+states are not handled yet.
+
+Butanol-water (for B2): 51 mutual-solubility points from 17 ThermoML studies, 288 to 366 K
+(`data/lle/README.md`), fitted with `scripts/fit_lle_binary.py`.
+
+- ChemSep's NRTL parameters, which come from VLE, miss the measured compositions by a factor of
+  about 2 (RMS error in ln x of 0.66). For example, at 25 °C they put the aqueous phase at
+  0.006 butanol where the data say 0.019.
+- NRTL with constant b and alpha cannot follow the temperature trend (reduced chi-square 90).
+  With temperature-dependent tau (a_ij + b_ij/T, five parameters), the RMS error in ln x is
+  0.05 (reduced chi-square 3.5 against an assumed 3 % data uncertainty).
+- Held-out 2-sigma coverage goes from 78 % to 90 % with the calibrated error term
+  (sigma_delta = 0.053, nested check 90 %). That is still below 95 %: a few studies sit far
+  from the rest, and one error term cannot cover that tail.
+- The LLE-fitted parameters predict a vapor near the heterogeneous azeotrope with 0.22
+  butanol, against about 0.25 measured. No single parameter set fits both kinds of data yet.
+  B2 needs a joint VLE + LLE fit, and ThermoML holds almost no binary VLE for this pair.
+
+`procsigma.data.calibrated("butanol_water", "lle")` loads the fitted set.
+
 ## Benchmarks
 
 [`benchmarks/`](benchmarks) holds five benchmark **specifications**. Running them against Aspen Plus
