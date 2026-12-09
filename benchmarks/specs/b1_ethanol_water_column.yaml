@@ -27,3 +27,15 @@ compare:
   - {quantity: condenser duty, tolerance: "1% relative"}
   - {quantity: reboiler duty, tolerance: "1% relative"}
   - {quantity: stage temperature profile, tolerance: "0.2 K max on any stage"}
+status: draft          # draft until every value below is determined; then frozen
+draft_values:
+  - NRTL binary parameter set for ethanol-water (source not chosen yet)
+parameters:
+  shared_set:
+    file: benchmarks/params/b1_ethanol_water_column.yaml
+    sha256: null         # pinned when the file is written; tests fail if the file changes
+  references:
+    - "NRTL ethanol-water parameters: to be chosen from an open, published regression"
+  reference_tools:
+    aspen_plus: null     # exact version used for the reference results, e.g. "V14.0"
+    dwsim: null          # exact version, e.g. "10.0.x"

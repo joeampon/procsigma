@@ -36,3 +36,15 @@ compare:
   - {quantity: overhead recycle flows of C1 and C2, tolerance: "1% relative"}
   - {quantity: reboiler duties of C1 and C2, tolerance: "1% relative"}
   - {quantity: iterations to converge the recycle, tolerance: "reported, not judged"}
+status: draft          # draft until every value below is determined; then frozen
+draft_values:
+  - NRTL parameter set that reproduces the n-butanol-water liquid-liquid gap (source not chosen yet)
+parameters:
+  shared_set:
+    file: benchmarks/params/b2_butanol_water_decanter.yaml
+    sha256: null         # pinned when the file is written; tests fail if the file changes
+  references:
+    - "NRTL n-butanol-water VLLE parameters: to be chosen from an open, published regression"
+  reference_tools:
+    aspen_plus: null     # exact version used for the reference results, e.g. "V14.0"
+    dwsim: null          # exact version, e.g. "10.0.x"

@@ -29,3 +29,15 @@ compare:
   - {quantity: hydrogen flow leaving R3, tolerance: "1% relative"}
   - {quantity: CO mole fraction leaving R3, tolerance: "5% relative"}
   - {quantity: R1 heat duty, tolerance: "1% relative"}
+status: draft          # draft until every value below is determined; then frozen
+draft_values:
+  - ideal-gas heat capacity and formation data source for the Gibbs reactor (not chosen yet)
+parameters:
+  shared_set:
+    file: benchmarks/params/b4_smr_shift.yaml
+    sha256: null         # pinned when the file is written; tests fail if the file changes
+  references:
+    - "Ideal-gas Cp, formation enthalpy and Gibbs energy: to be chosen from an open source"
+  reference_tools:
+    aspen_plus: null     # exact version used for the reference results, e.g. "V14.0"
+    dwsim: null          # exact version, e.g. "10.0.x"

@@ -24,3 +24,16 @@ compare:
   - {quantity: compressor power, tolerance: "1% relative"}
   - {quantity: coefficient of performance, tolerance: "1% relative"}
   - {quantity: evaporator and condenser pressures, tolerance: "0.5% relative"}
+status: draft          # draft until every value below is determined; then frozen
+draft_values:
+  - propane critical constants and ideal-gas heat capacity source for PR (not chosen yet)
+parameters:
+  shared_set:
+    file: benchmarks/params/b5_propane_refrigeration.yaml
+    sha256: null         # pinned when the file is written; tests fail if the file changes
+  references:
+    - "Lemmon, E. W., McLinden, M. O. and Wagner, W. (2009). Thermodynamic properties of propane. III. A reference equation of state. Journal of Chemical & Engineering Data 54, 3141-3180. (CoolProp case)"
+    - "PR propane constants: to be chosen"
+  reference_tools:
+    aspen_plus: null     # exact version used for the reference results, e.g. "V14.0"
+    dwsim: null          # exact version, e.g. "10.0.x"
