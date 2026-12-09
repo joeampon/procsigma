@@ -153,7 +153,8 @@ class PropertyPackage:
     @classmethod
     def nrtl(cls, names, b=None, alpha=None, a=None, source=Source.FITTED, ref=None):
         """NRTL + ideal gas. Without ``b``/``alpha``, binary parameters come from the
-        ChemSep NRTL table shipped with ``thermo`` (Artistic License 2.0)."""
+        ChemSep NRTL table shipped with ``thermo`` (license of the ChemSep tables not verified;
+        they are loaded at run time, not copied into this repository)."""
         comps = [n if isinstance(n, Component) else Component.from_name(n) for n in names]
         n = len(comps)
         if b is None:

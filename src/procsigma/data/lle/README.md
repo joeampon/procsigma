@@ -11,6 +11,10 @@ component) or "II".
 Almost all of these papers are about ternary or quaternary systems and report the binary
 as the edge of their phase diagram or as a check of their method.
 
+Archive: NIST TRC ThermoML Archive, listed under the NIST open license
+(https://www.nist.gov/open/license); NIST asks users to cite it as doi:10.18434/mds2-2422
+alongside the papers below. The files are hosted "with permission of the journal publishers".
+
 ## butanol_water_thermoml.csv (1-butanol + water)
 
 51 rows, 17 studies, 288 to 366 K. Points near 362 to 366 K are at the three-phase

@@ -14,6 +14,10 @@ Several papers are about other systems and report the binary only as a check of 
 apparatus (marked "check" below). They are kept because they are independent measurements,
 but they are usually short and some are noisy.
 
+Archive: NIST TRC ThermoML Archive, listed under the NIST open license
+(https://www.nist.gov/open/license); NIST asks users to cite it as doi:10.18434/mds2-2422
+alongside the papers below. The files are hosted "with permission of the journal publishers".
+
 ## ethanol_water_thermoml.csv
 
 227 rows, 214 binary points, 12 studies.
