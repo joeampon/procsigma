@@ -67,5 +67,8 @@ def test_fitted_parameters_file_is_current(system, request):
     saved = json.loads((HERE / "nrtl_fits" / f"{system}.json").read_text())
     assert saved["n_points"] == DATASETS[system][1]
     assert saved["n_studies"] == DATASETS[system][2]
-    np.testing.assert_allclose(saved["values"], res.values, rtol=1e-6)
-    np.testing.assert_allclose(saved["cov"], res.cov, rtol=1e-4)
+    # Compare in units of each parameter's own sigma: a poorly determined parameter (methanol-
+    # water b12 = 8 ± 121 K) moves by ~1e-4 relative between platforms, which is no change.
+    sigma = np.sqrt(np.diag(res.cov))
+    assert np.all(np.abs(np.asarray(saved["values"]) - res.values) < 1e-3 * sigma)
+    np.testing.assert_allclose(saved["cov"], res.cov, rtol=1e-3, atol=1e-6 * np.abs(res.cov).max())
