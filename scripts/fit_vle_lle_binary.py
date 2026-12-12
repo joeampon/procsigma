@@ -1,0 +1,111 @@
+"""One NRTL fit to a binary's liquid-liquid, three-phase and (when shipped) vapor-liquid data,
+with error bars calibrated on studies left out of the fit.
+
+    python scripts/fit_vle_lle_binary.py butanol_water
+
+Data used: data/lle/<system>_thermoml.csv (mutual solubilities), the three-phase points
+that ``procsigma.data.load_vlle`` selects, and data/vle/<system>_thermoml.csv if that file
+exists (it does not yet for butanol-water). Then every study is left out in turn, the
+joint fit is redone, and the study is predicted. The model-error term is calibrated two
+ways ("rms": mean z^2 = 1; "coverage95": 95 % within 2 sigma), each checked nested (the
+scored study is also left out of the calibration). Writes
+src/procsigma/data/nrtl_fits/<system>_vle_lle.json. Run from the repo root.
+"""
+
+import copy
+import json
+import sys
+
+from procsigma.calibrate import (
+    Calibration,
+    coverage_by_kind,
+    held_out_joint_predictions,
+    nested_rows,
+    solve_sigma_delta,
+)
+from procsigma.data import HERE, LLE_SYSTEMS, SYSTEMS, load_lle, load_vle, load_vlle
+from procsigma.fit import fit_vle_lle
+from procsigma.props import PropertyPackage
+
+FREE = [("nrtl_a", (0, 1)), ("nrtl_a", (1, 0)), ("nrtl_b", (0, 1)), ("nrtl_b", (1, 0)),
+        ("nrtl_alpha", (0, 1))]
+SIGMAS = {"sigma_T": 0.1, "sigma_y": 0.005, "sigma_lnx": 0.03, "sigma_T3": 0.2}
+
+
+def log(*a):
+    print(*a, file=sys.stderr, flush=True)
+
+
+def main(system):
+    names, _ = LLE_SYSTEMS[system]
+    pkg = PropertyPackage.nrtl(list(names))
+    lle = load_lle(system)
+    vlle = load_vlle(system)
+    vle = load_vle(system) if system in SYSTEMS else []
+    studies = sorted({p["doi"] for p in lle + vlle + vle})
+    log(f"{system}: {len(vle)} VLE, {len(lle)} LLE, {len(vlle)} three-phase points, "
+        f"{len(studies)} studies")
+
+    # Start from the saved LLE-only fit, which is close.
+    lle_fit = json.loads((HERE / "nrtl_fits" / f"{system}_lle.json").read_text())
+    p = copy.deepcopy(pkg.params)
+    for (name, idx), v in zip(FREE, lle_fit["values"], strict=True):
+        p.mean[name][tuple(idx)] = v
+        if name == "nrtl_alpha":
+            p.mean[name][tuple(idx)[::-1]] = v
+    start = pkg.with_params(p)
+
+    res = fit_vle_lle(start, FREE, vle, lle, vlle, ref=f"joint fit, {len(studies)} studies",
+                      **SIGMAS)
+    log(f"joint fit done, reduced chi2 {res.reduced_chi2:.2f}")
+    fitted = res.package
+    tp = fitted.three_phase_point(101325.0, uncertainty=False)
+
+    labels, kinds, R, Vp, Vu = held_out_joint_predictions(start, FREE, vle, lle, vlle, SIGMAS,
+                                                          start=start)
+    log("leave-one-study-out done")
+    targets = {}
+    for target in ("rms", "coverage95"):
+        sd = solve_sigma_delta(R, Vp, Vu, target)
+        cal = Calibration(sd, {}, {}, len(R), sorted(set(labels.tolist())), R, Vp, Vu, labels)
+        Rn, Vn = nested_rows(cal, target)
+        targets[target] = {
+            "sigma_delta": sd,
+            "coverage_held_out_after": coverage_by_kind(kinds, R, Vp + Vu * sd**2),
+            "coverage_nested": coverage_by_kind(kinds, Rn, Vn),
+        }
+    before = coverage_by_kind(kinds, R, Vp)
+    out = {
+        "system": system, "kind": "vle_lle",
+        "n_points": len(vle) + len(lle) + len(vlle), "n_studies": len(studies),
+        "n_vle_points": len(vle), "n_lle_points": len(lle), "n_vlle_points": len(vlle),
+        "vlle_points": vlle,
+        "entries": [[n, list(i)] for n, i in FREE],
+        "values": res.values.tolist(), "cov": res.cov.tolist(),
+        "sigma": res.sigma.tolist(), "reduced_chi2": res.reduced_chi2, "dof": res.dof,
+        "assumed_data_sigma": SIGMAS,
+        "three_phase_point_101325_Pa": {"T": float(tp["T"]), "x_I": float(tp["x_I"][0]),
+                                        "x_II": float(tp["x_II"][0]), "y": float(tp["y"][0])},
+        "model_error": {
+            # "sigma_delta" and "coverage_nested" repeat the rms target, the default.
+            "sigma_delta": targets["rms"]["sigma_delta"],
+            "coverage_nested": targets["rms"]["coverage_nested"],
+            "coverage_held_out_before": before,
+            "nested_method": "fast (only sigma_delta nested)",
+            "targets": targets,
+        },
+        "held_out": {"study": labels.tolist(), "kind": kinds.tolist(),
+                     "residual": R.tolist(), "var_param": Vp.tolist(), "var_unit": Vu.tolist()},
+    }
+    path = HERE / "nrtl_fits" / f"{system}_vle_lle.json"
+    path.write_text(json.dumps(out, indent=1) + "\n")
+    log(f"wrote {path}")
+    for t, v in targets.items():
+        log(t, f"sigma_delta {v['sigma_delta']:.4f}",
+            {k: round(c["within_2_sigma"], 3) for k, c in v["coverage_nested"].items()})
+    log("before", {k: round(c["within_2_sigma"], 3) for k, c in before.items()})
+    log("three-phase point at 101.325 kPa", out["three_phase_point_101325_Pa"])
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "butanol_water")

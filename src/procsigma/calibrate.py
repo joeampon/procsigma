@@ -20,7 +20,7 @@ from dataclasses import dataclass
 import numpy as np
 from scipy.optimize import brentq
 
-from procsigma.fit import fit_lle, fit_vle
+from procsigma.fit import fit_lle, fit_vle, fit_vle_lle
 from procsigma.value import Source
 
 
@@ -70,18 +70,36 @@ def held_out_predictions(pkg, points, free, sigma_meas=(0.1, 0.005), study_key="
         np.array(Vu).reshape(-1, 2)
 
 
-def solve_sigma_delta(R, Vp, Vu):
-    """Smallest sigma_delta with mean(z^2) <= 1 over all held-out residuals."""
-    R, Vp, Vu = R.ravel(), Vp.ravel(), Vu.ravel()
+def solve_sigma_delta(R, Vp, Vu, target="rms"):
+    """Smallest sigma_delta that calibrates the held-out residuals.
 
-    def excess(sd):
-        return float(np.mean(R**2 / (Vp + Vu * sd**2))) - 1.0
+    ``target="rms"``: mean(z^2) <= 1 (the default; right for Gaussian scatter).
+    ``target="coverage95"``: at least 95 % of |z| < 2, which is the coverage the error
+    bars claim. With heavy-tailed scatter between studies the two differ: the rms target
+    then leaves 2-sigma coverage short, the coverage target widens the 1-sigma band."""
+    R, Vp, Vu = R.ravel(), Vp.ravel(), Vu.ravel()
+    if target == "coverage95":
+        def excess(sd):
+            return 0.95 - float(np.mean(np.abs(R) / np.sqrt(Vp + Vu * sd**2) < 2.0)) - 1e-12
+    elif target == "rms":
+        def excess(sd):
+            return float(np.mean(R**2 / (Vp + Vu * sd**2))) - 1.0
+    else:
+        raise ValueError(f"unknown target {target!r}")
 
     if excess(0.0) <= 0.0:
         return 0.0
     hi = 1e-3
     while excess(hi) > 0.0:
         hi *= 2.0
+        if hi > 1e6:
+            raise ValueError("held-out residuals cannot be covered by the model-error term")
+    if target == "coverage95":  # a step function: bisect to the smallest passing value
+        lo = 0.0
+        for _ in range(200):
+            mid = 0.5 * (lo + hi)
+            lo, hi = (mid, hi) if excess(mid) > 0.0 else (lo, mid)
+        return float(hi)
     return float(brentq(excess, 0.0, hi, xtol=1e-12))
 
 
@@ -90,14 +108,14 @@ def loso_calibrate(pkg, points, free, sigma_meas=(0.1, 0.005), study_key="doi"):
     return _calibration(labels, R, Vp, Vu)
 
 
-def _calibration(labels, R, Vp, Vu):
-    sd = solve_sigma_delta(R, Vp, Vu)
+def _calibration(labels, R, Vp, Vu, target="rms"):
+    sd = solve_sigma_delta(R, Vp, Vu, target)
     return Calibration(sd, _coverage(R.ravel(), Vp.ravel()),
                        _coverage(R.ravel(), (Vp + Vu * sd**2).ravel()), len(R),
                        sorted(set(labels.tolist())), R, Vp, Vu, labels)
 
 
-def nested_coverage(cal: Calibration) -> dict:
+def nested_coverage(cal: Calibration, target="rms") -> dict:
     """Coverage when sigma_delta is calibrated without the study being scored.
 
     For each study s, sigma_delta is solved from the other studies' held-out rows and
@@ -106,7 +124,7 @@ def nested_coverage(cal: Calibration) -> dict:
     R, V = [], []
     for s in cal.studies:
         m = cal.labels == s
-        sd = solve_sigma_delta(cal.residuals[~m], cal.var_param[~m], cal.var_unit[~m])
+        sd = solve_sigma_delta(cal.residuals[~m], cal.var_param[~m], cal.var_unit[~m], target)
         R.append(cal.residuals[m])
         V.append(cal.var_param[m] + cal.var_unit[m] * sd**2)
     R, V = np.vstack(R), np.vstack(V)
@@ -158,3 +176,78 @@ def loso_calibrate_lle(pkg, points, free, sigma_lnx=0.03, study_key="doi", start
     """``loso_calibrate`` for binary liquid-liquid data (residuals in ln x)."""
     labels, R, Vp, Vu = held_out_lle_predictions(pkg, points, free, sigma_lnx, study_key, start)
     return _calibration(labels, R, Vp, Vu)
+
+
+def held_out_joint_predictions(pkg, free, vle_points=(), lle_points=(), vlle_points=(),
+                               sigmas=None, study_key="doi", start=None):
+    """Leave-one-study-out predictions for a joint VLE + LLE + three-phase fit.
+
+    Every study is left out in turn: the joint fit is redone on the rest and the study's
+    points are predicted. Returns ``(labels, kinds, R, Vp, Vu)`` with one row per compared
+    quantity: kinds are "T" and "y" (VLE, in K and mole fraction), "lnx" (LLE) and "T3",
+    "y3" (three-phase point). Residuals keep their own units; z = R / sqrt(Vp + Vu sd^2)
+    is unit-free, so one sigma_delta can be calibrated over all of them."""
+    sig = {"sigma_T": 0.1, "sigma_y": 0.005, "sigma_lnx": 0.03, "sigma_T3": 0.2}
+    sig.update(sigmas or {})
+    groups = {"vle": list(vle_points), "lle": list(lle_points), "vlle": list(vlle_points)}
+    studies = sorted({p[study_key] for pts in groups.values() for p in pts})
+    labels, kinds, R, Vp, Vu = [], [], [], [], []
+
+    def row(s, kind, est, meas, sm, scale=None):
+        """One held-out row; ``scale`` converts to ln x (divide by the predicted value)."""
+        unit = sum(c.variance for c in est.budget if c.param == "gE_delta")
+        val, var = est.value.value, est.value.sigma**2
+        if scale is not None:
+            unit, var, r = unit / val**2, var / val**2, np.log(val) - np.log(meas)
+        else:
+            r = val - meas
+        labels.append(s)
+        kinds.append(kind)
+        R.append(r)
+        Vp.append(var - unit + sm**2)
+        Vu.append(unit)
+
+    for s in studies:
+        train = {k: [p for p in v if p[study_key] != s] for k, v in groups.items()}
+        test = {k: [p for p in v if p[study_key] == s] for k, v in groups.items()}
+        fitted = fit_vle_lle(start or pkg, free, train["vle"], train["lle"], train["vlle"],
+                             sigma_T=sig["sigma_T"], sigma_y=sig["sigma_y"],
+                             sigma_lnx=sig["sigma_lnx"], sigma_T3=sig["sigma_T3"]).package
+        probe = copy.deepcopy(fitted.params)
+        probe.sigma["gE_delta"][0] = 1.0
+        m = fitted.with_params(probe)
+        for p in test["vle"]:
+            o = m.bubble_T(p["P"], p["x"])
+            row(s, "T", o["T"], p["T"], sig["sigma_T"])
+            row(s, "y", o["y"][0], p["y"][0], sig["sigma_y"])
+        for T in sorted({p["T"] for p in test["lle"]}):
+            o = m.mutual_solubility(T)
+            for p in (q for q in test["lle"] if q["T"] == T):
+                row(s, "lnx", o["x_" + p["phase"]][0], p["x"], sig["sigma_lnx"], scale=True)
+        for p in test["vlle"]:
+            o = m.three_phase_point(p["P"])
+            row(s, "T3", o["T"], p["T"], sig["sigma_T3"])
+            if p.get("y") is not None:
+                row(s, "y3", o["y"][0], p["y"], sig["sigma_y"])
+    col = lambda a: np.array(a, float)[:, None]
+    return np.array(labels), np.array(kinds), col(R), col(Vp), col(Vu)
+
+
+def coverage_by_kind(kinds, R, V) -> dict:
+    """2-sigma coverage and rms z for each kind of quantity and for all rows."""
+    out = {"all": _coverage(R.ravel(), V.ravel())}
+    for k in sorted(set(kinds.tolist())):
+        m = kinds == k
+        out[k] = _coverage(R[m].ravel(), V[m].ravel()) | {"n": int(m.sum())}
+    return out
+
+
+def nested_rows(cal: Calibration, target="rms"):
+    """Held-out rows with sigma_delta calibrated without each row's own study:
+    ``(R, V)`` in the order of ``cal.labels``."""
+    V = np.empty_like(cal.var_param)
+    for s in cal.studies:
+        m = cal.labels == s
+        sd = solve_sigma_delta(cal.residuals[~m], cal.var_param[~m], cal.var_unit[~m], target)
+        V[m] = cal.var_param[m] + cal.var_unit[m] * sd**2
+    return cal.residuals, V

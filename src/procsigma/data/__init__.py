@@ -64,39 +64,81 @@ def load_lle(system: str = "butanol_water") -> list[dict]:
             for r, x in zip(rows, xs, strict=True)]
 
 
-def calibrated(system: str, kind: str = "vle"):
+# Three-phase (vapor + two liquids) points. Only studies whose paper reports isobaric
+# vapor-liquid-liquid equilibrium are used; their binary three-phase temperature is the row
+# at the stated pressure in the LLE file. See data/lle/README.md.
+VLLE_STUDIES = {
+    "butanol_water": {
+        "10.1016/j.jct.2014.07.021": "Gomis et al. 2014, isobaric VLLE at 101.3 kPa "
+                                     "(water + 1-butanol + p-xylene; binary edge)",
+    },
+}
+
+
+def load_vlle(system: str = "butanol_water") -> list[dict]:
+    """Measured binary three-phase points: dicts with P [Pa], T [K] and the source DOI.
+
+    Taken from the LLE file: for each study in ``VLLE_STUDIES``, its rows at the highest
+    temperature with a stated pressure. No vapor compositions are shipped yet."""
+    if system not in LLE_SYSTEMS:
+        raise KeyError(system)
+    path = HERE / "lle" / f"{system}_thermoml.csv"
+    with path.open() as fh:
+        rows = [r for r in csv.DictReader(fh) if r["doi"] in VLLE_STUDIES.get(system, {})]
+    out = []
+    for doi in sorted({r["doi"] for r in rows}):
+        rs = [r for r in rows if r["doi"] == doi and r["P_kPa"]]
+        top = max(float(r["T_K"]) for r in rs)
+        P = {float(r["P_kPa"]) for r in rs if float(r["T_K"]) == top}
+        if len(P) != 1:
+            raise ValueError(f"{doi}: ambiguous pressure at its three-phase temperature")
+        out.append({"P": P.pop() * 1e3, "T": top, "doi": doi})
+    return out
+
+
+def calibrated(system: str, kind: str = "vle", target: str | None = None):
     """NRTL package with parameters fitted to the shipped ThermoML data (with their
     covariance) and the model-error term calibrated on held-out studies. Built from
     data/nrtl_fits/<system>.json (``kind="vle"``, regenerate with scripts/fit_binary.py)
-    or <system>_lle.json (``kind="lle"``, scripts/fit_lle_binary.py)."""
+    or <system>_lle.json (``kind="lle"``, scripts/fit_lle_binary.py), or
+    <system>_vle_lle.json (``kind="vle_lle"``, scripts/fit_vle_lle_binary.py; ``target`` picks
+    its "rms" or "coverage95" calibration, default "rms")."""
     import copy
     import json
 
     from procsigma.props import PropertyPackage
     from procsigma.value import Source
 
-    if kind == "lle":
-        fit = json.loads((HERE / "nrtl_fits" / f"{system}_lle.json").read_text())
+    if kind in ("lle", "vle_lle"):
+        fit = json.loads((HERE / "nrtl_fits" / f"{system}_{kind}.json").read_text())
         pkg = PropertyPackage.nrtl(list(LLE_SYSTEMS[system][0]))
     else:
         fit = json.loads((HERE / "nrtl_fits" / f"{system}.json").read_text())
         pkg = PropertyPackage.nrtl(list(SYSTEMS[system]))
     p = copy.deepcopy(pkg.params)
     entries = [(n, tuple(i)) for n, i in fit["entries"]]
-    ref = (f"fit to {fit['n_points']} ThermoML {kind.upper()} points, {fit['n_studies']} "
-           f"studies (data/{kind}/README.md)")
+    ref = (f"fit to {fit['n_points']} ThermoML {kind.upper().replace('_', ' + ')} points, "
+           f"{fit['n_studies']} studies (data/README files)")
     for (n, i), v in zip(entries, fit["values"], strict=True):
         p.mean[n][i] = v
         if n == "nrtl_alpha":
             p.mean[n][i[::-1]] = v
         p.source[n][i] = int(Source.FITTED)
         p.ref[n][i] = ref
-    p.correlate(f"{system}_{kind}_fit" if kind == "lle" else f"{system}_fit", entries, fit["cov"])
+    p.correlate(f"{system}_fit" if kind == "vle" else f"{system}_{kind}_fit", entries, fit["cov"])
     me = fit["model_error"]
+    if kind == "vle_lle" and target is None:
+        target = "rms"
     p.sigma["gE_delta"][0] = me["sigma_delta"]
     p.source["gE_delta"][0] = int(Source.FITTED)
     p.ref["gE_delta"][0] = ("model error calibrated on held-out studies; nested 2-sigma "
                             f"coverage {me['coverage_nested']['all']['within_2_sigma']:.0%}")
+    if target is not None:  # a joint fit saves one calibration per target
+        cal = me["targets"][target]
+        p.sigma["gE_delta"][0] = cal["sigma_delta"]
+        p.ref["gE_delta"][0] = (f"model error calibrated on held-out studies ({target}); "
+                                "nested 2-sigma coverage "
+                                f"{cal['coverage_nested']['all']['within_2_sigma']:.0%}")
     return pkg.with_params(p)
 
 

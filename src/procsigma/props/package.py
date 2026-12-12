@@ -112,6 +112,7 @@ class PropertyPackage:
         self._model = _Compiled(self._ln_K, self._ln_phi)
         self._lle_model = _Compiled(self._ln_K_lle) if method != "pr" else None
         self._lngamma_jit = jax.jit(self.ln_gamma)
+        self._shared: dict = {}  # compiled code shared with copies made by with_params
 
     def with_params(self, params: ParamSet) -> PropertyPackage:
         """Same components and method with different parameters, reusing compiled code.
@@ -585,6 +586,29 @@ class PropertyPackage:
         if solved is None:
             raise LookupError(f"no liquid-liquid split at T = {T} K for this model")
         return solved[0]
+
+    # ------------------------------------------------------------ vapor + two liquids
+
+    def hetero_bubble_T(self, P, z, uncertainty=True):
+        """Temperature [K] at which a feed that splits into two liquids starts to boil at
+        P [Pa], with both liquids (``x_I``, ``x_II``) and the vapor ``y``. See
+        ``procsigma.props.vlle``."""
+        from procsigma.props import vlle
+
+        return vlle.hetero_bubble(self, P, z, uncertainty=uncertainty)
+
+    def three_phase_point(self, P, uncertainty=True):
+        """Binary vapor + two-liquid point at P [Pa] (heterogeneous azeotrope)."""
+        from procsigma.props import vlle
+
+        return vlle.three_phase_point(self, P, uncertainty=uncertainty)
+
+    def phase_split(self, T, P, z, uncertainty=True):
+        """Which phases are present at T [K], P [Pa]: vapor, liquid, two liquids,
+        vapor + liquid or vapor + two liquids, each tested against the phase it lacks."""
+        from procsigma.props import vlle
+
+        return vlle.phase_split(self, T, P, z, uncertainty=uncertainty)
 
     def _single_phase(self, T, P, z, beta, stability, warnings, uncertainty):
         phase = "vapor" if beta == 1.0 else "liquid"
