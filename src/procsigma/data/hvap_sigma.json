@@ -1,0 +1,713 @@
+{
+ "compounds": {
+  "100-41-4": {
+   "T_range": [
+    293.93,
+    586.26
+   ],
+   "fluid": "EthylBenzene",
+   "max_rel_dev": 0.015379,
+   "n": 60,
+   "rel_sigma": 0.00648,
+   "rms_rel_dev": 0.006476
+  },
+  "10024-97-2": {
+   "T_range": [
+    182.33,
+    294.04
+   ],
+   "fluid": "NitrousOxide",
+   "max_rel_dev": 0.009006,
+   "n": 60,
+   "rel_sigma": 0.00684,
+   "rms_rel_dev": 0.006842
+  },
+  "106-42-3": {
+   "T_range": [
+    295.34,
+    585.36
+   ],
+   "fluid": "p-Xylene",
+   "max_rel_dev": 0.066868,
+   "n": 60,
+   "rel_sigma": 0.01916,
+   "rms_rel_dev": 0.01916
+  },
+  "106-97-8": {
+   "T_range": [
+    191.88,
+    403.87
+   ],
+   "fluid": "n-Butane",
+   "max_rel_dev": 0.00729,
+   "n": 60,
+   "rel_sigma": 0.005,
+   "rms_rel_dev": 0.003026
+  },
+  "106-98-9": {
+   "T_range": [
+    188.17,
+    398.33
+   ],
+   "fluid": "1-Butene",
+   "max_rel_dev": 0.019907,
+   "n": 60,
+   "rel_sigma": 0.00566,
+   "rms_rel_dev": 0.005664
+  },
+  "107-06-2": {
+   "T_range": [
+    256.8,
+    533.5
+   ],
+   "fluid": "Dichloroethane",
+   "max_rel_dev": 0.038535,
+   "n": 60,
+   "rel_sigma": 0.01353,
+   "rms_rel_dev": 0.01353
+  },
+  "107-83-5": {
+   "T_range": [
+    236.82,
+    472.82
+   ],
+   "fluid": "Isohexane",
+   "max_rel_dev": 0.03876,
+   "n": 60,
+   "rel_sigma": 0.00952,
+   "rms_rel_dev": 0.009522
+  },
+  "108-38-3": {
+   "T_range": [
+    296.25,
+    586.05
+   ],
+   "fluid": "m-Xylene",
+   "max_rel_dev": 0.045471,
+   "n": 60,
+   "rel_sigma": 0.0113,
+   "rms_rel_dev": 0.011297
+  },
+  "108-88-3": {
+   "T_range": [
+    274.72,
+    562.16
+   ],
+   "fluid": "Toluene",
+   "max_rel_dev": 0.057609,
+   "n": 60,
+   "rel_sigma": 0.01602,
+   "rms_rel_dev": 0.016023
+  },
+  "109-66-0": {
+   "T_range": [
+    219.07,
+    446.21
+   ],
+   "fluid": "n-Pentane",
+   "max_rel_dev": 0.009917,
+   "n": 60,
+   "rel_sigma": 0.00672,
+   "rms_rel_dev": 0.006716
+  },
+  "109-99-9": {
+   "T_range": [
+    243.21,
+    513.19
+   ],
+   "fluid": "Tetrahydrofuran",
+   "max_rel_dev": 0.013396,
+   "n": 60,
+   "rel_sigma": 0.00943,
+   "rms_rel_dev": 0.009434
+  },
+  "110-54-3": {
+   "T_range": [
+    243.83,
+    482.43
+   ],
+   "fluid": "n-Hexane",
+   "max_rel_dev": 0.011135,
+   "n": 60,
+   "rel_sigma": 0.00667,
+   "rms_rel_dev": 0.006667
+  },
+  "110-82-7": {
+   "T_range": [
+    279.69,
+    525.92
+   ],
+   "fluid": "CycloHexane",
+   "max_rel_dev": 0.014376,
+   "n": 60,
+   "rel_sigma": 0.00898,
+   "rms_rel_dev": 0.008982
+  },
+  "111-65-9": {
+   "T_range": [
+    287.49,
+    540.3
+   ],
+   "fluid": "n-Octane",
+   "max_rel_dev": 0.026642,
+   "n": 60,
+   "rel_sigma": 0.01026,
+   "rms_rel_dev": 0.010257
+  },
+  "111-84-2": {
+   "T_range": [
+    307.1,
+    564.82
+   ],
+   "fluid": "n-Nonane",
+   "max_rel_dev": 0.035703,
+   "n": 60,
+   "rel_sigma": 0.01273,
+   "rms_rel_dev": 0.012732
+  },
+  "112-40-3": {
+   "T_range": [
+    358.95,
+    625.2
+   ],
+   "fluid": "n-Dodecane",
+   "max_rel_dev": 0.038428,
+   "n": 60,
+   "rel_sigma": 0.02098,
+   "rms_rel_dev": 0.020977
+  },
+  "1120-21-4": {
+   "T_range": [
+    342.49,
+    606.86
+   ],
+   "fluid": "n-Undecane",
+   "max_rel_dev": 0.019311,
+   "n": 60,
+   "rel_sigma": 0.01644,
+   "rms_rel_dev": 0.016444
+  },
+  "115-07-1": {
+   "T_range": [
+    158.15,
+    346.0
+   ],
+   "fluid": "Propylene",
+   "max_rel_dev": 0.014557,
+   "n": 60,
+   "rel_sigma": 0.01072,
+   "rms_rel_dev": 0.010719
+  },
+  "115-10-6": {
+   "T_range": [
+    177.03,
+    380.36
+   ],
+   "fluid": "DimethylEther",
+   "max_rel_dev": 0.08324,
+   "n": 60,
+   "rel_sigma": 0.02518,
+   "rms_rel_dev": 0.025178
+  },
+  "115-11-7": {
+   "T_range": [
+    187.73,
+    397.19
+   ],
+   "fluid": "IsoButene",
+   "max_rel_dev": 0.026552,
+   "n": 60,
+   "rel_sigma": 0.01055,
+   "rms_rel_dev": 0.010552
+  },
+  "124-18-5": {
+   "T_range": [
+    325.4,
+    586.81
+   ],
+   "fluid": "n-Decane",
+   "max_rel_dev": 0.034049,
+   "n": 60,
+   "rel_sigma": 0.0108,
+   "rms_rel_dev": 0.010798
+  },
+  "124-38-9": {
+   "T_range": [
+    216.59,
+    288.92
+   ],
+   "fluid": "CarbonDioxide",
+   "max_rel_dev": 0.014292,
+   "n": 60,
+   "rel_sigma": 0.00541,
+   "rms_rel_dev": 0.005406
+  },
+  "1333-74-0": {
+   "T_range": [
+    13.96,
+    31.49
+   ],
+   "fluid": "Hydrogen",
+   "max_rel_dev": 0.070393,
+   "n": 60,
+   "rel_sigma": 0.02225,
+   "rms_rel_dev": 0.022245
+  },
+  "142-82-5": {
+   "T_range": [
+    266.53,
+    514.16
+   ],
+   "fluid": "n-Heptane",
+   "max_rel_dev": 0.042679,
+   "n": 60,
+   "rel_sigma": 0.01055,
+   "rms_rel_dev": 0.010548
+  },
+  "2551-62-4": {
+   "T_range": [
+    223.56,
+    302.79
+   ],
+   "fluid": "SulfurHexafluoride",
+   "max_rel_dev": 0.005805,
+   "n": 60,
+   "rel_sigma": 0.005,
+   "rms_rel_dev": 0.00388
+  },
+  "287-92-3": {
+   "T_range": [
+    228.54,
+    486.13
+   ],
+   "fluid": "Cyclopentane",
+   "max_rel_dev": 0.035642,
+   "n": 60,
+   "rel_sigma": 0.01039,
+   "rms_rel_dev": 0.01039
+  },
+  "353-36-6": {
+   "T_range": [
+    167.97,
+    356.49
+   ],
+   "fluid": "R161",
+   "max_rel_dev": 0.125829,
+   "n": 60,
+   "rel_sigma": 0.04195,
+   "rms_rel_dev": 0.041952
+  },
+  "57-55-6": {
+   "T_range": [
+    353.51,
+    626.0
+   ],
+   "fluid": "PropyleneGlycol",
+   "max_rel_dev": 0.568746,
+   "n": 59,
+   "rel_sigma": 0.1156,
+   "rms_rel_dev": 0.115599
+  },
+  "590-18-1": {
+   "T_range": [
+    196.25,
+    413.96
+   ],
+   "fluid": "cis-2-Butene",
+   "max_rel_dev": 0.023565,
+   "n": 60,
+   "rel_sigma": 0.00851,
+   "rms_rel_dev": 0.008514
+  },
+  "593-53-3": {
+   "T_range": [
+    138.11,
+    301.42
+   ],
+   "fluid": "R41",
+   "max_rel_dev": 0.086979,
+   "n": 60,
+   "rel_sigma": 0.05056,
+   "rms_rel_dev": 0.050561
+  },
+  "60-29-7": {
+   "T_range": [
+    270.0,
+    444.5
+   ],
+   "fluid": "DiethylEther",
+   "max_rel_dev": 0.034503,
+   "n": 60,
+   "rel_sigma": 0.01473,
+   "rms_rel_dev": 0.014735
+  },
+  "624-64-6": {
+   "T_range": [
+    193.37,
+    407.18
+   ],
+   "fluid": "trans-2-Butene",
+   "max_rel_dev": 0.022279,
+   "n": 60,
+   "rel_sigma": 0.00571,
+   "rms_rel_dev": 0.005714
+  },
+  "630-08-0": {
+   "T_range": [
+    68.16,
+    126.22
+   ],
+   "fluid": "CarbonMonoxide",
+   "max_rel_dev": 0.02042,
+   "n": 60,
+   "rel_sigma": 0.01214,
+   "rms_rel_dev": 0.012141
+  },
+  "64-17-5": {
+   "T_range": [
+    266.64,
+    488.97
+   ],
+   "fluid": "Ethanol",
+   "max_rel_dev": 0.105515,
+   "n": 60,
+   "rel_sigma": 0.03708,
+   "rms_rel_dev": 0.037076
+  },
+  "67-56-1": {
+   "T_range": [
+    252.78,
+    487.71
+   ],
+   "fluid": "Methanol",
+   "max_rel_dev": 0.092202,
+   "n": 60,
+   "rel_sigma": 0.03098,
+   "rms_rel_dev": 0.030978
+  },
+  "67-64-1": {
+   "T_range": [
+    237.48,
+    482.7
+   ],
+   "fluid": "Acetone",
+   "max_rel_dev": 0.150776,
+   "n": 60,
+   "rel_sigma": 0.05511,
+   "rms_rel_dev": 0.055105
+  },
+  "71-43-2": {
+   "T_range": [
+    278.68,
+    533.92
+   ],
+   "fluid": "Benzene",
+   "max_rel_dev": 0.007765,
+   "n": 60,
+   "rel_sigma": 0.005,
+   "rms_rel_dev": 0.002459
+  },
+  "74-82-8": {
+   "T_range": [
+    90.69,
+    181.04
+   ],
+   "fluid": "Methane",
+   "max_rel_dev": 0.02367,
+   "n": 60,
+   "rel_sigma": 0.00617,
+   "rms_rel_dev": 0.006174
+  },
+  "74-84-0": {
+   "T_range": [
+    127.92,
+    290.06
+   ],
+   "fluid": "Ethane",
+   "max_rel_dev": 0.009804,
+   "n": 60,
+   "rel_sigma": 0.005,
+   "rms_rel_dev": 0.003214
+  },
+  "74-85-1": {
+   "T_range": [
+    117.61,
+    268.23
+   ],
+   "fluid": "Ethylene",
+   "max_rel_dev": 0.026115,
+   "n": 60,
+   "rel_sigma": 0.00785,
+   "rms_rel_dev": 0.007846
+  },
+  "74-87-3": {
+   "T_range": [
+    230.0,
+    397.69
+   ],
+   "fluid": "R40",
+   "max_rel_dev": 0.080555,
+   "n": 60,
+   "rel_sigma": 0.03239,
+   "rms_rel_dev": 0.03239
+  },
+  "74-98-6": {
+   "T_range": [
+    161.61,
+    351.4
+   ],
+   "fluid": "n-Propane",
+   "max_rel_dev": 0.004862,
+   "n": 60,
+   "rel_sigma": 0.005,
+   "rms_rel_dev": 0.001987
+  },
+  "74-99-7": {
+   "T_range": [
+    273.0,
+    382.57
+   ],
+   "fluid": "Propyne",
+   "max_rel_dev": 0.044682,
+   "n": 60,
+   "rel_sigma": 0.02219,
+   "rms_rel_dev": 0.022195
+  },
+  "7440-01-9": {
+   "T_range": [
+    24.56,
+    42.18
+   ],
+   "fluid": "Neon",
+   "max_rel_dev": 0.034946,
+   "n": 60,
+   "rel_sigma": 0.02369,
+   "rms_rel_dev": 0.023689
+  },
+  "7440-37-1": {
+   "T_range": [
+    83.81,
+    143.15
+   ],
+   "fluid": "Argon",
+   "max_rel_dev": 0.03827,
+   "n": 60,
+   "rel_sigma": 0.01303,
+   "rms_rel_dev": 0.013028
+  },
+  "7446-09-5": {
+   "T_range": [
+    197.7,
+    409.11
+   ],
+   "fluid": "SulfurDioxide",
+   "max_rel_dev": 0.012154,
+   "n": 60,
+   "rel_sigma": 0.00745,
+   "rms_rel_dev": 0.007454
+  },
+  "75-01-4": {
+   "T_range": [
+    184.42,
+    403.75
+   ],
+   "fluid": "VinylChloride",
+   "max_rel_dev": 0.05327,
+   "n": 60,
+   "rel_sigma": 0.02856,
+   "rms_rel_dev": 0.028562
+  },
+  "75-10-5": {
+   "T_range": [
+    159.63,
+    333.69
+   ],
+   "fluid": "R32",
+   "max_rel_dev": 0.127872,
+   "n": 60,
+   "rel_sigma": 0.04505,
+   "rms_rel_dev": 0.045049
+  },
+  "75-19-4": {
+   "T_range": [
+    273.0,
+    378.76
+   ],
+   "fluid": "CycloPropane",
+   "max_rel_dev": 0.040578,
+   "n": 60,
+   "rel_sigma": 0.01483,
+   "rms_rel_dev": 0.014828
+  },
+  "75-21-8": {
+   "T_range": [
+    203.86,
+    445.47
+   ],
+   "fluid": "EthyleneOxide",
+   "max_rel_dev": 0.053145,
+   "n": 60,
+   "rel_sigma": 0.01824,
+   "rms_rel_dev": 0.018238
+  },
+  "75-28-5": {
+   "T_range": [
+    183.36,
+    387.42
+   ],
+   "fluid": "IsoButane",
+   "max_rel_dev": 0.01771,
+   "n": 60,
+   "rel_sigma": 0.01012,
+   "rms_rel_dev": 0.010125
+  },
+  "75-37-6": {
+   "T_range": [
+    178.62,
+    367.09
+   ],
+   "fluid": "R152A",
+   "max_rel_dev": 0.031052,
+   "n": 60,
+   "rel_sigma": 0.01035,
+   "rms_rel_dev": 0.010345
+  },
+  "75-73-0": {
+   "T_range": [
+    120.0,
+    216.03
+   ],
+   "fluid": "R14",
+   "max_rel_dev": 0.008225,
+   "n": 60,
+   "rel_sigma": 0.005,
+   "rms_rel_dev": 0.004008
+  },
+  "7647-01-0": {
+   "T_range": [
+    159.07,
+    308.45
+   ],
+   "fluid": "HydrogenChloride",
+   "max_rel_dev": 0.104654,
+   "n": 60,
+   "rel_sigma": 0.03232,
+   "rms_rel_dev": 0.032318
+  },
+  "7664-41-7": {
+   "T_range": [
+    195.5,
+    385.28
+   ],
+   "fluid": "Ammonia",
+   "max_rel_dev": 0.002464,
+   "n": 60,
+   "rel_sigma": 0.005,
+   "rms_rel_dev": 0.000883
+  },
+  "7727-37-9": {
+   "T_range": [
+    63.15,
+    119.88
+   ],
+   "fluid": "Nitrogen",
+   "max_rel_dev": 0.011922,
+   "n": 60,
+   "rel_sigma": 0.005,
+   "rms_rel_dev": 0.003316
+  },
+  "7732-18-5": {
+   "T_range": [
+    280.12,
+    614.74
+   ],
+   "fluid": "Water",
+   "max_rel_dev": 0.005786,
+   "n": 60,
+   "rel_sigma": 0.005,
+   "rms_rel_dev": 0.002921
+  },
+  "7782-39-0": {
+   "T_range": [
+    18.73,
+    36.42
+   ],
+   "fluid": "Deuterium",
+   "max_rel_dev": 0.103193,
+   "n": 60,
+   "rel_sigma": 0.07233,
+   "rms_rel_dev": 0.072325
+  },
+  "7782-41-4": {
+   "T_range": [
+    58.44,
+    137.19
+   ],
+   "fluid": "Fluorine",
+   "max_rel_dev": 0.04754,
+   "n": 60,
+   "rel_sigma": 0.01387,
+   "rms_rel_dev": 0.013869
+  },
+  "7782-44-7": {
+   "T_range": [
+    61.29,
+    146.87
+   ],
+   "fluid": "Oxygen",
+   "max_rel_dev": 0.008239,
+   "n": 60,
+   "rel_sigma": 0.00556,
+   "rms_rel_dev": 0.005564
+  },
+  "7782-50-5": {
+   "T_range": [
+    172.17,
+    396.02
+   ],
+   "fluid": "Chlorine",
+   "max_rel_dev": 0.050227,
+   "n": 60,
+   "rel_sigma": 0.02325,
+   "rms_rel_dev": 0.023249
+  },
+  "7783-06-4": {
+   "T_range": [
+    187.7,
+    354.45
+   ],
+   "fluid": "HydrogenSulfide",
+   "max_rel_dev": 0.046036,
+   "n": 60,
+   "rel_sigma": 0.01155,
+   "rms_rel_dev": 0.011546
+  },
+  "78-78-4": {
+   "T_range": [
+    212.29,
+    437.33
+   ],
+   "fluid": "Isopentane",
+   "max_rel_dev": 0.013126,
+   "n": 60,
+   "rel_sigma": 0.00935,
+   "rms_rel_dev": 0.009353
+  },
+  "95-47-6": {
+   "T_range": [
+    300.03,
+    598.75
+   ],
+   "fluid": "o-Xylene",
+   "max_rel_dev": 0.076318,
+   "n": 60,
+   "rel_sigma": 0.02211,
+   "rms_rel_dev": 0.022113
+  }
+ },
+ "meta": {
+  "coolprop_version": "8.1.0",
+  "floor": 0.005,
+  "method": "Derive heat-of-vaporization uncertainties by comparing DIPPR-106 fits with reference EOS."
+ }
+}

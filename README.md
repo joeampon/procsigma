@@ -1,21 +1,29 @@
 # Procsigma
 
-An open, differentiable process simulator where every number carries its uncertainty and its source.
+The open process simulator you can trust for uncertainty: every number carries an error bar
+that has been checked against measured data, and a record of where it came from.
 
-Procsigma does the standard work of a sequential-modular simulator like Aspen Plus (property methods,
-flash, unit operations, recycle convergence) and adds what those tools lack:
+Procsigma is not a free Aspen Plus, and does not try to match its breadth. Commercial
+simulators give one number per property and no way to know how wrong it might be. Procsigma
+aims at the research use that needs that answer:
 
-- **Uncertainty and provenance on every number.** Each property is tagged measured, correlated,
-  fitted, predicted or assumed, with a standard uncertainty that flows through to the final results.
-- **ML-filled property data.** Where measured data is missing, thermodynamically consistent ML models
-  predict it, and say how confident they are.
-- **A differentiable core in JAX.** The same unit equations are solved unit by unit (robust, easy to
-  debug) or all at once (fast optimization), with exact gradients.
-- **Physics has the final say.** Every result, including anything an AI suggests, must pass mass and
-  energy balance, Gibbs-Duhem and phase stability checks.
+- **Error bars checked against reality.** Parameters are fitted to open measured data with their
+  covariance, and the remaining model error is calibrated on studies held out from the fit, so
+  roughly 95 % of new measurements should fall within 2 sigma. That claim is tested, not assumed.
+- **Provenance on every number.** Each value is tagged measured, correlated, fitted, predicted or
+  assumed, with its reference, and every result reports which inputs drive its uncertainty.
+- **A differentiable core in JAX.** Solvers end in one implicit Newton step, so every result has
+  exact derivatives with respect to every parameter: for uncertainty now, for optimization later.
+- **Physics has the final say.** Results must pass balance, equilibrium and stability checks,
+  including anything an ML model or AI assistant suggests later.
 
-> **Status: experimental scaffold (phase 0).** Nothing here is ready for real use. The benchmarks are
-> specifications only: there are no reference results, runners or comparisons yet.
+Standard simulator features (more property methods, reactors, recycles, units of measure) grow
+over the years, benchmarked in the open against Aspen Plus and DWSIM.
+
+> **Status: experimental (early phase 1).** Nothing here is ready for real use. The property
+> engine's first slice works (pure-component data, Peng-Robinson, NRTL, bubble/dew/flash, a
+> rigorous column, all with uncertainty). Of the five benchmarks only B1 has a runner, and it has
+> no Aspen Plus or DWSIM reference results yet; the others are specifications only.
 
 ## Roadmap
 
@@ -26,6 +34,127 @@ flash, unit operations, recycle convergence) and adds what those tools lack:
 | 2. Differentiable flowsheet core | Apr 2028 to 2029 | Core units and solvers; benchmarks against Aspen Plus and DWSIM |
 | 3. Version 1.0 | 2030 | Rigorous columns and reactors, built-in TEA and LCA |
 | 4. AI assist and web interface | 2031 on | ML initialization, surrogates, MCP server, web UI |
+
+## Property engine (phase 1, first slice, experimental)
+
+```python
+from procsigma.props import PropertyPackage
+
+pkg = PropertyPackage.nrtl(["ethanol", "water"])  # ChemSep NRTL parameters
+res = pkg.bubble_T(P=101325.0, x=[0.894, 0.106])
+res["T"].value   # Value(351.24 ± 0.25, FITTED, ref='T'); measured azeotrope 351.3 K
+res["T"].top(3)  # the parameters that dominate that ± 0.25 K
+```
+
+What is in it:
+
+- **Pure components** from the open `chemicals` library: critical constants, acentric factor and
+  DIPPR-101 vapor pressure, each a `Value` tagged with its source table.
+- **Peng-Robinson** (1976) for mixtures with k_ij, matching the `thermo` library to 1e-9.
+- **NRTL** with ChemSep binary parameters, matching `thermo` and passing a Gibbs-Duhem check.
+- **Bubble T/P, dew T/P and isothermal flash** for ideal, NRTL (gamma-phi) and PR (phi-phi).
+- **Uncertainty through the solvers.** Each solve ends with one Newton step written in JAX, so
+  every result has exact derivatives with respect to every parameter (implicit function theorem).
+  `propagate` turns those into a standard uncertainty, an uncertainty budget and a source tag
+  (the weakest source among the parameters the result depends on). A test checks the linear
+  estimate against Monte Carlo.
+- **Physics checks.** Two-phase results must pass the equilibrium residual and mass balance, and an
+  EOS bubble or dew point must not be the trivial root (both phases at the same density). A
+  single-phase flash is confirmed with a tangent-plane stability test, and reports its margin to
+  the phase boundary with uncertainty and the probability that the phase label is right.
+- **Domain checks.** Feeds and conditions are validated. Outside a vapor pressure fit's
+  temperature range the result is flagged, its sigma widened and its source set to PREDICTED.
+
+Not handled yet: liquid-liquid splits, enthalpy and energy balances, SRK. A fit treats the
+parameters it does not fit (vapor pressure, alpha) as exact.
+
+Where the sigmas come from:
+
+- **Vapor pressure**: for 64 compounds, the sigma of each DIPPR-101 fit is its RMS deviation from
+  the CoolProp reference equation of state between 1 kPa and 0.98 Tc (0.2 % floor), regenerated
+  by `scripts/psat_sigma_from_reference_eos.py`. Water comes out at 0.2 %, ethanol 0.43 %,
+  methanol 1.5 %. Other compounds keep a 1 % default.
+- **Binary parameters**: `procsigma.fit.fit_vle` regresses NRTL (or any) parameters to bubble-point
+  data and stores their full covariance, so correlated parameters such as b12 and b21 propagate
+  correctly. `scripts/fit_binary.py <system>` runs the whole pipeline on measured data from the
+  NIST ThermoML archive (every study cited in `data/vle/README.md`).
+- **Model error, calibrated on held-out studies**: `procsigma.calibrate.loso_calibrate` refits with
+  one study left out at a time and sizes a Gibbs-Duhem-consistent model-error term
+  (g^E/RT = delta x1 x2) so the held-out residuals match their predicted sigma. The nested check
+  then calibrates without each study and scores it (by default only the sigma_delta step is
+  nested; `--full-nested` redoes the refits too).
+
+  | System | Points / studies | Reduced chi-square | Bubble-T RMSE, ChemSep -> fit | Held-out 2-sigma coverage, fit only -> calibrated (nested) | sigma_delta |
+  | --- | --- | --- | --- | --- | --- |
+  | Ethanol-water | 214 / 12 | 20.3 | 0.64 K -> 0.50 K | 59 % -> 94 % (94 %) | 0.17 |
+  | Methanol-water | 71 / 5 | 14.1 | 0.48 K -> 0.45 K | 73 % -> 94 % (94 %) | 0.15 |
+
+  **What the data says about our uncertainties:** published studies disagree with each other by
+  far more than their typical stated precision, so a fit's covariance alone undercovers held-out
+  data badly. A single calibrated model-error term fixes the coverage in both systems, and its size
+  is similar (0.15 to 0.17). With 12 ethanol-water studies the best fit has alpha = 0.03 and large
+  b12, b21 (-1870 and 2760 K): the data cannot pin down NRTL's three parameters separately, and
+  these values should not be reused outside this temperature and pressure range.
+  `procsigma.data.calibrated("<system>")` loads each calibrated parameter set.
+- **Heat of vaporization**: like vapor pressure, sigma from RMS deviation against CoolProp
+  reference EOS (water 0.5 %, ethanol 3.7 % over 267 to 489 K; nearer 1 % around its boiling
+  point, so this is conservative for B1).
+- **Critical constants and ideal-gas Cp**: still documented defaults (`DEFAULT_REL_SIGMA`,
+  `CP_REL_SIGMA`).
+
+Every reference says which of these applies.
+
+Units are SI throughout: K, Pa, mole fractions.
+
+## First unit operation: rigorous distillation column (experimental)
+
+`procsigma.units.distillation_column` solves the full MESH equations (RadFrac-style numbering,
+total condenser, kettle reboiler, reflux ratio and distillate specs) with Newton, after a
+bubble-point initialization. Liquid enthalpy is ideal gas minus DIPPR-106 heat of vaporization plus
+NRTL excess enthalpy. Every output carries uncertainty through the same implicit step.
+
+Benchmark B1 (ethanol-water, 30 stages) runs end to end: `python benchmarks/run.py b1`.
+
+| Output | ChemSep parameters, default sigmas | Calibrated to measured data |
+| --- | --- | --- |
+| Distillate ethanol | 0.845 ± 0.015 | 0.850 ± 0.044 |
+| Bottoms ethanol | 0.0079 ± 0.0018 | 0.0074 ± 0.0055 |
+| Condenser duty | 479 ± 15 kW | 483 ± 15 kW |
+| Reboiler duty | 489 ± 15 kW | 498 ± 15 kW |
+
+The first column is for the solver test against Aspen with shared parameters; the second is the
+honest answer. For the calibrated column, the linear sigmas agree with a 200-sample Monte Carlo
+within 7 % (199 converged, 1 failed). The distillate distribution is skewed, though: the
+azeotrope caps it, so its Monte Carlo 95 % range is 0.747 to 0.909 and the mean is 0.838, not
+0.850. Read ±2 sigma on distillate purity as approximate. The Aspen Plus and DWSIM
+reference runs are still to come, so B1 is not yet a comparison.
+
+## Liquid-liquid equilibrium (experimental)
+
+`PropertyPackage.lle_TP(T, z)` splits a liquid feed into two liquids, and
+`mutual_solubility(T)` gives a binary's two liquid compositions. A tangent-plane test with
+several trial phases decides whether a split exists. The two-liquid flash then reuses the
+VLE flash's implicit step, so compositions and phase fractions carry uncertainty too.
+Activity-coefficient methods only. The vapor phase is not checked, so three-phase (VLLE)
+states are not handled yet.
+
+Butanol-water (for B2): 51 mutual-solubility points from 17 ThermoML studies, 288 to 366 K
+(`data/lle/README.md`), fitted with `scripts/fit_lle_binary.py`.
+
+- ChemSep's NRTL parameters, which come from VLE, miss the measured compositions by a factor of
+  about 2 (RMS error in ln x of 0.66). For example, at 25 °C they put the aqueous phase at
+  0.006 butanol where the data say 0.019.
+- NRTL with constant b and alpha cannot follow the temperature trend (reduced chi-square 90).
+  With temperature-dependent tau (a_ij + b_ij/T, five parameters), the RMS error in ln x is
+  0.05 (reduced chi-square 3.5 against an assumed 3 % data uncertainty).
+- Held-out 2-sigma coverage goes from 78 % to 90 % with the calibrated error term
+  (sigma_delta = 0.053, nested check 90 %). That is still below 95 %: a few studies sit far
+  from the rest, and one error term cannot cover that tail.
+- The LLE-fitted parameters predict a vapor near the heterogeneous azeotrope with 0.22
+  butanol, against about 0.25 measured. No single parameter set fits both kinds of data yet.
+  B2 needs a joint VLE + LLE fit, and ThermoML holds almost no binary VLE for this pair.
+
+`procsigma.data.calibrated("butanol_water", "lle")` loads the fitted set.
 
 ## Benchmarks
 
