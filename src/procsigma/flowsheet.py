@@ -21,8 +21,9 @@ Units inside the file are fixed and part of each key's name: K, Pa, kmol/h, kW. 
 may be written as a plain number (exact) or as a Value object
 ``{"value": 0.3, "sigma": 0.01, "source": "MEASURED", "ref": "..."}``.
 Keys starting with ``x-`` and the key ``notes`` are kept as they are and never interpreted,
-for tools and people to add their own information. Any other unknown key is an error, so a
-typo cannot be silently ignored.
+for tools and people to add their own information, in every object except a unit's
+``params`` and a number object, where they are refused. Any other unknown key, and any key
+written twice in one object, is an error, so a typo cannot be silently ignored.
 """
 
 from __future__ import annotations
@@ -91,7 +92,10 @@ def number_from_json(d: Any, where: str) -> float | Value:
             raise FlowsheetError(f"{where}: number must be finite")
         return float(d)
     if isinstance(d, dict):
-        _check_keys(d, {"value", "sigma", "source", "ref"}, where, required={"value"})
+        # A number object has no room for notes or x- keys: Value cannot keep them, so
+        # they are refused here rather than dropped on save.
+        _check_keys(d, {"value", "sigma", "source", "ref"}, where, required={"value"},
+                    free=False)
         try:
             src = Source[d.get("source", "ASSUMED")]
         except KeyError:
@@ -107,11 +111,15 @@ def _mean(v: float | Value) -> float:
     return v.value if isinstance(v, Value) else float(v)
 
 
-def _check_keys(d: dict, allowed: set, where: str, required: set = frozenset()) -> None:
+def _check_keys(d: dict, allowed: set, where: str, required: set = frozenset(),
+                free: bool = True) -> None:
+    """Refuse unknown keys. ``free``: also accept ``notes`` and ``x-`` keys, which the
+    caller must then keep (see ``_extras``)."""
     if not isinstance(d, dict):
         raise FlowsheetError(f"{where}: expected an object")
     for k in d:
-        if k not in allowed and k not in _FREE_KEYS and not str(k).startswith("x-"):
+        is_free = k in _FREE_KEYS or str(k).startswith("x-")
+        if k not in allowed and not (free and is_free):
             raise FlowsheetError(f"{where}: unknown key {k!r} (allowed: {sorted(allowed)})")
     missing = required - set(d)
     if missing:
@@ -134,6 +142,7 @@ class Feed:
     P_Pa: float | Value
     T_K: float | Value | None = None
     vapor_fraction: float | Value | None = None
+    extras: dict = field(default_factory=dict)  # notes and x- keys, kept as they are
 
     def to_json(self) -> dict:
         d: dict[str, Any] = {"flow_kmol_h": number_to_json(self.flow_kmol_h),
@@ -144,6 +153,7 @@ class Feed:
             d["T_K"] = number_to_json(self.T_K)
         if self.vapor_fraction is not None:
             d["vapor_fraction"] = number_to_json(self.vapor_fraction)
+        d.update(self.extras)
         return d
 
     @classmethod
@@ -160,6 +170,7 @@ class Feed:
             number_from_json(d["T_K"], f"{where}.T_K") if "T_K" in d else None,
             number_from_json(d["vapor_fraction"], f"{where}.vapor_fraction")
             if "vapor_fraction" in d else None,
+            _extras(d),
         )
 
 
@@ -387,7 +398,7 @@ class Flowsheet:
     @classmethod
     def loads(cls, text: str) -> Flowsheet:
         try:
-            d = json.loads(text)
+            d = json.loads(text, object_pairs_hook=_no_duplicate_keys)
         except json.JSONDecodeError as err:
             raise FlowsheetError(f"not valid JSON: {err}") from None
         return cls.from_json(d)
@@ -437,6 +448,17 @@ class Flowsheet:
 
 
 # ---------------------------------------------------------------- checks
+
+
+def _no_duplicate_keys(pairs):
+    """JSON object hook: a key written twice (e.g. two streams with one id) is an error,
+    not a silent overwrite by the last one."""
+    d = {}
+    for k, v in pairs:
+        if k in d:
+            raise FlowsheetError(f"key {k!r} appears more than once in the same object")
+        d[k] = v
+    return d
 
 
 def _obj(d, where):

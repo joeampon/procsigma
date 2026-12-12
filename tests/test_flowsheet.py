@@ -128,3 +128,32 @@ def test_build_from_python_objects():
     pytest.importorskip("thermo")
     pkg = again.build_package()
     assert [c.name for c in pkg.components] == ["ethanol", "water"]
+
+
+def test_notes_and_x_keys_are_kept_on_feeds_and_guesses():
+    d = copy.deepcopy(_d(B2))
+    d["streams"]["F1"]["feed"]["x-note"] = {"by": "lab"}
+    d["streams"]["F1"]["feed"]["notes"] = "sampled 12 Dec"
+    out = Flowsheet.loads(Flowsheet.from_json(d).dumps()).to_json()
+    assert out["streams"]["F1"]["feed"]["x-note"] == {"by": "lab"}
+    assert out["streams"]["F1"]["feed"]["notes"] == "sampled 12 Dec"
+    d["streams"]["REC"]["guess"] = {"flow_kmol_h": 10.0, "P_Pa": 101325.0, "T_K": 320.0,
+                                    "mole_fractions": {"1-butanol": 0.3, "water": 0.7},
+                                    "x-solver": "warm start"}
+    out = json.loads(Flowsheet.from_json(d).dumps())
+    assert out["streams"]["REC"]["guess"]["x-solver"] == "warm start"
+
+
+def test_notes_and_x_keys_inside_a_number_are_refused_not_dropped():
+    with pytest.raises(FlowsheetError, match="unknown key 'x-why'"):
+        number_from_json({"value": 1.0, "x-why": "gauge"}, "P_Pa")
+    with pytest.raises(FlowsheetError, match="unknown key 'notes'"):
+        number_from_json({"value": 1.0, "notes": "?"}, "P_Pa")
+
+
+def test_a_key_written_twice_is_an_error():
+    text = B2.read_text(encoding="utf-8")
+    dup = text.replace('"streams": {', '"streams": {\n    "F1": {"from": null, "to": null},', 1)
+    assert dup != text
+    with pytest.raises(FlowsheetError, match="'F1' appears more than once"):
+        Flowsheet.loads(dup)

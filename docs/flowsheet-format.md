@@ -23,8 +23,14 @@ when it comes, will read and write this format and keep its drawing in an `x-edi
 | `notes` | no | Free text, kept as is |
 | `x-...` | no | Any key starting with `x-` is kept as is and never interpreted |
 
-Any other key is an error, so a misspelled key cannot be silently ignored. Ids cannot contain
+Any other key is an error, so a misspelled key cannot be silently ignored, and so is a key
+written twice in the same object (for example two streams with the same id). Ids cannot contain
 dots or start or end with spaces.
+
+`notes` and `x-...` keys may appear, and are kept on save, in these objects: the top level, the
+property package and its `parameters`, each unit, each stream, and each `feed` and `guess`. They
+are refused inside a unit's `params` and inside a number object (`{"value": ...}`), because
+neither has a place to keep them.
 
 ## Numbers and units
 
