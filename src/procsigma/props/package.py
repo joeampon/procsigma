@@ -553,24 +553,57 @@ class PropertyPackage:
             raise RuntimeError(f"physics check failed: {checks}")
         return out, checks
 
-    def _gap_feed(self, T, th0=None):
-        """A binary feed inside the miscibility gap at T, found with the stability test."""
+    def _unstable_ranges(self, T, th0=None):
+        """Ranges ``(lo, hi)`` of first-component mole fraction on a 100-point grid where
+        the stability test says a binary feed splits into two liquids at T. More than one
+        range means the model predicts more than one miscibility gap at T."""
         if self.n != 2:
             raise ValueError("mutual_solubility is for binaries; use lle_TP for mixtures")
         th0 = self.params.means() if th0 is None else th0
         grid = np.linspace(0.005, 0.995, 100)
-        unstable = [z1 for z1 in grid
-                    if not lle_stability(self._lngamma_jit, th0, float(T), np.array([z1, 1 - z1]))[0]]
-        if not unstable:
+        flags = [not lle_stability(self._lngamma_jit, th0, float(T), np.array([z1, 1 - z1]))[0]
+                 for z1 in grid]
+        ranges, start = [], None
+        for i, unstable in enumerate(flags + [False]):
+            if unstable and start is None:
+                start = i
+            elif not unstable and start is not None:
+                ranges.append((float(grid[start]), float(grid[i - 1])))
+                start = None
+        return ranges
+
+    def _gap_feed(self, T, th0=None):
+        """A binary feed inside the miscibility gap at T, found with the stability test.
+
+        The feed is the midpoint of an unstable range, so it always splits. If the model
+        predicts more than one gap at T, the widest range is used (see
+        ``mutual_solubility``)."""
+        return self._widest_gap_feed(T, self._unstable_ranges(T, th0))
+
+    @staticmethod
+    def _widest_gap_feed(T, ranges):
+        if not ranges:
             raise LookupError(f"no liquid-liquid split at T = {T} K for this model")
-        z1 = 0.5 * (min(unstable) + max(unstable))
+        lo, hi = max(ranges, key=lambda r: r[1] - r[0])
+        z1 = 0.5 * (lo + hi)
         return np.array([z1, 1.0 - z1])
 
     def mutual_solubility(self, T, uncertainty=True):
         """Binary liquid-liquid compositions at T [K]: finds a feed inside the miscibility
         gap with the stability test, then splits it. Raises LookupError if the pair is
-        fully miscible at T according to the model."""
-        return self.lle_TP(T, self._gap_feed(T), uncertainty=uncertainty)
+        fully miscible at T according to the model.
+
+        Some parameter sets give two separate gaps at one temperature. Then the widest
+        unstable range is split and the result carries a warning naming every range, so
+        the second gap is never hidden."""
+        ranges = self._unstable_ranges(T)
+        r = self.lle_TP(T, self._widest_gap_feed(T, ranges), uncertainty=uncertainty)
+        if len(ranges) > 1:
+            shown = ", ".join(f"{lo:.3f} to {hi:.3f}" for lo, hi in ranges)
+            r["warnings"] = list(r.get("warnings", [])) + [
+                (f"the model predicts {len(ranges)} liquid-liquid gaps at T = {T} K "
+                 f"(unstable first-component fractions {shown}); the widest is reported")]
+        return r
 
     def _mutual_solubility_fn(self, T, feed=None):
         """``theta -> {beta, x_I, x_II}`` at T, solved once at the current parameters.

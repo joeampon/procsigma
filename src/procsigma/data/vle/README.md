@@ -53,9 +53,26 @@ SHA-256 `64fb85a75bfbd24244054c5cc6c8f16002d0cf4c23d0794d18c57ef5462ca0e4`.
 | 10.1021/acs.jced.9b00306 | Yang et al. J. Chem. Eng. Data 64 (2019) 4256 (check) | 101.3 | 11 |
 | 10.1016/j.jct.2019.05.005 | Zhang et al. J. Chem. Thermodyn. 136 (2019) 132 (check) | 101.3 | 10 |
 
-## Butanol-water (for benchmark B2)
+## butanol_water_thermoml.csv (for benchmark B2)
 
-The archive holds almost no binary VLE for 1-butanol + water, so B2 cannot use this
-pipeline yet. It does hold liquid-liquid data (10.1021/je400501z,
-10.1016/j.jct.2018.03.024, 10.1016/j.jct.2016.04.013), which is the next step once LLE is in
-the property engine.
+17 rows, 15 binary points, 1 study.
+SHA-256 `f4c162ffe0d25a14cd60c152cb09c09d54381c6047397e32c7ac9bdf50bfdf27`.
+
+| DOI | Reference | Pressure, kPa | Rows |
+| --- | --- | --- | --- |
+| 10.1021/je700411p | Lladosa, Monton, Burguet, Munoz. Phase Equilibrium for the Esterification Reaction of Acetic Acid + Butan-1-ol at 101.3 kPa. J. Chem. Eng. Data 53 (2008) 108-115 | 101.3 | 17 |
+
+Read by hand on 12 December 2026 from the paper's ThermoML file
+(https://trc.nist.gov/ThermoML/10.1021/je700411p.json, data sets 12 and 13: boiling
+temperature and vapor mole fraction of butan-1-ol against its liquid mole fraction, binary
+butan-1-ol + water, pressure constraint 101.3 kPa), because this environment could not download
+the archive files directly. Unlike the other files, this one keeps the expanded uncertainties
+(95 % level) that the ThermoML file gives for each value: `U_T_K` (0.17 K throughout) and
+`U_y_butan1ol`. `load_vle` turns them into standard uncertainties (U / 2) that the fit uses as
+weights. The vapor compositions of the three dilute aqueous points (x = 0.005 to 0.009) have
+U = 0.085 to 0.099, so they carry little weight. There are no points between x = 0.009 and
+0.558, which is the two-liquid region at this pressure.
+
+The archive holds almost no other binary VLE for 1-butanol + water. The vapor composition at
+the three-phase point (Gomis et al. 2018) is in `procsigma.data.VLLE_VAPOR`; see
+data/lle/README.md.

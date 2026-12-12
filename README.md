@@ -150,20 +150,25 @@ Butanol-water (for B2): 51 mutual-solubility points from 17 ThermoML studies, 28
   0.05 (reduced chi-square 3.5 against an assumed 3 % data uncertainty).
 - LLE-only fit: held-out 2-sigma coverage goes from 78 % to 90 % with the calibrated error
   term (sigma_delta = 0.053, nested check 90 %, 46 of 51 rows).
-- Joint fit to the same LLE rows plus one measured three-phase point (Gomis et al. 2014,
-  365.85 K at 101.3 kPa; `scripts/fit_vle_lle_binary.py`): nested coverage 92 % (48 of 52
-  rows; 48 of 51 LLE rows). No VLE data is in this fit yet.
-- Where that gain comes from: the fit puts the three-phase point at 366.8 K, about 1 K above
-  the measurement. That single row widens the error term from 0.054 to 0.061, and the wider
-  term covers two more LLE rows. Calibrated on the LLE rows alone, coverage is 90 % again
-  (`tests/test_vlle.py` checks this). Data that remove the 1 K misfit, such as measured VLE at
-  101.3 kPa, will likely take the gain back unless they also improve the fit.
-- 92 % is consistent with the 95 % target but does not show it. With 52 rows, a true 95 %
-  rate gives 48 or fewer covered 26 % of the time (95 % interval for 48 of 52: 82 % to 98 %),
-  and rows from one study are not independent. Calibrating to 95 % coverage instead of
-  mean z^2 = 1 gives the same nested 92 %.
-- The fitted parameters predict 0.22 butanol in the vapor at the three-phase point, against
-  about 0.23 to 0.25 in published values. ThermoML holds almost no binary VLE for this pair.
+- Joint fit (`scripts/fit_vle_lle_binary.py`) to the same LLE rows, 15 measured VLE points at
+  101.3 kPa (Lladosa et al. 2008, `data/vle/README.md`) and one three-phase point (Gomis et al.
+  2014 temperature, Gomis et al. 2018 vapor). Five NRTL parameters cannot fit all three well:
+  reduced chi-square 23 (4.0 without the VLE).
+- Three-phase point at 101.3 kPa: 365.50 K (measured 365.85 K; 366.8 K without the VLE),
+  vapor 0.254 (measured 0.246), but the organic liquid 0.464 (measured 0.362; 0.369 without
+  the VLE).
+- At B2's 40 °C decanter the organic liquid moves from 0.479 to 0.507 butanol; measured
+  values are 0.470 to 0.484. The aqueous liquid stays at 0.018.
+- At 300 K and below (not at 303 K) these parameters also predict a second, spurious liquid-liquid gap on the
+  butanol-rich side. `mutual_solubility` then splits the widest gap and says so in its
+  warnings.
+- Nested held-out coverage: 76 % (63 of 83 rows), down from 92 % (48 of 52). By kind: 51 of 51
+  LLE, 6 of 15 boiling temperatures, 4 of 15 vapor compositions, both three-phase rows. All the
+  VLE comes from one study, so leaving it out means predicting VLE from liquid-liquid data
+  alone, which misses by up to about 3 K and 0.06 in the vapor. The error term widens to 0.23
+  (from 0.061) trying to cover those rows, so the LLE rows are over-covered. Calibrated on the
+  LLE and three-phase rows alone it is 0.09, with 48 of 51 LLE rows covered (`tests/test_vlle.py`).
+  Calibrating to 95 % coverage instead gives the same 76 %.
 
 `procsigma.data.calibrated("butanol_water", "lle")` loads the LLE-only set and
 `calibrated("butanol_water", "vle_lle")` the joint fit.
