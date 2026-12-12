@@ -76,3 +76,7 @@ U = 0.085 to 0.099, so they carry little weight. There are no points between x =
 The archive holds almost no other binary VLE for 1-butanol + water. The vapor composition at
 the three-phase point (Gomis et al. 2018) is in `procsigma.data.VLLE_VAPOR`; see
 data/lle/README.md.
+
+B2's shipped butanol-water fit does not use these points or that vapor composition: a refit
+with them was worse at B2's decanter (see the main README). `scripts/fit_vle_lle_binary.py
+--with-vapor` uses them.

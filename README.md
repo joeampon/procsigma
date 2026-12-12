@@ -152,7 +152,8 @@ Butanol-water (for B2): 51 mutual-solubility points from 17 ThermoML studies, 28
   term (sigma_delta = 0.053, nested check 90 %, 46 of 51 rows).
 - Joint fit to the same LLE rows plus one measured three-phase point (Gomis et al. 2014,
   365.85 K at 101.3 kPa; `scripts/fit_vle_lle_binary.py`): nested coverage 92 % (48 of 52
-  rows; 48 of 51 LLE rows). No VLE data is in this fit yet.
+  rows; 48 of 51 LLE rows). This is the fit `calibrated("butanol_water", "vle_lle")` loads and
+  B2 uses. It has no VLE data in it.
 - Where that gain comes from: the fit puts the three-phase point at 366.8 K, about 1 K above
   the measurement. That single row widens the error term from 0.054 to 0.061, and the wider
   term covers two more LLE rows. Calibrated on the LLE rows alone, coverage is 90 % again
@@ -163,7 +164,15 @@ Butanol-water (for B2): 51 mutual-solubility points from 17 ThermoML studies, 28
   and rows from one study are not independent. Calibrating to 95 % coverage instead of
   mean z^2 = 1 gives the same nested 92 %.
 - The fitted parameters predict 0.22 butanol in the vapor at the three-phase point, against
-  about 0.23 to 0.25 in published values. ThermoML holds almost no binary VLE for this pair.
+  0.246 measured (Gomis et al. 2018, `procsigma.data.VLLE_VAPOR`).
+- Measured VLE at 101.3 kPa is now shipped (15 points, Lladosa et al. 2008,
+  `data/vle/README.md`), but it is not in B2's fit. A refit with it
+  (`scripts/fit_vle_lle_binary.py --with-vapor --out PATH`, kept on the branch
+  `claude/butanol-water-vle-refit`) moved the three-phase temperature to 365.50 K, but put
+  the organic liquid at B2's 40 °C decanter at 0.507 butanol (0.479 now; measured 0.470 to
+  0.484) and dropped nested coverage to 76 % (63 of 83 rows). All the VLE comes from one
+  study, so leaving it out means predicting boiling from liquid-liquid data alone, which
+  missed by up to about 3 K.
 
 `procsigma.data.calibrated("butanol_water", "lle")` loads the LLE-only set and
 `calibrated("butanol_water", "vle_lle")` the joint fit.

@@ -1,16 +1,19 @@
-"""One NRTL fit to a binary's liquid-liquid, three-phase and (when shipped) vapor-liquid data,
-with error bars calibrated on studies left out of the fit.
+"""One NRTL fit to a binary's liquid-liquid and three-phase data (optionally also its
+vapor-liquid data), with error bars calibrated on studies left out of the fit.
 
-    python scripts/fit_vle_lle_binary.py butanol_water [--jobs N]
+    python scripts/fit_vle_lle_binary.py butanol_water [--jobs N] [--with-vapor] [--out PATH]
 
-Data used: data/lle/<system>_thermoml.csv (mutual solubilities), the three-phase points
-that ``procsigma.data.load_vlle`` selects (with its vapor composition where one is shipped),
-and data/vle/<system>_thermoml.csv if that file exists. Points that carry their published
+Data used: data/lle/<system>_thermoml.csv (mutual solubilities) and the three-phase
+temperatures that ``procsigma.data.load_vlle`` selects. With --with-vapor, also the vapor
+composition at the three-phase point where one is shipped and data/vle/<system>_thermoml.csv.
+The shipped butanol-water fit is the one without vapor data: the fit with it was worse at
+B2's 40 C decanter (see README). Points that carry their published
 uncertainties are weighted by them; the others use SIGMAS below. Then every study is left out in turn, the
 joint fit is redone, and the study is predicted. The model-error term is calibrated two
 ways ("rms": mean z^2 = 1; "coverage95": 95 % within 2 sigma), each checked nested (the
 scored study is also left out of the calibration). Writes
-src/procsigma/data/nrtl_fits/<system>_vle_lle.json. Run from the repo root.
+src/procsigma/data/nrtl_fits/<system>_vle_lle.json, or PATH with --out (--with-vapor
+requires --out, so the shipped file is never replaced by accident). Run from the repo root.
 """
 
 import argparse
@@ -19,6 +22,7 @@ import json
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from multiprocessing import get_context
+from pathlib import Path
 
 import numpy as np
 
@@ -42,12 +46,17 @@ def log(*a):
     print(*a, file=sys.stderr, flush=True)
 
 
-def _data(system):
-    """Measured points and the starting package (the saved LLE-only fit, which is close)."""
+def _data(system, vapor=False):
+    """Measured points and the starting package (the saved LLE-only fit, which is close).
+    Without ``vapor`` no VLE points are used and three-phase points keep only T."""
     names, _ = LLE_SYSTEMS[system]
     pkg = PropertyPackage.nrtl(list(names))
     lle, vlle = load_lle(system), load_vlle(system)
-    vle = load_vle(system) if system in SYSTEMS else []
+    if vapor:
+        vle = load_vle(system) if system in SYSTEMS else []
+    else:
+        vle = []
+        vlle = [{k: v for k, v in p.items() if k not in ("y", "sigma_y", "y_doi")} for p in vlle]
     lle_fit = json.loads((HERE / "nrtl_fits" / f"{system}_lle.json").read_text())
     p = copy.deepcopy(pkg.params)
     for (name, idx), v in zip(FREE, lle_fit["values"], strict=True):
@@ -57,27 +66,30 @@ def _data(system):
     return vle, lle, vlle, pkg.with_params(p)
 
 
-def _one_study(system, study):
-    vle, lle, vlle, start = _data(system)
+def _one_study(system, study, vapor=False):
+    vle, lle, vlle, start = _data(system, vapor)
     return held_out_joint_predictions(start, FREE, vle, lle, vlle, SIGMAS, start=start,
                                       only=[study])
 
 
-def _held_out(system, studies, jobs):
+def _held_out(system, studies, jobs, vapor=False):
     """Leave-one-study-out rows, in study order; with jobs > 1 the studies run in parallel
     processes (same rows as the serial loop)."""
     if jobs > 1:
         with ProcessPoolExecutor(jobs, mp_context=get_context("spawn")) as ex:
-            parts = list(ex.map(_one_study, [system] * len(studies), studies))
+            parts = list(ex.map(_one_study, [system] * len(studies), studies,
+                                [vapor] * len(studies)))
     else:
-        parts = [_one_study(system, s) for s in studies]
+        parts = [_one_study(system, s, vapor) for s in studies]
     for s, part in zip(studies, parts, strict=True):
         log(f"  held out {s}: {len(part[0])} rows")
     return tuple(np.concatenate(a) for a in zip(*parts, strict=True))
 
 
-def main(system, jobs=1, save_held_out=None):
-    vle, lle, vlle, start = _data(system)
+def main(system, jobs=1, save_held_out=None, vapor=False, out_path=None):
+    if vapor and not out_path:
+        raise SystemExit("--with-vapor needs --out: the shipped fit is the one without vapor data")
+    vle, lle, vlle, start = _data(system, vapor)
     studies = sorted({p["doi"] for p in lle + vlle + vle})
     log(f"{system}: {len(vle)} VLE, {len(lle)} LLE, {len(vlle)} three-phase points, "
         f"{len(studies)} studies")
@@ -88,7 +100,7 @@ def main(system, jobs=1, save_held_out=None):
     fitted = res.package
     tp = fitted.three_phase_point(101325.0, uncertainty=False)
 
-    labels, kinds, R, Vp, Vu = _held_out(system, studies, jobs)
+    labels, kinds, R, Vp, Vu = _held_out(system, studies, jobs, vapor)
     log("leave-one-study-out done")
     if save_held_out:
         np.savez(save_held_out, labels=labels, kinds=kinds, R=R, Vp=Vp, Vu=Vu)
@@ -125,7 +137,7 @@ def main(system, jobs=1, save_held_out=None):
         "held_out": {"study": labels.tolist(), "kind": kinds.tolist(),
                      "residual": R.tolist(), "var_param": Vp.tolist(), "var_unit": Vu.tolist()},
     }
-    path = HERE / "nrtl_fits" / f"{system}_vle_lle.json"
+    path = Path(out_path) if out_path else HERE / "nrtl_fits" / f"{system}_vle_lle.json"
     path.write_text(json.dumps(out, indent=1) + "\n")
     log(f"wrote {path}")
     for t, v in targets.items():
@@ -140,5 +152,8 @@ if __name__ == "__main__":
     ap.add_argument("system", nargs="?", default="butanol_water")
     ap.add_argument("--jobs", type=int, default=1, help="processes for the leave-one-out loop")
     ap.add_argument("--save-held-out", help="also write the held-out rows to this .npz file")
+    ap.add_argument("--with-vapor", action="store_true",
+                    help="also fit the VLE file and the vapor at the three-phase point")
+    ap.add_argument("--out", help="write the fit here instead of the shipped file")
     a = ap.parse_args()
-    main(a.system, a.jobs, a.save_held_out)
+    main(a.system, a.jobs, a.save_held_out, a.with_vapor, a.out)
