@@ -88,30 +88,9 @@ def fit_vle(pkg, points, free, sigma_T=0.1, sigma_P_rel=0.005, sigma_y=0.005,
     entries to fit, e.g. [("nrtl_b", (0, 1)), ("nrtl_b", (1, 0))].
     The light component's y (index 0 .. n-2) is compared; the last is dependent.
     """
-    free = [(n, tuple(i)) for n, i in free]
-    base = copy.deepcopy(pkg.params)
-    x0 = np.array([base.mean[n][i] for n, i in free])
-
-    theta_of = _theta_of(base, free)
-
-    def fun(xv):
-        trial = copy.deepcopy(base)
-        for k, (n, i) in enumerate(free):
-            trial.mean[n][i] = xv[k]
-        model = pkg.with_params(trial)
-        rows, jrows = [], []
-        for p in points:
-            spec = p.get("spec", "T")
-            fixed = p["P"] if spec == "T" else p["T"]
-            fn = model._saturation_fn("bubble", spec, fixed, p["x"])
-            g = partial(_point_g, fn=fn, theta_of=theta_of, p=p, spec=spec,
-                        sigmas=(sigma_T, sigma_P_rel, sigma_y))
-            rows.append(np.asarray(g(jnp.asarray(xv))))
-            jrows.append(np.asarray(jax.jacfwd(g)(jnp.asarray(xv))))
-        return np.concatenate(rows), np.vstack(jrows)
-
-    xv, r, J, its = levenberg_marquardt(fun, x0)
-    return _result(pkg, base, free, xv, r, J, its, ref or "fit_vle", scale_by_chi2, group)
+    return fit_vle_lle(pkg, free, vle_points=points, sigma_T=sigma_T, sigma_P_rel=sigma_P_rel,
+                       sigma_y=sigma_y, ref=ref or "fit_vle", scale_by_chi2=scale_by_chi2,
+                       group=group)
 
 
 def fit_lle(pkg, points, free, sigma_lnx=0.03, ref="", scale_by_chi2=True, group="lle_fit"):
@@ -122,39 +101,91 @@ def fit_lle(pkg, points, free, sigma_lnx=0.03, ref="", scale_by_chi2=True, group
     component, "II" for the other. Residuals are in ln x with sigma ``sigma_lnx``
     (3 % relative by default), so the dilute side counts as much as the rich side.
     """
+    return fit_vle_lle(pkg, free, lle_points=points, sigma_lnx=sigma_lnx,
+                       ref=ref or "fit_lle", scale_by_chi2=scale_by_chi2, group=group)
+
+
+def fit_vle_lle(pkg, free, vle_points=(), lle_points=(), vlle_points=(), sigma_T=0.1,
+                sigma_P_rel=0.005, sigma_y=0.005, sigma_lnx=0.03, sigma_T3=0.2, ref="",
+                scale_by_chi2=True, group="vle_lle_fit"):
+    """One fit to vapor-liquid, liquid-liquid and three-phase data at once.
+
+    ``vle_points`` and ``lle_points`` are as in ``fit_vle`` and ``fit_lle``.
+    ``vlle_points`` (binaries) are measured three-phase points: dicts with ``P`` [Pa] and
+    ``T`` [K], optionally ``y`` (vapor mole fraction of the first component). Their
+    residuals are (T_model - T) / ``sigma_T3`` and (y_model - y) / ``sigma_y``.
+
+    Residual rows come out in the order vle_points, lle_points, vlle_points, each in the
+    order given (VLE points give one T or P row then n - 1 y rows).
+    """
     free = [(n, tuple(i)) for n, i in free]
+    vle_points, lle_points, vlle_points = list(vle_points), list(lle_points), list(vlle_points)
+    if not (vle_points or lle_points or vlle_points):
+        raise ValueError("no data to fit")
     base = copy.deepcopy(pkg.params)
     x0 = np.array([base.mean[n][i] for n, i in free])
     theta_of = _theta_of(base, free)
-    temps = sorted({p["T"] for p in points})
-    feeds: dict = {}  # T -> a feed inside the gap, carried between iterations
+    temps = sorted({p["T"] for p in lle_points})
+    feeds: dict = {}  # T or ("vlle", P) -> a feed inside the gap, carried between iterations
 
     def fun(xv):
         trial = copy.deepcopy(base)
         for k, (n, i) in enumerate(free):
             trial.mean[n][i] = xv[k]
         model = pkg.with_params(trial)
+        xj = jnp.asarray(xv)
         rows, jrows = [], []
+
+        def add(g):
+            rows.append(np.atleast_1d(np.asarray(g(xj))))
+            jrows.append(np.atleast_2d(np.asarray(jax.jacfwd(g)(xj))))
+
+        for p in vle_points:
+            spec = p.get("spec", "T")
+            fixed = p["P"] if spec == "T" else p["T"]
+            fn = model._saturation_fn("bubble", spec, fixed, p["x"])
+            add(partial(_point_g, fn=fn, theta_of=theta_of, p=p, spec=spec,
+                        sigmas=(sigma_T, sigma_P_rel, sigma_y)))
+        lle_rows, lle_j = [], []
         for T in temps:
             fn = model._mutual_solubility_fn(T, feeds.get(T))
             mid = fn(theta_of(xv))
             feeds[T] = np.asarray(0.5 * (mid["x_I"] + mid["x_II"]))
-            pts = [p for p in points if p["T"] == T]
+            pts = [p for p in lle_points if p["T"] == T]
 
             def g(v, fn=fn, pts=pts):
                 o = fn(theta_of(v))
                 return jnp.stack([(jnp.log(o["x_" + p["phase"]][0]) - np.log(p["x"])) / sigma_lnx
                                   for p in pts])
 
-            rows.append(np.asarray(g(jnp.asarray(xv))))
-            jrows.append(np.asarray(jax.jacfwd(g)(jnp.asarray(xv))))
+            lle_rows.append(np.asarray(g(xj)))
+            lle_j.append(np.asarray(jax.jacfwd(g)(xj)))
+        if lle_points:
+            # Rows come out grouped by temperature; put them back in the order given.
+            order = np.argsort([i for T in temps for i, p in enumerate(lle_points) if p["T"] == T])
+            rows.append(np.concatenate(lle_rows)[order])
+            jrows.append(np.vstack(lle_j)[order])
+        from procsigma.props import vlle
+
+        for p in vlle_points:
+            key = ("vlle", p["P"])
+            feed, T0 = feeds.get(key, (None, None))
+            fn, feed, T3 = vlle.three_phase_fn(model, p["P"], feed, T0)
+            feeds[key] = (feed, T3)
+            add(partial(_vlle_g, fn=fn, theta_of=theta_of, p=p, sigma_T3=sigma_T3,
+                        sigma_y=sigma_y))
         return np.concatenate(rows), np.vstack(jrows)
 
     xv, r, J, its = levenberg_marquardt(fun, x0)
-    # Rows come out grouped by temperature; keep them in the order of ``points``.
-    order = [i for T in temps for i, p in enumerate(points) if p["T"] == T]
-    r, J = r[np.argsort(order)], J[np.argsort(order)]
-    return _result(pkg, base, free, xv, r, J, its, ref or "fit_lle", scale_by_chi2, group)
+    return _result(pkg, base, free, xv, r, J, its, ref or "fit_vle_lle", scale_by_chi2, group)
+
+
+def _vlle_g(xv, fn, theta_of, p, sigma_T3, sigma_y):
+    o = fn(theta_of(xv))
+    out = [(o["T"] - p["T"]) / sigma_T3]
+    if p.get("y") is not None:
+        out.append((o["y"][0] - p["y"]) / sigma_y)
+    return jnp.stack(out)
 
 
 def _theta_of(base, free):

@@ -135,8 +135,9 @@ reference runs are still to come, so B1 is not yet a comparison.
 `mutual_solubility(T)` gives a binary's two liquid compositions. A tangent-plane test with
 several trial phases decides whether a split exists. The two-liquid flash then reuses the
 VLE flash's implicit step, so compositions and phase fractions carry uncertainty too.
-Activity-coefficient methods only. The vapor phase is not checked, so three-phase (VLLE)
-states are not handled yet.
+Activity-coefficient methods only. `lle_TP` itself does not check for a vapor; for that use
+`phase_split(T, P, z)`, which also finds vapor + two-liquid states (`procsigma.props.vlle`,
+NRTL and ideal gas only).
 
 Butanol-water (for B2): 51 mutual-solubility points from 17 ThermoML studies, 288 to 366 K
 (`data/lle/README.md`), fitted with `scripts/fit_lle_binary.py`.
@@ -147,14 +148,25 @@ Butanol-water (for B2): 51 mutual-solubility points from 17 ThermoML studies, 28
 - NRTL with constant b and alpha cannot follow the temperature trend (reduced chi-square 90).
   With temperature-dependent tau (a_ij + b_ij/T, five parameters), the RMS error in ln x is
   0.05 (reduced chi-square 3.5 against an assumed 3 % data uncertainty).
-- Held-out 2-sigma coverage goes from 78 % to 90 % with the calibrated error term
-  (sigma_delta = 0.053, nested check 90 %). That is still below 95 %: a few studies sit far
-  from the rest, and one error term cannot cover that tail.
-- The LLE-fitted parameters predict a vapor near the heterogeneous azeotrope with 0.22
-  butanol, against about 0.25 measured. No single parameter set fits both kinds of data yet.
-  B2 needs a joint VLE + LLE fit, and ThermoML holds almost no binary VLE for this pair.
+- LLE-only fit: held-out 2-sigma coverage goes from 78 % to 90 % with the calibrated error
+  term (sigma_delta = 0.053, nested check 90 %, 46 of 51 rows).
+- Joint fit to the same LLE rows plus one measured three-phase point (Gomis et al. 2014,
+  365.85 K at 101.3 kPa; `scripts/fit_vle_lle_binary.py`): nested coverage 92 % (48 of 52
+  rows; 48 of 51 LLE rows). No VLE data is in this fit yet.
+- Where that gain comes from: the fit puts the three-phase point at 366.8 K, about 1 K above
+  the measurement. That single row widens the error term from 0.054 to 0.061, and the wider
+  term covers two more LLE rows. Calibrated on the LLE rows alone, coverage is 90 % again
+  (`tests/test_vlle.py` checks this). Data that remove the 1 K misfit, such as measured VLE at
+  101.3 kPa, will likely take the gain back unless they also improve the fit.
+- 92 % is consistent with the 95 % target but does not show it. With 52 rows, a true 95 %
+  rate gives 48 or fewer covered 26 % of the time (95 % interval for 48 of 52: 82 % to 98 %),
+  and rows from one study are not independent. Calibrating to 95 % coverage instead of
+  mean z^2 = 1 gives the same nested 92 %.
+- The fitted parameters predict 0.22 butanol in the vapor at the three-phase point, against
+  about 0.23 to 0.25 in published values. ThermoML holds almost no binary VLE for this pair.
 
-`procsigma.data.calibrated("butanol_water", "lle")` loads the fitted set.
+`procsigma.data.calibrated("butanol_water", "lle")` loads the LLE-only set and
+`calibrated("butanol_water", "vle_lle")` the joint fit.
 
 ## Benchmarks
 

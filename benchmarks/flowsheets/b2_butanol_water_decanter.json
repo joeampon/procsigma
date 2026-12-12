@@ -1,0 +1,107 @@
+{
+  "format": "procsigma-flowsheet",
+  "version": 1,
+  "name": "B2 n-butanol-water decanter with two strippers",
+  "components": [
+    "1-butanol",
+    "water"
+  ],
+  "property_package": {
+    "method": "nrtl",
+    "parameters": {
+      "source": "calibrated",
+      "system": "butanol_water",
+      "kind": "vle_lle"
+    },
+    "vapor": "ideal gas"
+  },
+  "units": {
+    "D1": {
+      "type": "decanter",
+      "params": {
+        "T_K": 313.15,
+        "P_Pa": 101325.0
+      }
+    },
+    "C1": {
+      "type": "stripper",
+      "params": {
+        "stages": 10,
+        "P_Pa": 101325.0,
+        "bottoms_component": "1-butanol",
+        "bottoms_mole_fraction": 0.995
+      },
+      "notes": "organic phase from D1 as top feed; reboiler included, no condenser"
+    },
+    "C2": {
+      "type": "stripper",
+      "params": {
+        "stages": 10,
+        "P_Pa": 101325.0,
+        "bottoms_component": "water",
+        "bottoms_mole_fraction": 0.9995
+      },
+      "notes": "aqueous phase from D1 as top feed"
+    },
+    "M1": {
+      "type": "mixer",
+      "params": {}
+    },
+    "H1": {
+      "type": "heater",
+      "params": {
+        "P_Pa": 101325.0,
+        "vapor_fraction": 0.0
+      },
+      "notes": "total condenser for both overheads; saturated liquid back to D1"
+    }
+  },
+  "streams": {
+    "F1": {
+      "from": null,
+      "to": "D1.in1",
+      "feed": {
+        "flow_kmol_h": 100.0,
+        "mole_fractions": {
+          "1-butanol": 0.3,
+          "water": 0.7
+        },
+        "P_Pa": 101325.0,
+        "vapor_fraction": 0.0
+      }
+    },
+    "ORG": {
+      "from": "D1.liquid_I",
+      "to": "C1.feed"
+    },
+    "AQ": {
+      "from": "D1.liquid_II",
+      "to": "C2.feed"
+    },
+    "BUOH": {
+      "from": "C1.bottoms",
+      "to": null
+    },
+    "WATER": {
+      "from": "C2.bottoms",
+      "to": null
+    },
+    "V1": {
+      "from": "C1.overhead",
+      "to": "M1.in1"
+    },
+    "V2": {
+      "from": "C2.overhead",
+      "to": "M1.in2"
+    },
+    "V12": {
+      "from": "M1.out",
+      "to": "H1.in"
+    },
+    "REC": {
+      "from": "H1.out",
+      "to": "D1.in2"
+    }
+  },
+  "notes": "From benchmarks/specs/b2_butanol_water_decanter.yaml. Describes the flowsheet only; Procsigma cannot solve it yet (no recycle solver, decanter or stripper models)."
+}

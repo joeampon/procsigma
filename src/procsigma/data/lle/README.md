@@ -40,3 +40,15 @@ SHA-256 `19fe71c00ada422cb8de2e198a520df3482181e19c06daa21523b97187a8d5cf`.
 | 10.1016/j.fluid.2004.12.004 | Rehak, Vonka, Dreiseitlova. Fluid Phase Equilib. 230 (2005) 109-120 | 2 |
 | 10.1016/j.fluid.2012.07.032 | Almeida, Waldrigui, Alves, de Oliveira, Aznar. Fluid Phase Equilib. 334 (2012) 97-105 | 2 |
 | 10.1016/j.jct.2008.07.001 | Ghanadzadeh, Ghanadzadeh, Bahrpaima. J. Chem. Thermodyn. 40 (2008) 1666-1670 | 1 |
+
+## Three-phase points (`procsigma.data.load_vlle`)
+
+Only studies whose paper reports isobaric vapor-liquid-liquid equilibrium are used as
+three-phase data. For now that is one study: Gomis, Font, Saquete, Garcia-Cano, J. Chem.
+Thermodyn. 79 (2014) 242-247 (water + 1-butanol + p-xylene, VLLE at 101.3 kPa). Its binary
+rows at 365.85 K and 101.3 kPa give the three-phase temperature. The rows near 362 K from
+Lladosa et al. (2008) and 366 K from Brits et al. (2017) are not used as three-phase points:
+the first paper reports VLE and LLE, not VLLE, and the second gives no pressure.
+
+No vapor compositions are shipped. Isobaric butanol-water VLE exists in the archive (for
+example Lladosa et al. 2008) but could not be extracted for this release.
