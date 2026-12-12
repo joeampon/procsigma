@@ -171,14 +171,16 @@ def test_saved_joint_fit_reports_its_held_out_coverage_honestly():
 
     saved = json.loads((HERE / "nrtl_fits" / "butanol_water_vle_lle.json").read_text())
     assert saved["n_lle_points"] == 51 and saved["n_vlle_points"] == 1
+    assert saved["n_vle_points"] == 15
     me = saved["model_error"]
     for target in ("rms", "coverage95"):
         nested = me["targets"][target]["coverage_nested"]
         assert nested["T3"]["n"] == 1 and nested["lnx"]["n"] == 51
+        assert nested["T"]["n"] == 15 and nested["y"]["n"] == 15 and nested["y3"]["n"] == 1
         # The saved numbers must follow from the saved held-out rows (no hand edits).
         sd, cov = _recalibrate(saved, target)
         assert sd == pytest.approx(me["targets"][target]["sigma_delta"], rel=1e-9)
-        for kind in ("all", "lnx", "T3"):
+        for kind in ("all", "lnx", "T3", "T", "y", "y3"):
             assert cov[kind]["within_2_sigma"] == pytest.approx(
                 nested[kind]["within_2_sigma"], abs=1e-12)
     pkg = calibrated("butanol_water", "vle_lle")
@@ -208,22 +210,22 @@ def _recalibrate(saved, target, kinds=None):
     return sd, coverage_by_kind(kind, Rn, Vn)
 
 
-def test_lle_coverage_gain_comes_from_the_three_phase_row():
-    """Where the joint fit's LLE coverage gain comes from, kept checkable: calibrated on the
-    LLE rows alone, the error term is smaller and nested LLE coverage is back at the
-    LLE-only fit's 90 % (46 of 51). The one three-phase temperature row, which the fit
-    misses by about 1 K, widens the term to 0.061 and lifts LLE coverage to 94 % (48 of
-    51). Better three-phase or VLE data that removes that misfit will likely shrink it again."""
+def test_held_out_vle_is_what_the_error_term_cannot_cover():
+    """Where the joint fit's coverage stands, kept checkable. All 30 VLE rows come from one
+    study, so leaving it out means predicting VLE from liquid-liquid data alone; those
+    predictions miss the boiling temperature by up to about 3 K and the vapor by up to
+    about 0.06. Calibrated on all rows, nested coverage is 63 of 83 (6 of 15 T, 4 of 15 y,
+    51 of 51 LLE). Calibrated on the LLE and three-phase rows alone, it is 48 of 51 LLE,
+    the same count the joint fit without VLE had."""
     import json
 
     from procsigma.data import HERE
 
     saved = json.loads((HERE / "nrtl_fits" / "butanol_water_vle_lle.json").read_text())
-    sd_all, cov_all = _recalibrate(saved, "rms")
-    sd_lle, cov_lle = _recalibrate(saved, "rms", kinds=["lnx"])
-    assert sd_lle < sd_all
-    assert round(cov_lle["lnx"]["within_2_sigma"] * 51) == 46
-    assert round(cov_all["lnx"]["within_2_sigma"] * 51) == 48
-    lle_only = json.loads((HERE / "nrtl_fits" / "butanol_water_lle.json").read_text())
-    assert cov_lle["lnx"]["within_2_sigma"] == pytest.approx(
-        lle_only["model_error"]["coverage_nested"]["all"]["within_2_sigma"], abs=1e-12)
+    _, cov_all = _recalibrate(saved, "rms")
+    count = {k: round(cov_all[k]["within_2_sigma"] * cov_all[k]["n"]) for k in ("T", "y", "lnx")}
+    assert count == {"T": 6, "y": 4, "lnx": 51}
+    assert round(cov_all["all"]["within_2_sigma"] * 83) == 63
+    sd_liq, cov_liq = _recalibrate(saved, "rms", kinds=["lnx", "T3", "y3"])
+    assert sd_liq < saved["model_error"]["targets"]["rms"]["sigma_delta"]
+    assert round(cov_liq["lnx"]["within_2_sigma"] * 51) == 48
