@@ -1,0 +1,55 @@
+{
+  "format": "procsigma-flowsheet",
+  "version": 1,
+  "name": "B1 ethanol-water distillation",
+  "components": [
+    "ethanol",
+    "water"
+  ],
+  "property_package": {
+    "method": "nrtl",
+    "parameters": {
+      "source": "file",
+      "path": "benchmarks/params/b1_ethanol_water_column.yaml",
+      "sha256": "7f4fc81d8ae59c95ddc9e926c5851c3d8bf5c1e14f46c5db0ed0b97f9d506d2a"
+    },
+    "vapor": "ideal gas"
+  },
+  "units": {
+    "C1": {
+      "type": "column",
+      "params": {
+        "stages": 30,
+        "feed_stage": 20,
+        "P_Pa": 101325.0,
+        "reflux_ratio": 3.0,
+        "distillate_kmol_h": 11.0,
+        "condenser": "total"
+      }
+    }
+  },
+  "streams": {
+    "F1": {
+      "from": null,
+      "to": "C1.feed",
+      "feed": {
+        "flow_kmol_h": 100.0,
+        "mole_fractions": {
+          "ethanol": 0.1,
+          "water": 0.9
+        },
+        "P_Pa": 101325.0,
+        "vapor_fraction": 0.0
+      }
+    },
+    "D": {
+      "from": "C1.distillate",
+      "to": null
+    },
+    "B": {
+      "from": "C1.bottoms",
+      "to": null
+    }
+  },
+  "notes": "From benchmarks/specs/b1_ethanol_water_column.yaml. Stage 1 is the total condenser, stage 30 the kettle reboiler (Aspen numbering)."
+}
