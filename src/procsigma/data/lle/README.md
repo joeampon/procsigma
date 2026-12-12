@@ -50,5 +50,12 @@ rows at 365.85 K and 101.3 kPa give the three-phase temperature. The rows near 3
 Lladosa et al. (2008) and 366 K from Brits et al. (2017) are not used as three-phase points:
 the first paper reports VLE and LLE, not VLLE, and the second gives no pressure.
 
-No vapor compositions are shipped. Isobaric butanol-water VLE exists in the archive (for
-example Lladosa et al. 2008) but could not be extracted for this release.
+Vapor composition at that point: y(butanol) = 0.246, expanded uncertainty 0.02, read by hand
+on 12 December 2026 from the ThermoML file of Gomis, Saquete, Font, Garcia-Cano,
+Martinez-Castellanos, J. Chem. Thermodyn. 123 (2018) 38-45, doi:10.1016/j.jct.2018.03.024
+(water + 1-butanol + 2-pentanol, VLLE at 101.3 kPa; first row, binary edge: 365.85 K,
+0.021 and 0.362 butanol in the two liquids). The same group reports the same binary point in the
+2014 paper, so it is counted once, under the 2014 study (`procsigma.data.VLLE_VAPOR`). The
+2018 paper's own LLE rows at 303.15 K stay under its DOI.
+
+Isobaric T-x-y data for the binary (Lladosa et al. 2008) are in data/vle/butanol_water_thermoml.csv.

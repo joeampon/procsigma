@@ -179,14 +179,16 @@ def loso_calibrate_lle(pkg, points, free, sigma_lnx=0.03, study_key="doi", start
 
 
 def held_out_joint_predictions(pkg, free, vle_points=(), lle_points=(), vlle_points=(),
-                               sigmas=None, study_key="doi", start=None):
+                               sigmas=None, study_key="doi", start=None, only=None):
     """Leave-one-study-out predictions for a joint VLE + LLE + three-phase fit.
 
     Every study is left out in turn: the joint fit is redone on the rest and the study's
     points are predicted. Returns ``(labels, kinds, R, Vp, Vu)`` with one row per compared
     quantity: kinds are "T" and "y" (VLE, in K and mole fraction), "lnx" (LLE) and "T3",
     "y3" (three-phase point). Residuals keep their own units; z = R / sqrt(Vp + Vu sd^2)
-    is unit-free, so one sigma_delta can be calibrated over all of them."""
+    is unit-free, so one sigma_delta can be calibrated over all of them. ``only`` (a list of
+    study keys) restricts which studies are left out and predicted, so the loop can be split
+    across processes; the rows of each study are the same either way."""
     sig = {"sigma_T": 0.1, "sigma_y": 0.005, "sigma_lnx": 0.03, "sigma_T3": 0.2}
     sig.update(sigmas or {})
     groups = {"vle": list(vle_points), "lle": list(lle_points), "vlle": list(vlle_points)}
@@ -208,6 +210,8 @@ def held_out_joint_predictions(pkg, free, vle_points=(), lle_points=(), vlle_poi
         Vu.append(unit)
 
     for s in studies:
+        if only is not None and s not in only:
+            continue
         train = {k: [p for p in v if p[study_key] != s] for k, v in groups.items()}
         test = {k: [p for p in v if p[study_key] == s] for k, v in groups.items()}
         fitted = fit_vle_lle(start or pkg, free, train["vle"], train["lle"], train["vlle"],
@@ -218,8 +222,8 @@ def held_out_joint_predictions(pkg, free, vle_points=(), lle_points=(), vlle_poi
         m = fitted.with_params(probe)
         for p in test["vle"]:
             o = m.bubble_T(p["P"], p["x"])
-            row(s, "T", o["T"], p["T"], sig["sigma_T"])
-            row(s, "y", o["y"][0], p["y"][0], sig["sigma_y"])
+            row(s, "T", o["T"], p["T"], p.get("sigma_T", sig["sigma_T"]))
+            row(s, "y", o["y"][0], p["y"][0], p.get("sigma_y", sig["sigma_y"]))
         for T in sorted({p["T"] for p in test["lle"]}):
             o = m.mutual_solubility(T)
             for p in (q for q in test["lle"] if q["T"] == T):
@@ -228,7 +232,7 @@ def held_out_joint_predictions(pkg, free, vle_points=(), lle_points=(), vlle_poi
             o = m.three_phase_point(p["P"])
             row(s, "T3", o["T"], p["T"], sig["sigma_T3"])
             if p.get("y") is not None:
-                row(s, "y3", o["y"][0], p["y"], sig["sigma_y"])
+                row(s, "y3", o["y"][0], p["y"], p.get("sigma_y", sig["sigma_y"]))
     col = lambda a: np.array(a, float)[:, None]
     return np.array(labels), np.array(kinds), col(R), col(Vp), col(Vu)
 

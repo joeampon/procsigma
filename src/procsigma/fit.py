@@ -110,7 +110,9 @@ def fit_vle_lle(pkg, free, vle_points=(), lle_points=(), vlle_points=(), sigma_T
                 scale_by_chi2=True, group="vle_lle_fit"):
     """One fit to vapor-liquid, liquid-liquid and three-phase data at once.
 
-    ``vle_points`` and ``lle_points`` are as in ``fit_vle`` and ``fit_lle``.
+    ``vle_points`` and ``lle_points`` are as in ``fit_vle`` and ``fit_lle``. A VLE or
+    three-phase point may carry its own ``sigma_T`` / ``sigma_y``, used instead of the
+    defaults.
     ``vlle_points`` (binaries) are measured three-phase points: dicts with ``P`` [Pa] and
     ``T`` [K], optionally ``y`` (vapor mole fraction of the first component). Their
     residuals are (T_model - T) / ``sigma_T3`` and (y_model - y) / ``sigma_y``.
@@ -184,7 +186,7 @@ def _vlle_g(xv, fn, theta_of, p, sigma_T3, sigma_y):
     o = fn(theta_of(xv))
     out = [(o["T"] - p["T"]) / sigma_T3]
     if p.get("y") is not None:
-        out.append((o["y"][0] - p["y"]) / sigma_y)
+        out.append((o["y"][0] - p["y"]) / p.get("sigma_y", sigma_y))
     return jnp.stack(out)
 
 
@@ -222,6 +224,8 @@ def _point_g(xv, fn, theta_of, p, spec, sigmas):
 
 
 def _point_res(o, p, spec, sigma_T, sigma_P_rel, sigma_y):
+    # A point's own standard uncertainties (from the data file) override the defaults.
+    sigma_T, sigma_y = p.get("sigma_T", sigma_T), p.get("sigma_y", sigma_y)
     n = len(p["y"])
     y_res = (o["y"][: n - 1] - jnp.asarray(p["y"][: n - 1])) / sigma_y
     if spec == "T":

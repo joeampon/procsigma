@@ -23,15 +23,21 @@ def sha256_lf(path) -> str:
 SYSTEMS = {
     "ethanol_water": ("ethanol", "water"),
     "methanol_water": ("methanol", "water"),
+    "butanol_water": ("1-butanol", "water"),
 }
+# CSV column suffix where it is not the first component's name
+VLE_COLUMNS = {"butanol_water": "butan1ol"}
 
 
 def load_vle(system: str = "ethanol_water", binary_only: bool = True) -> list[dict]:
     """Measured isobaric T-x-y points as dicts for ``procsigma.fit.fit_vle``.
 
     Each point has P [Pa], x, T [K], y and the source DOI. See data/vle/README.md.
+    Where the file gives the published expanded uncertainties (95 %, columns ``U_T_K`` and
+    ``U_y_<component>``), the point also has ``sigma_T`` and ``sigma_y``, the standard
+    uncertainties U / 2, which ``procsigma.fit`` uses in place of its default weights.
     """
-    light = SYSTEMS[system][0]
+    light = VLE_COLUMNS.get(system, SYSTEMS[system][0])
     path = HERE / "vle" / f"{system}_thermoml.csv"
     points = []
     with path.open() as fh:
@@ -39,8 +45,13 @@ def load_vle(system: str = "ethanol_water", binary_only: bool = True) -> list[di
             x, y = float(r[f"x_{light}"]), float(r[f"y_{light}"])
             if binary_only and not 0.0 < x < 1.0:
                 continue
-            points.append({"P": float(r["P_kPa"]) * 1e3, "x": [x, 1 - x], "T": float(r["T_K"]),
-                           "y": [y, 1 - y], "doi": r["doi"]})
+            p = {"P": float(r["P_kPa"]) * 1e3, "x": [x, 1 - x], "T": float(r["T_K"]),
+                 "y": [y, 1 - y], "doi": r["doi"]}
+            if r.get("U_T_K"):
+                p["sigma_T"] = float(r["U_T_K"]) / 2
+            if r.get(f"U_y_{light}"):
+                p["sigma_y"] = float(r[f"U_y_{light}"]) / 2
+            points.append(p)
     return points
 
 
@@ -74,12 +85,26 @@ VLLE_STUDIES = {
     },
 }
 
+# Measured vapor composition at a study's three-phase point: first component's mole
+# fraction, its published expanded uncertainty (95 %) and the paper it was read from.
+# Gomis et al. 2018 (water + 1-butanol + 2-pentanol, same group) report the same binary
+# three-phase point as Gomis et al. 2014 (365.85 K; 0.021 and 0.362 butanol in the two
+# liquids) together with its vapor, so the point is counted once, under the 2014 study.
+VLLE_VAPOR = {
+    "butanol_water": {
+        "10.1016/j.jct.2014.07.021": {"y": 0.246, "U_y": 0.02,
+                                      "source": "10.1016/j.jct.2018.03.024"},
+    },
+}
+
 
 def load_vlle(system: str = "butanol_water") -> list[dict]:
-    """Measured binary three-phase points: dicts with P [Pa], T [K] and the source DOI.
+    """Measured binary three-phase points: dicts with P [Pa], T [K] and the source DOI, plus
+    ``y`` (vapor mole fraction of the first component), ``sigma_y`` (U / 2) and ``y_doi``
+    where ``VLLE_VAPOR`` has the vapor.
 
     Taken from the LLE file: for each study in ``VLLE_STUDIES``, its rows at the highest
-    temperature with a stated pressure. No vapor compositions are shipped yet."""
+    temperature with a stated pressure."""
     if system not in LLE_SYSTEMS:
         raise KeyError(system)
     path = HERE / "lle" / f"{system}_thermoml.csv"
@@ -92,7 +117,11 @@ def load_vlle(system: str = "butanol_water") -> list[dict]:
         P = {float(r["P_kPa"]) for r in rs if float(r["T_K"]) == top}
         if len(P) != 1:
             raise ValueError(f"{doi}: ambiguous pressure at its three-phase temperature")
-        out.append({"P": P.pop() * 1e3, "T": top, "doi": doi})
+        pt = {"P": P.pop() * 1e3, "T": top, "doi": doi}
+        vap = VLLE_VAPOR.get(system, {}).get(doi)
+        if vap:
+            pt |= {"y": vap["y"], "sigma_y": vap["U_y"] / 2, "y_doi": vap["source"]}
+        out.append(pt)
     return out
 
 
