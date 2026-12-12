@@ -1,20 +1,26 @@
 """One NRTL fit to a binary's liquid-liquid, three-phase and (when shipped) vapor-liquid data,
 with error bars calibrated on studies left out of the fit.
 
-    python scripts/fit_vle_lle_binary.py butanol_water
+    python scripts/fit_vle_lle_binary.py butanol_water [--jobs N]
 
 Data used: data/lle/<system>_thermoml.csv (mutual solubilities), the three-phase points
-that ``procsigma.data.load_vlle`` selects, and data/vle/<system>_thermoml.csv if that file
-exists (it does not yet for butanol-water). Then every study is left out in turn, the
+that ``procsigma.data.load_vlle`` selects (with its vapor composition where one is shipped),
+and data/vle/<system>_thermoml.csv if that file exists. Points that carry their published
+uncertainties are weighted by them; the others use SIGMAS below. Then every study is left out in turn, the
 joint fit is redone, and the study is predicted. The model-error term is calibrated two
 ways ("rms": mean z^2 = 1; "coverage95": 95 % within 2 sigma), each checked nested (the
 scored study is also left out of the calibration). Writes
 src/procsigma/data/nrtl_fits/<system>_vle_lle.json. Run from the repo root.
 """
 
+import argparse
 import copy
 import json
 import sys
+from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import get_context
+
+import numpy as np
 
 from procsigma.calibrate import (
     Calibration,
@@ -36,24 +42,45 @@ def log(*a):
     print(*a, file=sys.stderr, flush=True)
 
 
-def main(system):
+def _data(system):
+    """Measured points and the starting package (the saved LLE-only fit, which is close)."""
     names, _ = LLE_SYSTEMS[system]
     pkg = PropertyPackage.nrtl(list(names))
-    lle = load_lle(system)
-    vlle = load_vlle(system)
+    lle, vlle = load_lle(system), load_vlle(system)
     vle = load_vle(system) if system in SYSTEMS else []
-    studies = sorted({p["doi"] for p in lle + vlle + vle})
-    log(f"{system}: {len(vle)} VLE, {len(lle)} LLE, {len(vlle)} three-phase points, "
-        f"{len(studies)} studies")
-
-    # Start from the saved LLE-only fit, which is close.
     lle_fit = json.loads((HERE / "nrtl_fits" / f"{system}_lle.json").read_text())
     p = copy.deepcopy(pkg.params)
     for (name, idx), v in zip(FREE, lle_fit["values"], strict=True):
         p.mean[name][tuple(idx)] = v
         if name == "nrtl_alpha":
             p.mean[name][tuple(idx)[::-1]] = v
-    start = pkg.with_params(p)
+    return vle, lle, vlle, pkg.with_params(p)
+
+
+def _one_study(system, study):
+    vle, lle, vlle, start = _data(system)
+    return held_out_joint_predictions(start, FREE, vle, lle, vlle, SIGMAS, start=start,
+                                      only=[study])
+
+
+def _held_out(system, studies, jobs):
+    """Leave-one-study-out rows, in study order; with jobs > 1 the studies run in parallel
+    processes (same rows as the serial loop)."""
+    if jobs > 1:
+        with ProcessPoolExecutor(jobs, mp_context=get_context("spawn")) as ex:
+            parts = list(ex.map(_one_study, [system] * len(studies), studies))
+    else:
+        parts = [_one_study(system, s) for s in studies]
+    for s, part in zip(studies, parts, strict=True):
+        log(f"  held out {s}: {len(part[0])} rows")
+    return tuple(np.concatenate(a) for a in zip(*parts, strict=True))
+
+
+def main(system, jobs=1, save_held_out=None):
+    vle, lle, vlle, start = _data(system)
+    studies = sorted({p["doi"] for p in lle + vlle + vle})
+    log(f"{system}: {len(vle)} VLE, {len(lle)} LLE, {len(vlle)} three-phase points, "
+        f"{len(studies)} studies")
 
     res = fit_vle_lle(start, FREE, vle, lle, vlle, ref=f"joint fit, {len(studies)} studies",
                       **SIGMAS)
@@ -61,9 +88,10 @@ def main(system):
     fitted = res.package
     tp = fitted.three_phase_point(101325.0, uncertainty=False)
 
-    labels, kinds, R, Vp, Vu = held_out_joint_predictions(start, FREE, vle, lle, vlle, SIGMAS,
-                                                          start=start)
+    labels, kinds, R, Vp, Vu = _held_out(system, studies, jobs)
     log("leave-one-study-out done")
+    if save_held_out:
+        np.savez(save_held_out, labels=labels, kinds=kinds, R=R, Vp=Vp, Vu=Vu)
     targets = {}
     for target in ("rms", "coverage95"):
         sd = solve_sigma_delta(R, Vp, Vu, target)
@@ -108,4 +136,9 @@ def main(system):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "butanol_water")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("system", nargs="?", default="butanol_water")
+    ap.add_argument("--jobs", type=int, default=1, help="processes for the leave-one-out loop")
+    ap.add_argument("--save-held-out", help="also write the held-out rows to this .npz file")
+    a = ap.parse_args()
+    main(a.system, a.jobs, a.save_held_out)
