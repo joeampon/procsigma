@@ -33,10 +33,10 @@ draft_values:
 parameters:
   shared_set:
     file: benchmarks/params/b1_ethanol_water_column.yaml
-    sha256: 7f4fc81d8ae59c95ddc9e926c5851c3d8bf5c1e14f46c5db0ed0b97f9d506d2a
+    sha256: cf442f3e02baf39a66b89d9687ab57a29352bd2a7b0e8b37205e8ac0e5c5e6d1
   references:
     - "NRTL: ChemSep binary table via thermo 0.6.1 (IPDB 'ChemSep NRTL')"
-    - "Vapor pressure: Perry's Chemical Engineers' Handbook, 8th ed., Table 2-8 (DIPPR 101 form)"
+    - "Vapor pressure: Procsigma DIPPR-101 fits to CoolProp reference EOS (ethanol Schroeder et al. 2014; water IAPWS-95, Wagner and Pruss 2002)"
   reference_tools:
     aspen_plus: "V14"    # from the group's Aspen 14 install folder; record the exact patch level from Help > About when the case is built
     dwsim: null          # exact version, e.g. "10.0.x"

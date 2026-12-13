@@ -54,15 +54,28 @@ def test_fit_to_measured_data(fitted):
 
 @pytest.mark.parametrize("system", sorted(DATASETS))
 def test_fitted_parameters_file_is_current(system, request):
+    import copy
     import json
 
     from procsigma.data import SYSTEMS
 
-    if system == "ethanol_water":
-        _, res = request.getfixturevalue("fitted")
-    else:
-        res = fit_vle(PropertyPackage.nrtl(list(SYSTEMS[system])), load_vle(system), FREE)
     saved = json.loads((HERE / "nrtl_fits" / f"{system}.json").read_text())
+    pkg = PropertyPackage.nrtl(list(SYSTEMS[system]))
+    # scripts/fit_binary.py starts from ChemSep's parameters and from the shipped fit and
+    # keeps the lower chi2; the saved values must be a minimum of the current objective
+    # (refitting from them changes nothing) and no worse than the ChemSep start's minimum.
+    p = copy.deepcopy(pkg.params)
+    for (name, idx), v in zip(FREE, saved["values"], strict=True):
+        p.mean[name][idx] = v
+        if name == "nrtl_alpha":
+            p.mean[name][idx[::-1]] = v
+    res = fit_vle(pkg.with_params(p), load_vle(system), FREE)
+    if system == "ethanol_water":
+        _, chemsep = request.getfixturevalue("fitted")
+    else:
+        chemsep = fit_vle(pkg, load_vle(system), FREE)
+    assert res.reduced_chi2 <= chemsep.reduced_chi2 * (1 + 1e-9)
+    assert saved["reduced_chi2"] == pytest.approx(res.reduced_chi2, rel=1e-6)
     assert saved["n_points"] == DATASETS[system][1]
     assert saved["n_studies"] == DATASETS[system][2]
     # Compare in units of each parameter's own sigma: a poorly determined parameter (methanol-

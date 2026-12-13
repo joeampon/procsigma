@@ -40,11 +40,36 @@ converted from cal/mol to kelvin. Artistic 2.0 allows this with conditions: keep
 notice, include the license text, and mark changed values as changed. That file does not yet
 carry the notice; adding it changes its pinned SHA-256, so it needs the owner's decision.
 
-## Perry's Handbook DIPPR-101 coefficients (via `chemicals`)
+## Vapor pressure and heat of vaporization: Procsigma's fits to CoolProp (default)
 
-The B1 parameter file also copies vapor pressure coefficients from Perry's Chemical Engineers'
-Handbook, 8th ed., Table 2-8, as shipped in `chemicals` (MIT). The MIT license covers the
-`chemicals` code; it cannot grant rights to a table that the `chemicals` authors do not own.
+`src/procsigma/data/pure_open.json` holds DIPPR-101 vapor pressure and DIPPR-106 heat of
+vaporization coefficients for 134 compounds. They are Procsigma's own least-squares fits
+(`scripts/fit_open_pure_coefficients.py`) to saturation pressures and heats of vaporization
+computed with CoolProp 8.1.0 from each fluid's reference equation of state. No coefficient is
+copied from a handbook or databank.
+
+- **CoolProp** is MIT licensed ("Copyright (c) 2012-2018 Ian H. Bell and other CoolProp
+  developers", LICENSE file in the installed `coolprop` 8.1.0 package). Procsigma uses it to
+  generate the fitted values and in tests; it ships no CoolProp code or EOS coefficients.
+- Each compound records the EOS it was fitted to by CoolProp's citation key. For the B1
+  components: ethanol, Schroeder, Penoncello and Schmidt, J. Phys. Chem. Ref. Data 43 (2014)
+  043102 (`Schroeder-JPCRD-2014`); water, IAPWS-95, Wagner and Pruss, J. Phys. Chem. Ref.
+  Data 31 (2002) 387 (`Wagner-JPCRD-2002`). Values computed from a published equation are
+  used, not the papers' text or tables.
+- These fits are part of Procsigma (Apache-2.0). The data README and this page credit
+  CoolProp and the EOS papers.
+
+Each fit's sigma is its RMS deviation from the EOS (floors of 0.2 % for vapor pressure and
+0.5 % for heat of vaporization stand in for the EOS's own uncertainty). For ethanol and water
+between 300 and 400 K, the new vapor pressure fits are closer to the EOS than Perry's were
+(largest deviation 0.25 % and 0.10 %, against 0.65 % and 0.21 % for Perry's).
+
+## Perry's Handbook tables (via `chemicals`): no longer shipped, read at run time only
+
+Perry's Chemical Engineers' Handbook, 8th ed., Table 2-8 (DIPPR-101 vapor pressure) and
+Table 2-150 (DIPPR-106 heat of vaporization) are distributed in `chemicals` (MIT). The MIT
+license covers the `chemicals` code; it cannot grant rights to a table that the `chemicals`
+authors do not own.
 
 What the two publishers' own pages say (checked 12 December 2026):
 
@@ -62,10 +87,20 @@ What the two publishers' own pages say (checked 12 December 2026):
   obtained". These clauses were read through a text extraction of the PDF; open the PDF
   before relying on the exact wording.
 
-Neither page grants permission to redistribute these coefficients in an open repository, and
-no permission from either publisher is on record for Procsigma. Whether Table 2-8 credits
-DIPPR (which would make AIChE the party to ask) was not checked against the printed book.
-This is a reading of the publishers' terms, not legal advice. The options are to ask McGraw
-Hill (through the Copyright Clearance Center) or AIChE for permission, or to replace the
-coefficients in the B1 file with ones from an openly licensed source or fitted to openly
-licensed measured data. The B1 file is unchanged here.
+What Procsigma does now: the B1 parameter file no longer holds Perry's coefficients, and no
+file in the repository does (`psat_sigma.json` and `hvap_sigma.json` hold only Procsigma's
+statistics of how far Perry's fits deviate from CoolProp). The code reads Perry's tables
+from the installed `chemicals` package only in two cases:
+
+- a compound with no CoolProp fit. Of the compounds Procsigma's data and tests use, that is
+  only **1-butanol** (CoolProp has no 1-butanol EOS). No openly licensed replacement was found,
+  so its vapor pressure and heat of vaporization still come from Perry's at run time.
+  `Component.from_name(name, data="open_only")` refuses Perry's and falls back to a
+  Lee-Kesler estimate, which is much less accurate;
+- when asked for with `data="perrys"`.
+
+Open: a replacement for 1-butanol would need a fit to openly licensed measured vapor
+pressures (for example from the ThermoML archive). The ideal-gas heat capacities come from
+Poling, Prausnitz and O'Connell's tables (McGraw Hill) in `chemicals`, read at run time and not
+shipped; their terms were not checked. This is a reading of the publishers' terms, not legal
+advice.

@@ -19,9 +19,9 @@ activity_model:
 
 vapor_pressure:
   form: "DIPPR 101: ln(P/Pa) = C1 + C2/T + C3*ln(T) + C4*T^C5 (T in K)"
-  ethanol: {C1: 73.304, C2: -7122.3, C3: -7.1424, C4: 2.8853e-06, C5: 2.0, Tmin_K: 159.05, Tmax_K: 514.0}
-  water: {C1: 73.649, C2: -7258.2, C3: -7.3037, C4: 4.1653e-06, C5: 2.0, Tmin_K: 273.16, Tmax_K: 647.096}
-  source: "Perry's Chemical Engineers' Handbook, 8th ed., Table 2-8, as distributed in the chemicals Python package (Psat_data_Perrys2_8)"
+  ethanol: {C1: 58.3519351275, C2: -6548.94559291, C3: -4.81661044766, C4: 3.02164239545e-07, C5: 2.0, Tmin_K: 159.1, Tmax_K: 514.195}
+  water: {C1: 73.9414609727, C2: -7273.18294018, C3: -7.34640843815, C4: 4.18159030489e-06, C5: 2.0, Tmin_K: 273.16, Tmax_K: 646.449}
+  source: "Procsigma least-squares fits (scripts/fit_open_pure_coefficients.py, src/procsigma/data/pure_open.json) to saturation pressures computed with CoolProp 8.1.0 (MIT) from the reference equations of state: ethanol, Schroeder, Penoncello and Schmidt, J. Phys. Chem. Ref. Data 43 (2014) 043102; water, IAPWS-95, Wagner and Pruss, J. Phys. Chem. Ref. Data 31 (2002) 387. RMS deviation from the EOS over the range: ethanol 0.27 %, water 0.11 %."
   procsigma_source: CORRELATED
   aspen_entry: "PLXANT-1, pressure units N/sqm, temperature units K: C1..C7 = C1, C2, 0, 0, C3, C4, C5; C8 = Tmin, C9 = Tmax"
 

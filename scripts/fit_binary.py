@@ -66,8 +66,19 @@ def main(system, full_nested=False):
     pkg = PropertyPackage.nrtl(list(SYSTEMS[system]))
     pts = load_vle(system)
     studies = {p["doi"] for p in pts}
-    res = fit_vle(pkg, pts, FREE, ref=f"ThermoML: {len(studies)} studies, see data/vle/README.md")
-    log(f"{system}: full fit done, reduced chi2 {res.reduced_chi2:.2f}")
+    ref = f"ThermoML: {len(studies)} studies, see data/vle/README.md"
+    # The objective has more than one minimum (alpha is poorly determined), so the fit is
+    # started from ChemSep's parameters and from the shipped fit, and the lower chi2 kept.
+    starts = {"ChemSep parameters": pkg}
+    path = HERE / "nrtl_fits" / f"{system}.json"
+    if path.exists():
+        starts["shipped fit"] = warm_start(pkg, json.loads(path.read_text())["values"])
+    fits = {name: fit_vle(p0, pts, FREE, ref=ref) for name, p0 in starts.items()}
+    for name, r in fits.items():
+        log(f"{system}: start from {name}: reduced chi2 {r.reduced_chi2:.3f}")
+    start_name = min(fits, key=lambda k: fits[k].reduced_chi2)
+    res = fits[start_name]
+    log(f"{system}: full fit done, reduced chi2 {res.reduced_chi2:.2f} (from {start_name})")
     start = warm_start(pkg, res.values)
     cal = loso_calibrate(start, pts, FREE)
     log(f"{system}: {len(pts)} points, {len(studies)} studies; held-out refits done")
@@ -102,6 +113,8 @@ def main(system, full_nested=False):
         "cov": res.cov.tolist(),
         "sigma": res.sigma.tolist(),
         "reduced_chi2": res.reduced_chi2,
+        "start": start_name,
+        "reduced_chi2_by_start": {k: r.reduced_chi2 for k, r in fits.items()},
         "dof": res.dof,
         "assumed_data_sigma": {"T_K": 0.1, "y": 0.005},
         "rmse_all": {"chemsep": rmse(pkg, pts), "fit": rmse(res.package, pts)},
@@ -116,7 +129,6 @@ def main(system, full_nested=False):
         "held_out": {"study": cal.labels.tolist(), "residual": cal.residuals.tolist(),
                      "var_param": cal.var_param.tolist(), "var_unit": cal.var_unit.tolist()},
     }
-    path = HERE / "nrtl_fits" / f"{system}.json"
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(out, indent=1) + "\n")
     print(json.dumps(out, indent=1))

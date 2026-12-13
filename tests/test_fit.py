@@ -80,13 +80,45 @@ def test_fitted_package_propagates_the_covariance(synthetic_fit):
 
 
 def test_psat_sigma_comes_from_reference_eos():
-    table = psat_sigma_table()
-    assert table["7732-18-5"]["rel_sigma"] <= 0.005  # water
+    from procsigma.props.component import open_table
+
+    table = open_table()
+    assert table["7732-18-5"]["psat101"]["rel_sigma"] <= 0.005  # water
     eth = Component.from_name("ethanol")
+    assert eth.psat_data == "open" and "CoolProp" in eth.psat_ref
     src, rel, why, rng = eth.psat_value_source
     assert src is Source.CORRELATED
-    assert rel == table["64-17-5"]["rel_sigma"]
-    assert "CoolProp" in why and rng is not None
+    assert rel == table["64-17-5"]["psat101"]["rel_sigma"]
+    assert "reference EOS" in why and rng is not None
+
+
+def test_perrys_tables_only_on_request_or_when_no_open_fit():
+    """Perry's Handbook values may not be redistributed, so none are shipped; they are read
+    from chemicals at run time only for a compound with no open fit (1-butanol is not in
+    CoolProp), or when asked for."""
+    eth = Component.from_name("ethanol", data="perrys")
+    assert eth.psat_data == eth.hvap_data == "perrys"
+    assert psat_sigma_table()["64-17-5"]["rel_sigma"] == eth.psat_value_source[1]
+    but = Component.from_name("1-butanol")
+    assert but.psat_data == but.hvap_data == "perrys"
+    strict = Component.from_name("1-butanol", data="open_only")
+    assert strict.psat_coeffs is None and strict.hvap106 is None
+    assert strict.psat_ref.startswith("Lee-Kesler")
+    with pytest.raises(ValueError):
+        Component.from_name("ethanol", data="dippr")
+
+
+def test_open_fits_reproduce_coolprop_heat_of_vaporization():
+    CP = pytest.importorskip("CoolProp.CoolProp")
+    from procsigma.props import psat
+
+    for name, fluid in (("ethanol", "Ethanol"), ("water", "Water")):
+        c = Component.from_name(name)
+        rel = c.hvap_value_source[0]
+        for T in (300.0, 350.0, 400.0):
+            ref = (CP.PropsSI("HMOLAR", "T", T, "Q", 1, fluid)
+                   - CP.PropsSI("HMOLAR", "T", T, "Q", 0, fluid))
+            assert abs(np.log(float(psat.dippr106(T, *c.hvap106)) / ref)) < 3 * rel
 
 
 def test_psat_sigma_table_reproduces_against_coolprop():
@@ -99,3 +131,18 @@ def test_psat_sigma_table_reproduces_against_coolprop():
         dev = np.log(float(psat.dippr101(T, *eth.psat_coeffs)) / CP.PropsSI("P", "T", T, "Q", 0,
                                                                             "Ethanol"))
         assert abs(dev) < 3 * rel
+
+
+def test_b1_parameter_file_matches_the_code_default_vapor_pressures():
+    """The pinned B1 file records what the code uses, so the solver test runs on it."""
+    from pathlib import Path
+
+    yaml = pytest.importorskip("yaml")
+    path = Path(__file__).resolve().parents[1] / "benchmarks" / "params" / "b1_ethanol_water_column.yaml"
+    vp = yaml.safe_load(path.read_text())["vapor_pressure"]
+    assert "Perry" not in vp["source"] and "CoolProp" in vp["source"]
+    for name in ("ethanol", "water"):
+        c = Component.from_name(name)
+        row = vp[name]
+        assert tuple(row[f"C{i}"] for i in range(1, 6)) == c.psat_coeffs
+        assert (row["Tmin_K"], row["Tmax_K"]) == c.psat_range

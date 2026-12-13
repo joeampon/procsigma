@@ -11,7 +11,7 @@
     "parameters": {
       "source": "file",
       "path": "benchmarks/params/b1_ethanol_water_column.yaml",
-      "sha256": "7f4fc81d8ae59c95ddc9e926c5851c3d8bf5c1e14f46c5db0ed0b97f9d506d2a"
+      "sha256": "cf442f3e02baf39a66b89d9687ab57a29352bd2a7b0e8b37205e8ac0e5c5e6d1"
     },
     "vapor": "ideal gas"
   },
