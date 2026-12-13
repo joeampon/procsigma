@@ -42,6 +42,13 @@ Each benchmark is run twice, because a mismatch can come from the solver or from
 For each benchmark we publish the input files (Aspen `.bkp`, DWSIM `.dwxmz`, Procsigma script), the
 compared numbers, and the differences. We do not publish Aspen's databank values.
 
+## B1 against DWSIM
+
+B1 has a DWSIM 9.0.5 reference run, solver test and data test, with the scripts, flowsheet files
+and a comparison table against Procsigma's error bars: see [`dwsim/README.md`](dwsim/README.md).
+With the same data, DWSIM and Procsigma agree to 0.07 kW in both duties once a DWSIM 9.0.5
+excess-enthalpy bug is corrected. The other four benchmarks are still specifications only.
+
 ## Why not amine CO2 capture yet
 
 Electrolyte, rate-based absorber models are the hardest case in process simulation. They become

@@ -1,0 +1,18 @@
+# Output of benchmarks/dwsim/b1_property_check.py, DWSIM 9.0.5.0, Procsigma c45c6da. Differences are DWSIM minus Procsigma at 1 atm.
+
+
+DWSIM shared package as shipped (Excess mode)
+T K    xEtOH  dPsat_EtOH% dPsat_W%  dgam_EtOH% dgam_W%  dhL J/mol dhV J/mol
+ 351.3  0.850    -0.0000    0.0000     0.0000  -0.0000     242.16     -0.00   (Procsigma hL -35804, hV 3402)
+ 353.0  0.500     0.0000    0.0000     0.0000   0.0000     266.43     -0.00   (Procsigma hL -36823, hV 2830)
+ 356.0  0.200     0.0000    0.0000     0.0000   0.0000     441.04     -0.00   (Procsigma hL -37974, hV 2367)
+ 360.0  0.050     0.0000    0.0000     0.0000   0.0000     577.49     -0.00   (Procsigma hL -38750, hV 2198)
+ 372.5  0.005     0.0000   -0.0000     0.0000   0.0000      93.76     -0.01   (Procsigma hL -38167, hV 2525)
+
+DWSIM shared package with corrected h^E
+T K    xEtOH  dPsat_EtOH% dPsat_W%  dgam_EtOH% dgam_W%  dhL J/mol dhV J/mol
+ 351.3  0.850    -0.0000    0.0000     0.0000  -0.0000       5.49     -0.00   (Procsigma hL -35804, hV 3402)
+ 353.0  0.500     0.0000    0.0000     0.0000   0.0000       4.02     -0.00   (Procsigma hL -36823, hV 2830)
+ 356.0  0.200     0.0000    0.0000     0.0000   0.0000       2.72     -0.00   (Procsigma hL -37974, hV 2367)
+ 360.0  0.050     0.0000    0.0000     0.0000   0.0000       2.10     -0.00   (Procsigma hL -38750, hV 2198)
+ 372.5  0.005     0.0000   -0.0000     0.0000   0.0000       1.94     -0.01   (Procsigma hL -38167, hV 2525)

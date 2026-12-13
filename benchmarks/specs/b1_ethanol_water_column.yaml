@@ -39,4 +39,4 @@ parameters:
     - "Vapor pressure: Procsigma DIPPR-101 fits to CoolProp reference EOS (ethanol Schroeder et al. 2014; water IAPWS-95, Wagner and Pruss 2002)"
   reference_tools:
     aspen_plus: "V14"    # from the group's Aspen 14 install folder; record the exact patch level from Help > About when the case is built
-    dwsim: null          # exact version, e.g. "10.0.x"
+    dwsim: "9.0.5.0"     # Linux build, .NET 8; see benchmarks/dwsim/README.md
