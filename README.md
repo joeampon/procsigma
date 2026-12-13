@@ -22,8 +22,8 @@ over the years, benchmarked in the open against Aspen Plus and DWSIM.
 
 > **Status: experimental (early phase 1).** Nothing here is ready for real use. The property
 > engine's first slice works (pure-component data, Peng-Robinson, NRTL, bubble/dew/flash, a
-> rigorous column, all with uncertainty). Of the five benchmarks only B1 has a runner, and it has
-> no Aspen Plus or DWSIM reference results yet; the others are specifications only.
+> rigorous column, all with uncertainty). Of the five benchmarks only B1 has a runner and a
+> DWSIM reference run; it has no Aspen Plus reference yet, and the others are specifications only.
 
 ## Roadmap
 
@@ -156,8 +156,12 @@ Carlo spread over linear sigma is 0.99 to 1.01 for the shared column (200 of 200
 0.98 for all four outputs of the calibrated column (199 converged, 1 failed). The calibrated
 duty spreads are 5.05 kW (condenser) and 5.38 kW (reboiler). The distillate distribution is
 skewed, though: the azeotrope caps it, so its Monte Carlo 95 % range is 0.737 to 0.909 and the
-mean is 0.829, not 0.840. Read ±2 sigma on distillate purity as approximate. The Aspen Plus and
-DWSIM reference runs are still to come, so B1 is not yet a comparison.
+mean is 0.829, not 0.840. Read ±2 sigma on distillate purity as approximate.
+
+B1 has a DWSIM 9.0.5 reference run ([`benchmarks/dwsim`](benchmarks/dwsim)). With the same data,
+DWSIM matches Procsigma's column to 0.07 kW in both duties, once a DWSIM 9.0.5 error in its NRTL
+excess enthalpy is corrected. With its own data, DWSIM falls inside the Monte Carlo 95 % range of
+every output, shared and calibrated. The Aspen Plus reference run is still to come.
 
 ## Liquid-liquid equilibrium (experimental)
 
