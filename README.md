@@ -94,7 +94,7 @@ Where the sigmas come from:
 
   | System | Points / studies | Reduced chi-square | Bubble-T RMSE, ChemSep -> fit | Held-out 2-sigma coverage, fit only -> calibrated (nested) | sigma_delta |
   | --- | --- | --- | --- | --- | --- |
-  | Ethanol-water | 214 / 12 | 19.6 | 0.61 K -> 0.50 K | 64 % -> 94 % (94 %) | 0.17 |
+  | Ethanol-water | 214 / 12 | 19.6 | 0.61 K -> 0.50 K | 64 % -> 94 % (93 %) | 0.17 |
   | Methanol-water | 71 / 5 | 14.0 | 0.48 K -> 0.45 K | 73 % -> 94 % (94 %) | 0.16 |
 
   **What the data says about our uncertainties:** published studies disagree with each other by
