@@ -139,7 +139,7 @@ class PropertyPackage:
                              "ideal-gas Cp multiplier: Poling polynomial via chemicals (default sigma)")
                        for _ in components])
         p.set("dhvap_f", [Value(1.0, c.hvap_value_source[0], Source.CORRELATED,
-                                f"Hvap multiplier: Perry's DIPPR-106 via chemicals "
+                                f"Hvap multiplier: {c.hvap_ref or 'none'} "
                                 f"({c.hvap_value_source[1]})")
                           for c in components])
         p.set("gE_delta", [Value(0.0, 0.0, Source.MEASURED,

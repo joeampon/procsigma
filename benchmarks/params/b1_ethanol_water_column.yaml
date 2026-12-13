@@ -14,19 +14,19 @@ activity_model:
   alpha: 0.2937
   source: "ChemSep NRTL binary table, as distributed in the thermo Python package 0.6.1 (thermo.interaction_parameters.IPDB, table 'ChemSep NRTL')"
   procsigma_source: FITTED
-  sigma: null    # ChemSep gives no uncertainty; estimated in phase 1
+  sigma: null    # ChemSep gives no uncertainty. Procsigma's shared-parameter run assigns its own defaults (5 % on each b_ij, BIP_REL_SIGMA, and ALPHA_SIGMA on alpha, in procsigma/props/package.py); they are not ChemSep's and carry no model-error term
   aspen_entry: "NRTL-1 binary: AIJ=0, BIJ(ethanol,water)=-29.1667, BIJ(water,ethanol)=624.868, CIJ=0.2937, DIJ=EIJ=FIJ=0, temperature units K"
 
 vapor_pressure:
   form: "DIPPR 101: ln(P/Pa) = C1 + C2/T + C3*ln(T) + C4*T^C5 (T in K)"
-  ethanol: {C1: 73.304, C2: -7122.3, C3: -7.1424, C4: 2.8853e-06, C5: 2.0, Tmin_K: 159.05, Tmax_K: 514.0}
-  water: {C1: 73.649, C2: -7258.2, C3: -7.3037, C4: 4.1653e-06, C5: 2.0, Tmin_K: 273.16, Tmax_K: 647.096}
-  source: "Perry's Chemical Engineers' Handbook, 8th ed., Table 2-8, as distributed in the chemicals Python package (Psat_data_Perrys2_8)"
+  ethanol: {C1: 58.3519351275, C2: -6548.94559291, C3: -4.81661044766, C4: 3.02164239545e-07, C5: 2.0, Tmin_K: 159.1, Tmax_K: 514.195}
+  water: {C1: 73.9414609727, C2: -7273.18294018, C3: -7.34640843815, C4: 4.18159030489e-06, C5: 2.0, Tmin_K: 273.16, Tmax_K: 646.449}
+  source: "Procsigma least-squares fits (scripts/fit_open_pure_coefficients.py, src/procsigma/data/pure_open.json) to saturation pressures computed with CoolProp 8.1.0 (MIT) from the reference equations of state: ethanol, Schroeder, Penoncello and Schroeder, J. Phys. Chem. Ref. Data 43 (2014) 043102; water, IAPWS-95, Wagner and Pruss, J. Phys. Chem. Ref. Data 31 (2002) 387. RMS deviation from the EOS over the range: ethanol 0.27 %, water 0.11 %. Standard uncertainty used: ethanol 1.0 % (the EOS's stated +-1 % vapor pressure uncertainty, combined with the fit's deviation), water 0.23 % (assumed 0.2 % for IAPWS-95, combined with the fit's deviation)."
   procsigma_source: CORRELATED
   aspen_entry: "PLXANT-1, pressure units N/sqm, temperature units K: C1..C7 = C1, C2, 0, 0, C3, C4, C5; C8 = Tmin, C9 = Tmax"
 
 vapor_phase: ideal gas
 
 not_pinned_yet:
-  - liquid and vapor enthalpy data (ideal-gas heat capacity and heat of vaporization), needed for condenser and reboiler duties
+  - liquid and vapor enthalpy data (ideal-gas heat capacity and heat of vaporization), needed for condenser and reboiler duties. The checksum of this file does not cover them, though ethanol's heat of vaporization sets most of the duty error bar; B1 reads them from the code's defaults (src/procsigma/data/pure_open.json for Hvap)
   - liquid molar volume (not needed for VLE with ideal vapor)

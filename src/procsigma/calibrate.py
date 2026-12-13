@@ -43,17 +43,26 @@ def _coverage(r, var):
             "rms_z": float(np.sqrt(np.mean(z**2)))}
 
 
-def held_out_predictions(pkg, points, free, sigma_meas=(0.1, 0.005), study_key="doi"):
+def held_out_predictions(pkg, points, free, sigma_meas=(0.1, 0.005), study_key="doi",
+                         starts=None, only=None, maxiter=100):
     """Leave-one-study-out residuals and predicted variances for T and y.
 
     Returns ``(labels, R, Vp, Vu)``: ``labels[k]`` is the study that row k of the arrays
-    belongs to. Rows are grouped by study, not in the order of ``points``."""
+    belongs to. Rows are grouped by study, not in the order of ``points``.
+    ``starts`` (packages): each refit is run from every one and the lowest chi2 on the
+    training data is kept, so which minimum a refit lands in does not depend on the left-out
+    study. Default: ``[pkg]``. ``only`` restricts which studies are left out (to split the
+    loop across processes)."""
     studies = sorted({p[study_key] for p in points})
+    if only is not None:
+        studies = [s for s in studies if s in set(only)]
     R, Vp, Vu, labels = [], [], [], []
     for s in studies:
         train = [p for p in points if p[study_key] != s]
         test = [p for p in points if p[study_key] == s]
-        fitted = fit_vle(pkg, train, free, sigma_T=sigma_meas[0], sigma_y=sigma_meas[1]).package
+        fits = [fit_vle(p0, train, free, sigma_T=sigma_meas[0], sigma_y=sigma_meas[1],
+                        maxiter=maxiter) for p0 in (starts or [pkg])]
+        fitted = min(fits, key=lambda r: r.chi2).package
         probe = copy.deepcopy(fitted.params)
         probe.sigma["gE_delta"][0] = 1.0
         probe_pkg = fitted.with_params(probe)
@@ -103,8 +112,10 @@ def solve_sigma_delta(R, Vp, Vu, target="rms"):
     return float(brentq(excess, 0.0, hi, xtol=1e-12))
 
 
-def loso_calibrate(pkg, points, free, sigma_meas=(0.1, 0.005), study_key="doi"):
-    labels, R, Vp, Vu = held_out_predictions(pkg, points, free, sigma_meas, study_key)
+def loso_calibrate(pkg, points, free, sigma_meas=(0.1, 0.005), study_key="doi", starts=None,
+                   maxiter=100):
+    labels, R, Vp, Vu = held_out_predictions(pkg, points, free, sigma_meas, study_key,
+                                             starts=starts, maxiter=maxiter)
     return _calibration(labels, R, Vp, Vu)
 
 

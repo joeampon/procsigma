@@ -48,8 +48,12 @@ res["T"].top(3)  # the parameters that dominate that ± 0.25 K
 
 What is in it:
 
-- **Pure components** from the open `chemicals` library: critical constants, acentric factor and
-  DIPPR-101 vapor pressure, each a `Value` tagged with its source table.
+- **Pure components**: critical constants and acentric factor from the open `chemicals` library;
+  DIPPR-101 vapor pressure and DIPPR-106 heat of vaporization from Procsigma's own fits to the
+  CoolProp reference equations of state (124 compounds, `data/pure_open.json`). Each is a
+  `Value` tagged with its source. Perry's Handbook tables are read from `chemicals` at run time
+  only for a compound with no such fit (1-butanol) or on request, and none of their values are
+  shipped (`docs/data-licenses.md`).
 - **Peng-Robinson** (1976) for mixtures with k_ij, matching the `thermo` library to 1e-9.
 - **NRTL** with ChemSep binary parameters, matching `thermo` and passing a Gibbs-Duhem check.
 - **Bubble T/P, dew T/P and isothermal flash** for ideal, NRTL (gamma-phi) and PR (phi-phi).
@@ -70,10 +74,13 @@ parameters it does not fit (vapor pressure, alpha) as exact.
 
 Where the sigmas come from:
 
-- **Vapor pressure**: for 64 compounds, the sigma of each DIPPR-101 fit is its RMS deviation from
-  the CoolProp reference equation of state between 1 kPa and 0.98 Tc (0.2 % floor), regenerated
-  by `scripts/psat_sigma_from_reference_eos.py`. Water comes out at 0.2 %, ethanol 0.43 %,
-  methanol 1.5 %. Other compounds keep a 1 % default.
+- **Vapor pressure**: the sigma of each DIPPR-101 fit combines, in quadrature, the reference
+  equation of state's own uncertainty with the fit's RMS deviation from it
+  (`scripts/fit_open_pure_coefficients.py`). Ethanol's EOS states ±1 % for vapor pressure
+  (Schroeder et al. 2014), so ethanol comes out at 1.0 %. Water's EOS uncertainty is assumed
+  at 0.2 % (0.23 % with the fit), and compounds whose EOS paper has not been checked, methanol
+  included, get an assumed 1 %. Perry's fits used on request or as a fallback keep their
+  deviations from the same EOS (`scripts/psat_sigma_from_reference_eos.py`) or a 1 % default.
 - **Binary parameters**: `procsigma.fit.fit_vle` regresses NRTL (or any) parameters to bubble-point
   data and stores their full covariance, so correlated parameters such as b12 and b21 propagate
   correctly. `scripts/fit_binary.py <system>` runs the whole pipeline on measured data from the
@@ -81,24 +88,34 @@ Where the sigmas come from:
 - **Model error, calibrated on held-out studies**: `procsigma.calibrate.loso_calibrate` refits with
   one study left out at a time and sizes a Gibbs-Duhem-consistent model-error term
   (g^E/RT = delta x1 x2) so the held-out residuals match their predicted sigma. The nested check
-  then calibrates without each study and scores it (by default only the sigma_delta step is
-  nested; `--full-nested` redoes the refits too).
+  then calibrates without each study and scores it. By default only the sigma_delta step is
+  nested: the held-out refits are not redone without the scored study, so the nested figures
+  in the table below are the fast version (`--full-nested` redoes the refits too).
 
   | System | Points / studies | Reduced chi-square | Bubble-T RMSE, ChemSep -> fit | Held-out 2-sigma coverage, fit only -> calibrated (nested) | sigma_delta |
   | --- | --- | --- | --- | --- | --- |
-  | Ethanol-water | 214 / 12 | 20.3 | 0.64 K -> 0.50 K | 59 % -> 94 % (94 %) | 0.17 |
-  | Methanol-water | 71 / 5 | 14.1 | 0.48 K -> 0.45 K | 73 % -> 94 % (94 %) | 0.15 |
+  | Ethanol-water | 214 / 12 | 19.6 | 0.61 K -> 0.50 K | 64 % -> 94 % (93 %) | 0.17 |
+  | Methanol-water | 71 / 5 | 14.0 | 0.48 K -> 0.45 K | 73 % -> 94 % (94 %) | 0.16 |
 
   **What the data says about our uncertainties:** published studies disagree with each other by
   far more than their typical stated precision, so a fit's covariance alone undercovers held-out
   data badly. A single calibrated model-error term fixes the coverage in both systems, and its size
-  is similar (0.15 to 0.17). With 12 ethanol-water studies the best fit has alpha = 0.03 and large
-  b12, b21 (-1870 and 2760 K): the data cannot pin down NRTL's three parameters separately, and
-  these values should not be reused outside this temperature and pressure range.
+  is 0.16 to 0.17. With 12 ethanol-water studies the best fit has alpha = 0.016 and large b12,
+  b21 (-3060 and 4090 K), and a start from ChemSep's parameters ends in a worse minimum
+  (reduced chi-square 25.5). So `scripts/fit_binary.py` runs every fit, the full one and each
+  held-out refit, from the same fixed starts (ChemSep's parameters, and ChemSep's b with
+  alpha = 0.05) and keeps the lowest chi-square on that fit's own training data. Nothing
+  depends on a previously saved fit, and a held-out study cannot steer its own refit: with
+  the old warm start from the all-data fit, 2 of the 12 ethanol-water refits landed in a
+  different minimum, moving those studies' predictions by up to 0.9 K. The data cannot pin
+  down NRTL's three parameters separately, and these values should not be reused outside this
+  temperature and pressure range.
   `procsigma.data.calibrated("<system>")` loads each calibrated parameter set.
-- **Heat of vaporization**: like vapor pressure, sigma from RMS deviation against CoolProp
-  reference EOS (water 0.5 %, ethanol 3.7 % over 267 to 489 K; nearer 1 % around its boiling
-  point, so this is conservative for B1).
+- **Heat of vaporization**: built the same way. Ethanol's EOS states no Hvap uncertainty, so its
+  ±1 % vapor pressure value is used (Hvap follows from the vapor pressure curve), giving 1.1 %;
+  measured values at the boiling point sit 0.9 to 1.5 % below the EOS, which supports that.
+  Water: 0.5 % assumed. At B1's temperatures (340 to 380 K) Perry's ethanol fit and the new one
+  are both within 0.55 % of the EOS; Perry's range-wide RMS of 3.7 % came from above 450 K.
 - **Critical constants and ideal-gas Cp**: still documented defaults (`DEFAULT_REL_SIGMA`,
   `CP_REL_SIGMA`).
 
@@ -115,19 +132,32 @@ NRTL excess enthalpy. Every output carries uncertainty through the same implicit
 
 Benchmark B1 (ethanol-water, 30 stages) runs end to end: `python benchmarks/run.py b1`.
 
-| Output | ChemSep parameters, default sigmas | Calibrated to measured data |
+| Output | ChemSep parameters, default sigmas, no model-error term | Calibrated to measured data |
 | --- | --- | --- |
-| Distillate ethanol | 0.845 ± 0.015 | 0.850 ± 0.044 |
-| Bottoms ethanol | 0.0079 ± 0.0018 | 0.0074 ± 0.0055 |
-| Condenser duty | 479 ± 15 kW | 483 ± 15 kW |
-| Reboiler duty | 489 ± 15 kW | 498 ± 15 kW |
+| Distillate ethanol | 0.841 ± 0.016 | 0.840 ± 0.046 |
+| Bottoms ethanol | 0.0084 ± 0.0019 | 0.0086 ± 0.0057 |
+| Condenser duty | 479.3 ± 4.4 kW | 485.3 ± 5.1 kW |
+| Reboiler duty | 489.3 ± 4.5 kW | 502.6 ± 5.5 kW |
 
-The first column is for the solver test against Aspen with shared parameters; the second is the
-honest answer. For the calibrated column, the linear sigmas agree with a 200-sample Monte Carlo
-within 7 % (199 converged, 1 failed). The distillate distribution is skewed, though: the
-azeotrope caps it, so its Monte Carlo 95 % range is 0.747 to 0.909 and the mean is 0.838, not
-0.850. Read ±2 sigma on distillate purity as approximate. The Aspen Plus and DWSIM
-reference runs are still to come, so B1 is not yet a comparison.
+The first column is for the solver test against Aspen with shared parameters. Its error bars
+come only from Procsigma's default sigmas on ChemSep's NRTL parameters (5 % on each b_ij,
+0.02 on alpha; ChemSep gives none) and from the pure-component data. It has no model-error
+term, so it does not cover the gap to the calibrated column: the two reboiler duties differ by
+13 kW, about three times the first column's sigma. The second column is the honest answer.
+
+Ethanol's heat of vaporization sets most of each duty bar (4.38 of the 4.42 kW on the shared
+condenser), at the 1.1 % sigma described above. With the earlier 0.5 % floor the shared bar
+was 2.1 kW, and with Perry's range-wide 3.7 % it was 15 kW; the duties themselves moved by
+less than 0.3 kW between the three.
+
+A 200-sample Monte Carlo (`scripts/mc_b1.py`, results in
+`benchmarks/results/b1_ethanol_water_column_mc_*.json`) agrees with the linear sigmas: Monte
+Carlo spread over linear sigma is 0.99 to 1.01 for the shared column (200 of 200 converged) and
+0.98 for all four outputs of the calibrated column (199 converged, 1 failed). The calibrated
+duty spreads are 5.05 kW (condenser) and 5.38 kW (reboiler). The distillate distribution is
+skewed, though: the azeotrope caps it, so its Monte Carlo 95 % range is 0.737 to 0.909 and the
+mean is 0.829, not 0.840. Read ±2 sigma on distillate purity as approximate. The Aspen Plus and
+DWSIM reference runs are still to come, so B1 is not yet a comparison.
 
 ## Liquid-liquid equilibrium (experimental)
 
