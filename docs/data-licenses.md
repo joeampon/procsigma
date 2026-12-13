@@ -43,7 +43,7 @@ carry the notice; adding it changes its pinned SHA-256, so it needs the owner's 
 ## Vapor pressure and heat of vaporization: Procsigma's fits to CoolProp (default)
 
 `src/procsigma/data/pure_open.json` holds DIPPR-101 vapor pressure and DIPPR-106 heat of
-vaporization coefficients for 134 compounds. They are Procsigma's own least-squares fits
+vaporization coefficients for 124 pure compounds. They are Procsigma's own least-squares fits
 (`scripts/fit_open_pure_coefficients.py`) to saturation pressures and heats of vaporization
 computed with CoolProp 8.1.0 from each fluid's reference equation of state. No coefficient is
 copied from a handbook or databank.
@@ -52,17 +52,40 @@ copied from a handbook or databank.
   developers", LICENSE file in the installed `coolprop` 8.1.0 package). Procsigma uses it to
   generate the fitted values and in tests; it ships no CoolProp code or EOS coefficients.
 - Each compound records the EOS it was fitted to by CoolProp's citation key. For the B1
-  components: ethanol, Schroeder, Penoncello and Schmidt, J. Phys. Chem. Ref. Data 43 (2014)
+  components: ethanol, Schroeder, Penoncello and Schroeder, J. Phys. Chem. Ref. Data 43 (2014)
   043102 (`Schroeder-JPCRD-2014`); water, IAPWS-95, Wagner and Pruss, J. Phys. Chem. Ref.
   Data 31 (2002) 387 (`Wagner-JPCRD-2002`). Values computed from a published equation are
   used, not the papers' text or tables.
 - These fits are part of Procsigma (Apache-2.0). The data README and this page credit
   CoolProp and the EOS papers.
 
-Each fit's sigma is its RMS deviation from the EOS (floors of 0.2 % for vapor pressure and
-0.5 % for heat of vaporization stand in for the EOS's own uncertainty). For ethanol and water
-between 300 and 400 K, the new vapor pressure fits are closer to the EOS than Perry's were
-(largest deviation 0.25 % and 0.10 %, against 0.65 % and 0.21 % for Perry's).
+Each fit's sigma combines, in quadrature, the reference EOS's own uncertainty and the fit's
+RMS deviation from the EOS (the larger of the whole fitted range and 0.5 to 0.9 Tc). The EOS
+uncertainty, and where it comes from, is recorded per compound:
+
+- Ethanol: 1 % for both properties. Schroeder et al. state vapor pressure and saturated vapor
+  density to within ±1 % at 300 K and above and give no heat of vaporization uncertainty, so
+  the vapor pressure value is used (by Clausius-Clapeyron, Hvap inherits it). Measured heats of
+  vaporization at the normal boiling point (NIST WebBook: 38.56, 38.7 and 38.8 kJ/mol) sit 0.9
+  to 1.5 % below the EOS, which supports about 1 %. Resulting sigma: vapor pressure 1.0 %, heat
+  of vaporization 1.1 %.
+- Water: 0.2 % and 0.5 %, assumed. IAPWS gives IAPWS-95's own uncertainties only in figures
+  (Release R6-95(2018) Fig. 4; Advisory Note No. 1, 2003), which were not read; they are
+  expected to be smaller. Resulting sigma: 0.23 % and 0.52 %.
+- Every other compound: 1 % assumed for both, until its EOS paper is checked.
+
+For ethanol and water between 300 and 400 K, the new vapor pressure fits are closer to the EOS
+than Perry's were (largest deviation 0.25 % and 0.10 %, against 0.65 % and 0.21 % for Perry's).
+That is closeness to the EOS, not to the truth: for ethanol both are well inside the EOS's own
+±1 %. The reason for the change is the license, not accuracy.
+
+Pseudo-pure fluids in CoolProp (Air, SES36 and the R404A, R407C, R410A and R507A refrigerant
+blends) are left out, since a single vapor pressure curve is meaningless for a mixture. So are
+ortho and para hydrogen and deuterium, which CoolProp keys by a non-standard CAS number that no
+component lookup reaches; normal hydrogen and deuterium are kept.
+
+The B1 parameter file's checksum covers its vapor pressure block, not the heat of
+vaporization, which B1 reads from `pure_open.json` and which sets most of B1's duty error bar.
 
 ## Perry's Handbook tables (via `chemicals`): no longer shipped, read at run time only
 
@@ -98,6 +121,11 @@ from the installed `chemicals` package only in two cases:
   `Component.from_name(name, data="open_only")` refuses Perry's and falls back to a
   Lee-Kesler estimate, which is much less accurate;
 - when asked for with `data="perrys"`.
+
+The Perry's coefficients that earlier versions of the B1 parameter file held are still in this
+repository's git history (commits before this change on `main`). Removing them from history
+needs a history rewrite and a force-push of `main`, which is the owner's decision; this change
+does not do it.
 
 Open: a replacement for 1-butanol would need a fit to openly licensed measured vapor
 pressures (for example from the ThermoML archive). The ideal-gas heat capacities come from

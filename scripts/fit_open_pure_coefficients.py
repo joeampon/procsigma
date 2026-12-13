@@ -15,9 +15,13 @@ extrapolation). A fluid whose fit still deviates more at 0.95 Tc is skipped.
   the one of 1, 2, 6 with the smallest RMS deviation in ln P.
 - DIPPR-106, Hvap = C1 (1 - Tr)^(C2 + C3 Tr + C4 Tr^2) with Tc from the EOS, is linear in
   ln C1, C2, C3, C4 after taking logs.
-Each fit's relative sigma is its RMS deviation in ln P or ln Hvap from the EOS over that
-range, with the same floors the old Perry's checks used (0.2 % for Psat, 0.5 % for Hvap)
-standing in for the EOS's own uncertainty.
+Each fit's relative sigma combines, in quadrature, the reference EOS's own uncertainty
+(EOS_UNCERTAINTY below, taken from the EOS paper where it states one) and the fit's deviation
+from the EOS: the larger of its RMS deviation over the whole fitted range and over
+0.5 to 0.9 Tc, where process calculations usually sit.
+Pseudo-pure fluids (mixtures such as Air and the R4xx refrigerant blends) are skipped: a single
+vapor pressure curve means nothing for them. So are ortho and para hydrogen and deuterium,
+which CoolProp keys by a non-standard CAS number (normal hydrogen and deuterium stay).
 
 Run: pip install coolprop && python scripts/fit_open_pure_coefficients.py
 Writes src/procsigma/data/pure_open.json.
@@ -25,14 +29,44 @@ Writes src/procsigma/data/pure_open.json.
 
 import json
 import math
+import re
 from pathlib import Path
 
 import CoolProp.CoolProp as CP
 import numpy as np
 
 OUT = Path(__file__).resolve().parents[1] / "src" / "procsigma" / "data" / "pure_open.json"
-PSAT_FLOOR, HVAP_FLOOR, MAX_DEV = 0.002, 0.005, 0.05
+MAX_DEV = 0.05
 N = 200
+BAND = (0.5, 0.9)  # reduced temperatures of the local RMS deviation
+
+# Relative standard uncertainty (k = 1) of each reference EOS in vapor pressure and heat of
+# vaporization. An EOS paper usually states its vapor pressure uncertainty but not its Hvap
+# uncertainty; then Hvap gets the vapor pressure value, since by Clausius-Clapeyron
+# Hvap = T dP/dT (v_vap - v_liq) inherits the error of the vapor pressure curve and of the
+# saturated vapor density.
+EOS_UNCERTAINTY = {
+    "Ethanol": {
+        "psat": 0.01, "hvap": 0.01,
+        "source": "Schroeder, Penoncello and Schroeder, J. Phys. Chem. Ref. Data 43, 043102 "
+                  "(2014), abstract: vapor pressure and saturated vapor density within +-1 % at "
+                  "300 K and above (higher near the triple point). No Hvap uncertainty stated, "
+                  "so the vapor pressure value is used. Calorimetric Hvap at the normal boiling "
+                  "point (NIST WebBook: 38.56, 38.7, 38.8 kJ/mol) sits 0.9 to 1.5 % below the "
+                  "EOS, consistent with this.",
+    },
+    "Water": {
+        "psat": 0.002, "hvap": 0.005,
+        "source": "Assumed. IAPWS R6-95(2018) gives IAPWS-95's saturation uncertainties only "
+                  "as a figure (Fig. 4) and IAPWS Advisory Note No. 1 (2003) its Hvap "
+                  "uncertainty only as a figure; neither was read. IAPWS-95 is expected to be "
+                  "well inside 0.2 % and 0.5 % (not verified), so these are kept as before.",
+    },
+}
+DEFAULT_UNCERTAINTY = {
+    "psat": 0.01, "hvap": 0.01,
+    "source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
+}
 
 
 def _sat(fluid, T):
@@ -91,11 +125,36 @@ def _fit_down(fluid, Tc, limits, what, fit):
     return None
 
 
+def _band_rms(T, dev, Tc):
+    """RMS deviation over BAND (reduced temperature), or None if the fit has no point there."""
+    m = (T >= BAND[0] * Tc) & (T <= BAND[1] * Tc)
+    return float(np.sqrt(np.mean(dev[m] ** 2))) if m.any() else None
+
+
+def _block(T, c, dev, rms, Tc, floor):
+    band = _band_rms(T, dev, Tc)
+    fit_dev = max(rms, band or 0.0)
+    return {"C": [float(f"{v:.12g}") for v in c], "T_range": [round(T[0], 3), round(T[-1], 3)],
+            "rms_rel_dev": round(rms, 6),
+            "rms_rel_dev_05_09Tc": None if band is None else round(band, 6),
+            "max_rel_dev": round(float(np.max(np.abs(dev))), 6),
+            "eos_rel_uncertainty": floor,
+            "rel_sigma": round(math.hypot(floor, fit_dev), 5)}
+
+
 def main():
     out, skipped = {}, {}
     for fluid in sorted(CP.get_global_param_string("FluidsList").split(",")):
         cas = CP.get_fluid_param_string(fluid, "CAS")
         if not cas or cas in out:
+            continue
+        if CP.get_fluid_param_string(fluid, "pure") != "true":
+            skipped[fluid] = "pseudo-pure fluid (a mixture)"
+            continue
+        if not re.fullmatch(r"\d{2,7}-\d{2}-\d", cas):
+            # ortho and para hydrogen and deuterium: spin isomers that CoolProp keys by a CAS
+            # number with a letter added; no component lookup can reach them
+            skipped[fluid] = f"no standard CAS number ({cas})"
             continue
         try:
             Tc = CP.PropsSI("Tcrit", fluid)
@@ -108,21 +167,18 @@ def main():
         if psat is None or hvap is None:
             skipped[fluid] = "fit deviates more than 5 % even up to 0.95 Tc"
             continue
-        (Tp, cp, dp, rp), (Th, ch, dh, rh) = psat, hvap
-        mp, mh = float(np.max(np.abs(dp))), float(np.max(np.abs(dh)))
+        unc = EOS_UNCERTAINTY.get(fluid, DEFAULT_UNCERTAINTY)
         out[cas] = {
             "fluid": fluid,
             "eos_ref": CP.get_fluid_param_string(fluid, "BibTeX-EOS"),
-            "psat101": {"C": [float(f"{v:.12g}") for v in cp], "T_range": [round(Tp[0], 3), round(Tp[-1], 3)],
-                        "rms_rel_dev": round(rp, 6), "max_rel_dev": round(mp, 6),
-                        "rel_sigma": round(max(rp, PSAT_FLOOR), 5)},
-            "hvap106": {"C": [float(f"{v:.12g}") for v in ch], "T_range": [round(Th[0], 3), round(Th[-1], 3)],
-                        "rms_rel_dev": round(rh, 6), "max_rel_dev": round(mh, 6),
-                        "rel_sigma": round(max(rh, HVAP_FLOOR), 5)},
+            "eos_uncertainty_source": unc["source"],
+            "psat101": _block(*psat, Tc, unc["psat"]),
+            "hvap106": _block(*hvap, Tc, unc["hvap"]),
         }
     meta = {"method": __doc__.strip().splitlines()[0],
             "coolprop_version": CP.get_global_param_string("version"),
-            "coolprop_license": "MIT", "psat_floor": PSAT_FLOOR, "hvap_floor": HVAP_FLOOR,
+            "coolprop_license": "MIT",
+            "sigma": "hypot(eos_rel_uncertainty, max(rms_rel_dev, rms_rel_dev_05_09Tc))",
             "max_dev": MAX_DEV, "skipped": skipped}
     OUT.write_text(json.dumps({"meta": meta, "compounds": out}, indent=1, sort_keys=True) + "\n")
     print(f"wrote {len(out)} compounds to {OUT}; skipped {len(skipped)}")

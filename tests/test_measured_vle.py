@@ -61,9 +61,10 @@ def test_fitted_parameters_file_is_current(system, request):
 
     saved = json.loads((HERE / "nrtl_fits" / f"{system}.json").read_text())
     pkg = PropertyPackage.nrtl(list(SYSTEMS[system]))
-    # scripts/fit_binary.py starts from ChemSep's parameters and from the shipped fit and
-    # keeps the lower chi2; the saved values must be a minimum of the current objective
-    # (refitting from them changes nothing) and no worse than the ChemSep start's minimum.
+    # scripts/fit_binary.py fits from fixed starts (ChemSep's parameters, and ChemSep's b with
+    # alpha = 0.05) and keeps the lowest chi2; the saved values must be a minimum of the
+    # current objective (refitting from them changes nothing) and no worse than the ChemSep
+    # start's minimum. Rerunning the low-alpha start itself takes minutes, so it is not redone.
     p = copy.deepcopy(pkg.params)
     for (name, idx), v in zip(FREE, saved["values"], strict=True):
         p.mean[name][idx] = v
@@ -76,6 +77,8 @@ def test_fitted_parameters_file_is_current(system, request):
         chemsep = fit_vle(pkg, load_vle(system), FREE)
     assert res.reduced_chi2 <= chemsep.reduced_chi2 * (1 + 1e-9)
     assert saved["reduced_chi2"] == pytest.approx(res.reduced_chi2, rel=1e-6)
+    assert saved["start"] in saved["fixed_starts"]
+    assert saved["reduced_chi2"] == pytest.approx(min(saved["reduced_chi2_by_start"].values()))
     assert saved["n_points"] == DATASETS[system][1]
     assert saved["n_studies"] == DATASETS[system][2]
     # Compare in units of each parameter's own sigma: a poorly determined parameter (methanol-

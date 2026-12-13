@@ -33,7 +33,7 @@ draft_values:
 parameters:
   shared_set:
     file: benchmarks/params/b1_ethanol_water_column.yaml
-    sha256: cf442f3e02baf39a66b89d9687ab57a29352bd2a7b0e8b37205e8ac0e5c5e6d1
+    sha256: 9cfee6ff978d0bdd63c98c722b6ca8b08209ace4731c1822adf9745d3e000661
   references:
     - "NRTL: ChemSep binary table via thermo 0.6.1 (IPDB 'ChemSep NRTL')"
     - "Vapor pressure: Procsigma DIPPR-101 fits to CoolProp reference EOS (ethanol Schroeder et al. 2014; water IAPWS-95, Wagner and Pruss 2002)"

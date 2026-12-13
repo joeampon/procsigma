@@ -79,7 +79,7 @@ def levenberg_marquardt(fun, x0, maxiter=100, tol=1e-10):
 
 
 def fit_vle(pkg, points, free, sigma_T=0.1, sigma_P_rel=0.005, sigma_y=0.005,
-            ref="", scale_by_chi2=True, group="vle_fit"):
+            ref="", scale_by_chi2=True, group="vle_fit", maxiter=100):
     """Fit parameters of a ``PropertyPackage`` to bubble-point data with vapor compositions.
 
     ``points``: dicts with ``x`` and ``y`` (mole fractions) and either
@@ -90,7 +90,7 @@ def fit_vle(pkg, points, free, sigma_T=0.1, sigma_P_rel=0.005, sigma_y=0.005,
     """
     return fit_vle_lle(pkg, free, vle_points=points, sigma_T=sigma_T, sigma_P_rel=sigma_P_rel,
                        sigma_y=sigma_y, ref=ref or "fit_vle", scale_by_chi2=scale_by_chi2,
-                       group=group)
+                       group=group, maxiter=maxiter)
 
 
 def fit_lle(pkg, points, free, sigma_lnx=0.03, ref="", scale_by_chi2=True, group="lle_fit"):
@@ -107,7 +107,7 @@ def fit_lle(pkg, points, free, sigma_lnx=0.03, ref="", scale_by_chi2=True, group
 
 def fit_vle_lle(pkg, free, vle_points=(), lle_points=(), vlle_points=(), sigma_T=0.1,
                 sigma_P_rel=0.005, sigma_y=0.005, sigma_lnx=0.03, sigma_T3=0.2, ref="",
-                scale_by_chi2=True, group="vle_lle_fit"):
+                scale_by_chi2=True, group="vle_lle_fit", maxiter=100):
     """One fit to vapor-liquid, liquid-liquid and three-phase data at once.
 
     ``vle_points`` and ``lle_points`` are as in ``fit_vle`` and ``fit_lle``. A VLE or
@@ -178,7 +178,7 @@ def fit_vle_lle(pkg, free, vle_points=(), lle_points=(), vlle_points=(), sigma_T
                         sigma_y=sigma_y))
         return np.concatenate(rows), np.vstack(jrows)
 
-    xv, r, J, its = levenberg_marquardt(fun, x0)
+    xv, r, J, its = levenberg_marquardt(fun, x0, maxiter=maxiter)
     return _result(pkg, base, free, xv, r, J, its, ref or "fit_vle_lle", scale_by_chi2, group)
 
 

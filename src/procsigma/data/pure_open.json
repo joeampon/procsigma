@@ -2,6 +2,7 @@
  "compounds": {
   "100-41-4": {
    "eos_ref": "Zhou-JPCRD-2012",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "EthylBenzene",
    "hvap106": {
     "C": [
@@ -15,9 +16,11 @@
      178.2,
      614.034
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.012799,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.002823
+    "rel_sigma": 0.01039,
+    "rms_rel_dev": 0.002823,
+    "rms_rel_dev_05_09Tc": 0.001979
    },
    "psat101": {
     "C": [
@@ -31,13 +34,16 @@
      178.2,
      616.503
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.009104,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.00143
+    "rel_sigma": 0.0101,
+    "rms_rel_dev": 0.00143,
+    "rms_rel_dev_05_09Tc": 0.000854
    }
   },
   "10024-97-2": {
    "eos_ref": "Lemmon-JCED-2006",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "NitrousOxide",
    "hvap106": {
     "C": [
@@ -51,9 +57,11 @@
      182.33,
      307.973
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.002112,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.000748
+    "rel_sigma": 0.01003,
+    "rms_rel_dev": 0.000748,
+    "rms_rel_dev_05_09Tc": 0.000724
    },
    "psat101": {
     "C": [
@@ -67,13 +75,16 @@
      182.33,
      309.211
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003444,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000597
+    "rel_sigma": 0.01002,
+    "rms_rel_dev": 0.000597,
+    "rms_rel_dev_05_09Tc": 0.000323
    }
   },
   "102687-65-0": {
    "eos_ref": "Akasaka-JPCRD-2022-R1233zdE",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R1233zd(E)",
    "hvap106": {
     "C": [
@@ -87,9 +98,11 @@
      165.75,
      436.666
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.034968,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.004832
+    "rel_sigma": 0.01111,
+    "rms_rel_dev": 0.004832,
+    "rms_rel_dev_05_09Tc": 0.003192
    },
    "psat101": {
     "C": [
@@ -103,13 +116,16 @@
      165.75,
      438.421
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.002086,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000794
+    "rel_sigma": 0.01003,
+    "rms_rel_dev": 0.000794,
+    "rms_rel_dev_05_09Tc": 0.000752
    }
   },
   "106-42-3": {
    "eos_ref": "Zhou-JPCRD-2012",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "p-Xylene",
    "hvap106": {
     "C": [
@@ -123,9 +139,11 @@
      286.4,
      613.087
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.015508,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001627
+    "rel_sigma": 0.01013,
+    "rms_rel_dev": 0.001627,
+    "rms_rel_dev_05_09Tc": 0.000534
    },
    "psat101": {
     "C": [
@@ -139,13 +157,16 @@
      286.4,
      615.552
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.005214,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.00128
+    "rel_sigma": 0.01008,
+    "rms_rel_dev": 0.00128,
+    "rms_rel_dev_05_09Tc": 0.00092
    }
   },
   "106-97-8": {
    "eos_ref": "Buecker-JPCRD-2006B",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "n-Butane",
    "hvap106": {
     "C": [
@@ -159,9 +180,11 @@
      134.895,
      422.999
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.016954,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.002897
+    "rel_sigma": 0.01041,
+    "rms_rel_dev": 0.002897,
+    "rms_rel_dev_05_09Tc": 0.001856
    },
    "psat101": {
     "C": [
@@ -175,13 +198,16 @@
      134.895,
      424.7
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.005004,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000761
+    "rel_sigma": 0.01003,
+    "rms_rel_dev": 0.000761,
+    "rms_rel_dev_05_09Tc": 0.000329
    }
   },
   "106-98-9": {
    "eos_ref": "Lemmon-FPE-2005",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "1-Butene",
    "hvap106": {
     "C": [
@@ -195,9 +221,11 @@
      87.8,
      417.194
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.03205,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.004472
+    "rel_sigma": 0.01095,
+    "rms_rel_dev": 0.004472,
+    "rms_rel_dev_05_09Tc": 0.002488
    },
    "psat101": {
     "C": [
@@ -211,13 +239,16 @@
      87.8,
      418.871
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.019797,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.001816
+    "rel_sigma": 0.01016,
+    "rms_rel_dev": 0.001816,
+    "rms_rel_dev_05_09Tc": 0.000398
    }
   },
   "107-06-2": {
    "eos_ref": "Thol-MP-2017-Dichloroethane",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "Dichloroethane",
    "hvap106": {
     "C": [
@@ -231,9 +262,11 @@
      237.52,
      558.772
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.013672,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.002118
+    "rel_sigma": 0.01022,
+    "rms_rel_dev": 0.002118,
+    "rms_rel_dev_05_09Tc": 0.001409
    },
    "psat101": {
     "C": [
@@ -247,13 +280,16 @@
      237.52,
      561.018
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.010828,
-    "rel_sigma": 0.00208,
-    "rms_rel_dev": 0.002078
+    "rel_sigma": 0.01021,
+    "rms_rel_dev": 0.002078,
+    "rms_rel_dev_05_09Tc": 0.001384
    }
   },
   "107-46-0": {
    "eos_ref": "Thol-FPE-2016-MM,Thol-THESIS-2015",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "MM",
    "hvap106": {
     "C": [
@@ -267,9 +303,11 @@
      204.93,
      516.107
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.017028,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.00379
+    "rel_sigma": 0.01069,
+    "rms_rel_dev": 0.00379,
+    "rms_rel_dev_05_09Tc": 0.002839
    },
    "psat101": {
     "C": [
@@ -283,13 +321,16 @@
      204.93,
      518.181
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.0112,
-    "rel_sigma": 0.00227,
-    "rms_rel_dev": 0.002271
+    "rel_sigma": 0.01025,
+    "rms_rel_dev": 0.002271,
+    "rms_rel_dev_05_09Tc": 0.001552
    }
   },
   "107-51-7": {
    "eos_ref": "Thol-JCED-2017-siloxanes",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "MDM",
    "hvap106": {
     "C": [
@@ -303,9 +344,11 @@
      187.2,
      562.534
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003848,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001382
+    "rel_sigma": 0.01009,
+    "rms_rel_dev": 0.001382,
+    "rms_rel_dev_05_09Tc": 0.001149
    },
    "psat101": {
     "C": [
@@ -319,13 +362,16 @@
      187.2,
      564.796
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.015332,
-    "rel_sigma": 0.00393,
-    "rms_rel_dev": 0.003934
+    "rel_sigma": 0.01075,
+    "rms_rel_dev": 0.003934,
+    "rms_rel_dev_05_09Tc": 0.003035
    }
   },
   "107-52-8": {
    "eos_ref": "Thol-FPE-2019-siloxanes",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "MD4M",
    "hvap106": {
     "C": [
@@ -339,9 +385,11 @@
      214.15,
      649.934
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.048818,
-    "rel_sigma": 0.00672,
-    "rms_rel_dev": 0.006718
+    "rel_sigma": 0.01205,
+    "rms_rel_dev": 0.006718,
+    "rms_rel_dev_05_09Tc": 0.004155
    },
    "psat101": {
     "C": [
@@ -355,13 +403,16 @@
      214.15,
      652.547
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.03477,
-    "rel_sigma": 0.00625,
-    "rms_rel_dev": 0.006247
+    "rel_sigma": 0.01179,
+    "rms_rel_dev": 0.006247,
+    "rms_rel_dev_05_09Tc": 0.005206
    }
   },
   "107-83-5": {
    "eos_ref": "Lemmon-JCED-2006",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "Isohexane",
    "hvap106": {
     "C": [
@@ -375,9 +426,11 @@
      119.6,
      495.212
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.011262,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.002289
+    "rel_sigma": 0.01026,
+    "rms_rel_dev": 0.002289,
+    "rms_rel_dev_05_09Tc": 0.001393
    },
    "psat101": {
     "C": [
@@ -391,13 +444,16 @@
      119.6,
      497.203
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.008711,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.001986
+    "rel_sigma": 0.0102,
+    "rms_rel_dev": 0.001986,
+    "rms_rel_dev_05_09Tc": 0.001009
    }
   },
   "108-38-3": {
    "eos_ref": "Zhou-JPCRD-2012",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "m-Xylene",
    "hvap106": {
     "C": [
@@ -411,9 +467,11 @@
      225.3,
      613.806
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.040821,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.004754
+    "rel_sigma": 0.01107,
+    "rms_rel_dev": 0.004754,
+    "rms_rel_dev_05_09Tc": 0.002612
    },
    "psat101": {
     "C": [
@@ -427,13 +485,16 @@
      225.3,
      616.273
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003278,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.00056
+    "rel_sigma": 0.01002,
+    "rms_rel_dev": 0.00056,
+    "rms_rel_dev_05_09Tc": 0.000351
    }
   },
   "108-88-3": {
    "eos_ref": "Lemmon-JCED-2006",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "Toluene",
    "hvap106": {
     "C": [
@@ -447,9 +508,11 @@
      178.0,
      588.79
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.027189,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.00362
+    "rel_sigma": 0.01064,
+    "rms_rel_dev": 0.00362,
+    "rms_rel_dev_05_09Tc": 0.001885
    },
    "psat101": {
     "C": [
@@ -463,13 +526,16 @@
      178.0,
      591.157
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.004184,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000828
+    "rel_sigma": 0.01003,
+    "rms_rel_dev": 0.000828,
+    "rms_rel_dev_05_09Tc": 0.000517
    }
   },
   "109-66-0": {
    "eos_ref": "Thol-FPE-2019-alkanes-pentane",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "n-Pentane",
    "hvap106": {
     "C": [
@@ -483,9 +549,11 @@
      143.47,
      467.351
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.013798,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.002827
+    "rel_sigma": 0.01039,
+    "rms_rel_dev": 0.002827,
+    "rms_rel_dev_05_09Tc": 0.001903
    },
    "psat101": {
     "C": [
@@ -499,13 +567,16 @@
      143.47,
      469.23
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.005323,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000919
+    "rel_sigma": 0.01004,
+    "rms_rel_dev": 0.000919,
+    "rms_rel_dev_05_09Tc": 0.000474
    }
   },
   "109-99-9": {
    "eos_ref": "Fiedler-IJT-2023-THF",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "Tetrahydrofuran",
    "hvap106": {
     "C": [
@@ -519,9 +590,11 @@
      164.76,
      537.499
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.010333,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001454
+    "rel_sigma": 0.01011,
+    "rms_rel_dev": 0.001454,
+    "rms_rel_dev_05_09Tc": 0.001099
    },
    "psat101": {
     "C": [
@@ -535,13 +608,16 @@
      164.76,
      539.66
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.012286,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.001995
+    "rel_sigma": 0.0102,
+    "rms_rel_dev": 0.001995,
+    "rms_rel_dev_05_09Tc": 0.001182
    }
   },
   "110-54-3": {
    "eos_ref": "Thol-FPE-2019-alkanes-hexane",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "n-Hexane",
    "hvap106": {
     "C": [
@@ -555,9 +631,11 @@
      177.83,
      505.281
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.019577,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.003203
+    "rel_sigma": 0.0105,
+    "rms_rel_dev": 0.003203,
+    "rms_rel_dev_05_09Tc": 0.002096
    },
    "psat101": {
     "C": [
@@ -571,13 +649,16 @@
      177.83,
      507.312
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.005524,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000807
+    "rel_sigma": 0.01003,
+    "rms_rel_dev": 0.000807,
+    "rms_rel_dev_05_09Tc": 0.000321
    }
   },
   "110-82-7": {
    "eos_ref": "Zhou-JPCRD-2014",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "CycloHexane",
    "hvap106": {
     "C": [
@@ -591,9 +672,11 @@
      279.47,
      550.832
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.002923,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001095
+    "rel_sigma": 0.01006,
+    "rms_rel_dev": 0.001095,
+    "rms_rel_dev_05_09Tc": 0.00101
    },
    "psat101": {
     "C": [
@@ -607,13 +690,16 @@
      279.47,
      553.046
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003429,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000531
+    "rel_sigma": 0.01001,
+    "rms_rel_dev": 0.000531,
+    "rms_rel_dev_05_09Tc": 0.000247
    }
   },
   "111-65-9": {
    "eos_ref": "Beckmueller-JPCRD-2022-octane",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "n-Octane",
    "hvap106": {
     "C": [
@@ -627,9 +713,11 @@
      216.37,
      565.896
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.027484,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.004293
+    "rel_sigma": 0.01088,
+    "rms_rel_dev": 0.004293,
+    "rms_rel_dev_05_09Tc": 0.002915
    },
    "psat101": {
     "C": [
@@ -643,13 +731,16 @@
      216.37,
      568.171
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.006099,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.001079
+    "rel_sigma": 0.01006,
+    "rms_rel_dev": 0.001079,
+    "rms_rel_dev_05_09Tc": 0.000611
    }
   },
   "111-84-2": {
    "eos_ref": "Lemmon-JCED-2006",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "n-Nonane",
    "hvap106": {
     "C": [
@@ -663,9 +754,11 @@
      219.7,
      591.575
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.004026,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001321
+    "rel_sigma": 0.01009,
+    "rms_rel_dev": 0.001321,
+    "rms_rel_dev_05_09Tc": 0.001085
    },
    "psat101": {
     "C": [
@@ -679,13 +772,16 @@
      219.7,
      593.953
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.010484,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.001963
+    "rel_sigma": 0.01019,
+    "rms_rel_dev": 0.001963,
+    "rms_rel_dev_05_09Tc": 0.001201
    }
   },
   "111512-60-8": {
    "eos_ref": "Akasaka-IJT-2023-R1224ydZ",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R1224YDZ",
    "hvap106": {
     "C": [
@@ -699,9 +795,11 @@
      157.8,
      424.403
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.040332,
-    "rel_sigma": 0.00579,
-    "rms_rel_dev": 0.005786
+    "rel_sigma": 0.01155,
+    "rms_rel_dev": 0.005786,
+    "rms_rel_dev_05_09Tc": 0.003603
    },
    "psat101": {
     "C": [
@@ -715,13 +813,16 @@
      157.8,
      428.261
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003124,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000845
+    "rel_sigma": 0.01004,
+    "rms_rel_dev": 0.000845,
+    "rms_rel_dev_05_09Tc": 0.000615
    }
   },
   "112-39-0": {
    "eos_ref": "Huber-EF-2009",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "MethylPalmitate",
    "hvap106": {
     "C": [
@@ -735,9 +836,11 @@
      302.71,
      751.225
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.041844,
-    "rel_sigma": 0.00506,
-    "rms_rel_dev": 0.005063
+    "rel_sigma": 0.01121,
+    "rms_rel_dev": 0.005063,
+    "rms_rel_dev_05_09Tc": 0.002601
    },
    "psat101": {
     "C": [
@@ -751,13 +854,16 @@
      302.71,
      754.245
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.040314,
-    "rel_sigma": 0.00773,
-    "rms_rel_dev": 0.007727
+    "rel_sigma": 0.01264,
+    "rms_rel_dev": 0.007727,
+    "rms_rel_dev_05_09Tc": 0.005401
    }
   },
   "112-40-3": {
    "eos_ref": "Lemmon-EF-2004",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "n-Dodecane",
    "hvap106": {
     "C": [
@@ -771,9 +877,11 @@
      263.6,
      651.519
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.040321,
-    "rel_sigma": 0.0063,
-    "rms_rel_dev": 0.006299
+    "rel_sigma": 0.01182,
+    "rms_rel_dev": 0.006299,
+    "rms_rel_dev_05_09Tc": 0.00421
    },
    "psat101": {
     "C": [
@@ -787,13 +895,16 @@
      263.6,
      657.442
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.007619,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.001351
+    "rel_sigma": 0.01009,
+    "rms_rel_dev": 0.001351,
+    "rms_rel_dev_05_09Tc": 0.000837
    }
   },
   "112-61-8": {
    "eos_ref": "Huber-EF-2009",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "MethylStearate",
    "hvap106": {
     "C": [
@@ -807,9 +918,11 @@
      311.84,
      771.125
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.046088,
-    "rel_sigma": 0.00563,
-    "rms_rel_dev": 0.005632
+    "rel_sigma": 0.01148,
+    "rms_rel_dev": 0.005632,
+    "rms_rel_dev_05_09Tc": 0.00296
    },
    "psat101": {
     "C": [
@@ -823,13 +936,16 @@
      311.84,
      767.25
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.040615,
-    "rel_sigma": 0.00814,
-    "rms_rel_dev": 0.008142
+    "rel_sigma": 0.0129,
+    "rms_rel_dev": 0.008142,
+    "rms_rel_dev_05_09Tc": 0.006184
    }
   },
   "112-63-0": {
    "eos_ref": "Huber-EF-2009",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "MethylLinoleate",
    "hvap106": {
     "C": [
@@ -843,9 +959,11 @@
      260.0,
      795.005
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.041614,
-    "rel_sigma": 0.01067,
-    "rms_rel_dev": 0.010666
+    "rel_sigma": 0.01462,
+    "rms_rel_dev": 0.010666,
+    "rms_rel_dev_05_09Tc": 0.007591
    },
    "psat101": {
     "C": [
@@ -859,13 +977,16 @@
      260.0,
      798.201
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.02522,
-    "rel_sigma": 0.00619,
-    "rms_rel_dev": 0.006194
+    "rel_sigma": 0.01176,
+    "rms_rel_dev": 0.006194,
+    "rms_rel_dev_05_09Tc": 0.004295
    }
   },
   "1120-21-4": {
    "eos_ref": "Aleksandrov-TE-2011",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "n-Undecane",
    "hvap106": {
     "C": [
@@ -879,9 +1000,11 @@
      247.541,
      635.606
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.01516,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.002751
+    "rel_sigma": 0.01037,
+    "rms_rel_dev": 0.002751,
+    "rms_rel_dev_05_09Tc": 0.002007
    },
    "psat101": {
     "C": [
@@ -895,13 +1018,16 @@
      247.541,
      638.161
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.014792,
-    "rel_sigma": 0.00274,
-    "rms_rel_dev": 0.002735
+    "rel_sigma": 0.01037,
+    "rms_rel_dev": 0.002735,
+    "rms_rel_dev_05_09Tc": 0.001782
    }
   },
   "115-07-1": {
    "eos_ref": "Lemmon-PROPYLENE-2013",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "Propylene",
    "hvap106": {
     "C": [
@@ -915,9 +1041,11 @@
      87.953,
      362.39
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.039989,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.004959
+    "rel_sigma": 0.01116,
+    "rms_rel_dev": 0.004959,
+    "rms_rel_dev_05_09Tc": 0.002584
    },
    "psat101": {
     "C": [
@@ -931,13 +1059,16 @@
      87.953,
      363.847
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.002854,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000914
+    "rel_sigma": 0.01005,
+    "rms_rel_dev": 0.000914,
+    "rms_rel_dev_05_09Tc": 0.00098
    }
   },
   "115-10-6": {
    "eos_ref": "Wu-JPCRD-2011",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "DimethylEther",
    "hvap106": {
     "C": [
@@ -951,9 +1082,11 @@
      131.66,
      398.376
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.01021,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001432
+    "rel_sigma": 0.0101,
+    "rms_rel_dev": 0.001432,
+    "rms_rel_dev_05_09Tc": 0.001091
    },
    "psat101": {
     "C": [
@@ -967,13 +1100,16 @@
      131.66,
      399.978
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.005392,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000859
+    "rel_sigma": 0.01004,
+    "rms_rel_dev": 0.000859,
+    "rms_rel_dev_05_09Tc": 0.000511
    }
   },
   "115-11-7": {
    "eos_ref": "Lemmon-FPE-2005",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "IsoButene",
    "hvap106": {
     "C": [
@@ -987,9 +1123,11 @@
      132.4,
      415.999
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.020469,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.00303
+    "rel_sigma": 0.01045,
+    "rms_rel_dev": 0.00303,
+    "rms_rel_dev_05_09Tc": 0.001789
    },
    "psat101": {
     "C": [
@@ -1003,13 +1141,16 @@
      132.4,
      417.672
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.004316,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000659
+    "rel_sigma": 0.01002,
+    "rms_rel_dev": 0.000659,
+    "rms_rel_dev_05_09Tc": 0.000316
    }
   },
   "115-25-3": {
    "eos_ref": "Platzer-BOOK-1990",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "RC318",
    "hvap106": {
     "C": [
@@ -1023,9 +1164,11 @@
      233.35,
      386.429
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.005751,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.000606
+    "rel_sigma": 0.01002,
+    "rms_rel_dev": 0.000606,
+    "rms_rel_dev_05_09Tc": 0.000247
    },
    "psat101": {
     "C": [
@@ -1039,13 +1182,16 @@
      233.35,
      387.983
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.004494,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000855
+    "rel_sigma": 0.01004,
+    "rms_rel_dev": 0.000855,
+    "rms_rel_dev_05_09Tc": 0.000542
    }
   },
   "124-18-5": {
    "eos_ref": "Lemmon-JCED-2006",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "n-Decane",
    "hvap106": {
     "C": [
@@ -1059,9 +1205,11 @@
      243.5,
      614.61
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003763,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.000682
+    "rel_sigma": 0.01002,
+    "rms_rel_dev": 0.000682,
+    "rms_rel_dev_05_09Tc": 0.000539
    },
    "psat101": {
     "C": [
@@ -1075,13 +1223,16 @@
      243.5,
      617.081
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.008932,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.001778
+    "rel_sigma": 0.01016,
+    "rms_rel_dev": 0.001778,
+    "rms_rel_dev_05_09Tc": 0.001118
    }
   },
   "124-38-9": {
    "eos_ref": "Span-JPCRD-1996",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "CarbonDioxide",
    "hvap106": {
     "C": [
@@ -1095,9 +1246,11 @@
      216.592,
      302.608
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.004128,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.000674
+    "rel_sigma": 0.01002,
+    "rms_rel_dev": 0.000674,
+    "rms_rel_dev_05_09Tc": 0.000487
    },
    "psat101": {
     "C": [
@@ -1111,13 +1264,16 @@
      216.592,
      303.824
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.00185,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000374
+    "rel_sigma": 0.01001,
+    "rms_rel_dev": 0.000374,
+    "rms_rel_dev_05_09Tc": 0.000264
    }
   },
   "1333-74-0": {
    "eos_ref": "Leachman-JPCRD-2009",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "Hydrogen",
    "hvap106": {
     "C": [
@@ -1131,9 +1287,11 @@
      13.957,
      32.813
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.037002,
-    "rel_sigma": 0.00625,
-    "rms_rel_dev": 0.006252
+    "rel_sigma": 0.01179,
+    "rms_rel_dev": 0.006252,
+    "rms_rel_dev_05_09Tc": 0.004351
    },
    "psat101": {
     "C": [
@@ -1147,85 +1305,16 @@
      13.957,
      33.111
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.002779,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000495
-   }
-  },
-  "1333-74-0o": {
-   "eos_ref": "Leachman-JPCRD-2009",
-   "fluid": "OrthoHydrogen",
-   "hvap106": {
-    "C": [
-     33.2198146217,
-     1139.65745808,
-     1.04810993158,
-     -2.26060848427,
-     1.55176989211
-    ],
-    "T_range": [
-     14.008,
-     32.888
-    ],
-    "max_rel_dev": 0.041798,
-    "rel_sigma": 0.00694,
-    "rms_rel_dev": 0.006943
-   },
-   "psat101": {
-    "C": [
-     12.7809689847,
-     -94.8224049372,
-     1.08100249449,
-     0.000335502097371,
-     2.0
-    ],
-    "T_range": [
-     14.008,
-     33.187
-    ],
-    "max_rel_dev": 0.001574,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000305
-   }
-  },
-  "1333-74-0p": {
-   "eos_ref": "Leachman-JPCRD-2009",
-   "fluid": "ParaHydrogen",
-   "hvap106": {
-    "C": [
-     32.9378550689,
-     1084.8361766,
-     0.889273495423,
-     -1.99353443182,
-     1.424605639
-    ],
-    "T_range": [
-     13.803,
-     32.608
-    ],
-    "max_rel_dev": 0.03708,
-    "rel_sigma": 0.00622,
-    "rms_rel_dev": 0.006218
-   },
-   "psat101": {
-    "C": [
-     12.7050224217,
-     -93.8888684566,
-     1.10245839729,
-     0.00032936491575,
-     2.0
-    ],
-    "T_range": [
-     13.803,
-     32.905
-    ],
-    "max_rel_dev": 0.002165,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.00036
+    "rel_sigma": 0.01001,
+    "rms_rel_dev": 0.000495,
+    "rms_rel_dev_05_09Tc": 0.000318
    }
   },
   "141-62-8": {
    "eos_ref": "Thol-JCED-2017-siloxanes",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "MD2M",
    "hvap106": {
     "C": [
@@ -1239,9 +1328,11 @@
      205.2,
      596.402
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.030313,
-    "rel_sigma": 0.00751,
-    "rms_rel_dev": 0.007508
+    "rel_sigma": 0.0125,
+    "rms_rel_dev": 0.007508,
+    "rms_rel_dev_05_09Tc": 0.00562
    },
    "psat101": {
     "C": [
@@ -1255,13 +1346,16 @@
      205.2,
      598.8
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.017285,
-    "rel_sigma": 0.00263,
-    "rms_rel_dev": 0.002634
+    "rel_sigma": 0.01034,
+    "rms_rel_dev": 0.002634,
+    "rms_rel_dev_05_09Tc": 0.001536
    }
   },
   "141-63-9": {
    "eos_ref": "Thol-FPE-2019-siloxanes",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "MD3M",
    "hvap106": {
     "C": [
@@ -1275,9 +1369,11 @@
      192.0,
      624.86
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.048224,
-    "rel_sigma": 0.00697,
-    "rms_rel_dev": 0.006969
+    "rel_sigma": 0.01219,
+    "rms_rel_dev": 0.006969,
+    "rms_rel_dev_05_09Tc": 0.004435
    },
    "psat101": {
     "C": [
@@ -1291,13 +1387,16 @@
      192.0,
      627.372
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.011619,
-    "rel_sigma": 0.00272,
-    "rms_rel_dev": 0.002718
+    "rel_sigma": 0.01036,
+    "rms_rel_dev": 0.002718,
+    "rms_rel_dev_05_09Tc": 0.002244
    }
   },
   "142-82-5": {
    "eos_ref": "Span-IJT-2003B",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "n-Heptane",
    "hvap106": {
     "C": [
@@ -1311,9 +1410,11 @@
      182.55,
      538.52
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.026519,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.003665
+    "rel_sigma": 0.01065,
+    "rms_rel_dev": 0.003665,
+    "rms_rel_dev_05_09Tc": 0.002351
    },
    "psat101": {
     "C": [
@@ -1327,13 +1428,16 @@
      182.55,
      540.685
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.004063,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000907
+    "rel_sigma": 0.01004,
+    "rms_rel_dev": 0.000907,
+    "rms_rel_dev_05_09Tc": 0.000567
    }
   },
   "156-60-5": {
    "eos_ref": "Huber-IJT-2025-R1130E",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R1130(E)",
    "hvap106": {
     "C": [
@@ -1347,9 +1451,11 @@
      223.31,
      513.112
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.01704,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.00235
+    "rel_sigma": 0.01027,
+    "rms_rel_dev": 0.00235,
+    "rms_rel_dev_05_09Tc": 0.00152
    },
    "psat101": {
     "C": [
@@ -1363,13 +1469,16 @@
      223.31,
      515.174
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.005977,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000824
+    "rel_sigma": 0.01003,
+    "rms_rel_dev": 0.000824,
+    "rms_rel_dev_05_09Tc": 0.000275
    }
   },
   "1630-78-0": {
    "eos_ref": "Akasaka-IJT-2024-R1132E",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R1132(E)",
    "hvap106": {
     "C": [
@@ -1383,9 +1492,11 @@
      240.0,
      347.076
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.008563,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001566
+    "rel_sigma": 0.01012,
+    "rms_rel_dev": 0.001566,
+    "rms_rel_dev_05_09Tc": 0.00128
    },
    "psat101": {
     "C": [
@@ -1399,13 +1510,16 @@
      240.0,
      348.471
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.002534,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000456
+    "rel_sigma": 0.01001,
+    "rms_rel_dev": 0.000456,
+    "rms_rel_dev_05_09Tc": 0.000282
    }
   },
   "1717-00-6": {
    "eos_ref": "Lemmon-JCED-2006",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R141b",
    "hvap106": {
     "C": [
@@ -1419,9 +1533,11 @@
      169.68,
      475.113
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.029294,
-    "rel_sigma": 0.00527,
-    "rms_rel_dev": 0.005273
+    "rel_sigma": 0.01131,
+    "rms_rel_dev": 0.005273,
+    "rms_rel_dev_05_09Tc": 0.003497
    },
    "psat101": {
     "C": [
@@ -1435,13 +1551,16 @@
      169.68,
      477.023
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.007389,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.001182
+    "rel_sigma": 0.01007,
+    "rms_rel_dev": 0.001182,
+    "rms_rel_dev_05_09Tc": 0.00072
    }
   },
   "2314-97-8": {
    "eos_ref": "Lemmon-JCED-2016-365227",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R13I1",
    "hvap106": {
     "C": [
@@ -1455,9 +1574,11 @@
      120.0,
      394.457
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.004033,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.000571
+    "rel_sigma": 0.01002,
+    "rms_rel_dev": 0.000571,
+    "rms_rel_dev_05_09Tc": 0.000288
    },
    "psat101": {
     "C": [
@@ -1471,13 +1592,16 @@
      120.0,
      396.043
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.008441,
-    "rel_sigma": 0.00218,
-    "rms_rel_dev": 0.002175
+    "rel_sigma": 0.01023,
+    "rms_rel_dev": 0.002175,
+    "rms_rel_dev_05_09Tc": 0.001553
    }
   },
   "2551-62-4": {
    "eos_ref": "Guder-JPCRD-2009",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "SulfurHexafluoride",
    "hvap106": {
     "C": [
@@ -1491,9 +1615,11 @@
      223.555,
      317.13
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003088,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.000469
+    "rel_sigma": 0.01001,
+    "rms_rel_dev": 0.000469,
+    "rms_rel_dev_05_09Tc": 0.000309
    },
    "psat101": {
     "C": [
@@ -1507,13 +1633,16 @@
      223.555,
      318.404
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.002082,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000429
+    "rel_sigma": 0.01001,
+    "rms_rel_dev": 0.000429,
+    "rms_rel_dev_05_09Tc": 0.000305
    }
   },
   "2837-89-0": {
    "eos_ref": "deVries-ICR-1995",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R124",
    "hvap106": {
     "C": [
@@ -1527,9 +1656,11 @@
      120.0,
      393.451
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.0308,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.004378
+    "rel_sigma": 0.01092,
+    "rms_rel_dev": 0.004378,
+    "rms_rel_dev_05_09Tc": 0.002636
    },
    "psat101": {
     "C": [
@@ -1543,13 +1674,16 @@
      120.0,
      395.033
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.005472,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.001127
+    "rel_sigma": 0.01006,
+    "rms_rel_dev": 0.001127,
+    "rms_rel_dev_05_09Tc": 0.000737
    }
   },
   "287-92-3": {
    "eos_ref": "Gedanitz-JCED-2015",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "Cyclopentane",
    "hvap106": {
     "C": [
@@ -1563,9 +1697,11 @@
      179.7,
      509.161
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.024559,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.002668
+    "rel_sigma": 0.01035,
+    "rms_rel_dev": 0.002668,
+    "rms_rel_dev_05_09Tc": 0.001505
    },
    "psat101": {
     "C": [
@@ -1579,13 +1715,16 @@
      179.7,
      511.208
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.00929,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.001497
+    "rel_sigma": 0.01011,
+    "rms_rel_dev": 0.001497,
+    "rms_rel_dev_05_09Tc": 0.000839
    }
   },
   "29118-24-9": {
    "eos_ref": "Thol-IJT-2016-R1234zeE",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R1234ze(E)",
    "hvap106": {
     "C": [
@@ -1599,9 +1738,11 @@
      168.62,
      380.6
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.03099,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.00461
+    "rel_sigma": 0.01101,
+    "rms_rel_dev": 0.00461,
+    "rms_rel_dev_05_09Tc": 0.003071
    },
    "psat101": {
     "C": [
@@ -1615,13 +1756,16 @@
      168.62,
      382.13
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.002447,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000765
+    "rel_sigma": 0.01003,
+    "rms_rel_dev": 0.000765,
+    "rms_rel_dev_05_09Tc": 0.000698
    }
   },
   "29118-25-0": {
    "eos_ref": "Akasaka-JCED-2019",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R1234ze(Z)",
    "hvap106": {
     "C": [
@@ -1635,9 +1779,11 @@
      273.0,
      421.154
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.010341,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001612
+    "rel_sigma": 0.01013,
+    "rms_rel_dev": 0.001612,
+    "rms_rel_dev_05_09Tc": 0.001174
    },
    "psat101": {
     "C": [
@@ -1651,13 +1797,16 @@
      273.0,
      422.847
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003016,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000545
+    "rel_sigma": 0.01001,
+    "rms_rel_dev": 0.000545,
+    "rms_rel_dev_05_09Tc": 0.000347
    }
   },
   "301-00-8": {
    "eos_ref": "Huber-EF-2009",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "MethylLinolenate",
    "hvap106": {
     "C": [
@@ -1671,9 +1820,11 @@
      260.0,
      768.14
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.029521,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.003698
+    "rel_sigma": 0.01066,
+    "rms_rel_dev": 0.003698,
+    "rms_rel_dev_05_09Tc": 0.00202
    },
    "psat101": {
     "C": [
@@ -1687,13 +1838,16 @@
      260.0,
      771.228
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.038227,
-    "rel_sigma": 0.0087,
-    "rms_rel_dev": 0.008698
+    "rel_sigma": 0.01325,
+    "rms_rel_dev": 0.008698,
+    "rms_rel_dev_05_09Tc": 0.00673
    }
   },
   "306-83-2": {
    "eos_ref": "Younglove-JPCRD-1994",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R123",
    "hvap106": {
     "C": [
@@ -1707,9 +1861,11 @@
      166.0,
      454.546
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.026172,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.004338
+    "rel_sigma": 0.0109,
+    "rms_rel_dev": 0.004338,
+    "rms_rel_dev_05_09Tc": 0.002816
    },
    "psat101": {
     "C": [
@@ -1723,13 +1879,16 @@
      166.0,
      456.373
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003648,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000586
+    "rel_sigma": 0.01002,
+    "rms_rel_dev": 0.000586,
+    "rms_rel_dev_05_09Tc": 0.000348
    }
   },
   "353-36-6": {
    "eos_ref": "Wu-IJT-2012",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R161",
    "hvap106": {
     "C": [
@@ -1743,9 +1902,11 @@
      130.0,
      373.374
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.036058,
-    "rel_sigma": 0.00637,
-    "rms_rel_dev": 0.006373
+    "rel_sigma": 0.01186,
+    "rms_rel_dev": 0.006373,
+    "rms_rel_dev_05_09Tc": 0.004523
    },
    "psat101": {
     "C": [
@@ -1759,13 +1920,16 @@
      130.0,
      374.875
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.006699,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.001377
+    "rel_sigma": 0.01009,
+    "rms_rel_dev": 0.001377,
+    "rms_rel_dev_05_09Tc": 0.001057
    }
   },
   "354-33-6": {
    "eos_ref": "Lemmon-JPCRD-2005",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R125",
    "hvap106": {
     "C": [
@@ -1779,9 +1943,11 @@
      172.52,
      337.481
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.013544,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.002424
+    "rel_sigma": 0.01029,
+    "rms_rel_dev": 0.002424,
+    "rms_rel_dev_05_09Tc": 0.002085
    },
    "psat101": {
     "C": [
@@ -1795,13 +1961,16 @@
      172.52,
      338.838
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003851,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000573
+    "rel_sigma": 0.01002,
+    "rms_rel_dev": 0.000573,
+    "rms_rel_dev_05_09Tc": 0.000246
    }
   },
   "355-25-9": {
    "eos_ref": "Gao-2022-CxFy",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "n-Perfluorobutane",
    "hvap106": {
     "C": [
@@ -1815,9 +1984,11 @@
      144.0,
      384.394
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.021055,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.00402
+    "rel_sigma": 0.01078,
+    "rms_rel_dev": 0.00402,
+    "rms_rel_dev_05_09Tc": 0.002931
    },
    "psat101": {
     "C": [
@@ -1831,13 +2002,16 @@
      144.0,
      385.94
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.00669,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.00103
+    "rel_sigma": 0.01005,
+    "rms_rel_dev": 0.00103,
+    "rms_rel_dev_05_09Tc": 0.000574
    }
   },
   "355-42-0": {
    "eos_ref": "Gao-2022-CxFy",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "n-Perfluorohexane",
    "hvap106": {
     "C": [
@@ -1851,9 +2025,11 @@
      187.07,
      445.76
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.005659,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001921
+    "rel_sigma": 0.01018,
+    "rms_rel_dev": 0.001921,
+    "rms_rel_dev_05_09Tc": 0.001579
    },
    "psat101": {
     "C": [
@@ -1867,13 +2043,16 @@
      187.07,
      447.552
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.013333,
-    "rel_sigma": 0.00248,
-    "rms_rel_dev": 0.002477
+    "rel_sigma": 0.0103,
+    "rms_rel_dev": 0.002477,
+    "rms_rel_dev_05_09Tc": 0.001585
    }
   },
   "359-11-5": {
    "eos_ref": "Akasaka-IJR-2020-R1123",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R1123",
    "hvap106": {
     "C": [
@@ -1887,9 +2066,11 @@
      195.15,
      330.071
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.006037,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001685
+    "rel_sigma": 0.01014,
+    "rms_rel_dev": 0.001685,
+    "rms_rel_dev_05_09Tc": 0.001558
    },
    "psat101": {
     "C": [
@@ -1903,13 +2084,16 @@
      195.15,
      331.398
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.00353,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000545
+    "rel_sigma": 0.01001,
+    "rms_rel_dev": 0.000545,
+    "rms_rel_dev_05_09Tc": 0.000258
    }
   },
   "406-58-6": {
    "eos_ref": "Lemmon-JCED-2016-365227",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R365MFC",
    "hvap106": {
     "C": [
@@ -1923,9 +2107,11 @@
      239.0,
      457.703
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.01885,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.002459
+    "rel_sigma": 0.0103,
+    "rms_rel_dev": 0.002459,
+    "rms_rel_dev_05_09Tc": 0.001675
    },
    "psat101": {
     "C": [
@@ -1939,13 +2125,16 @@
      239.0,
      459.543
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.006675,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.001436
+    "rel_sigma": 0.0101,
+    "rms_rel_dev": 0.001436,
+    "rms_rel_dev_05_09Tc": 0.000998
    }
   },
   "420-46-2": {
    "eos_ref": "LemmonJacobsen-JPCRD-2000",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R143a",
    "hvap106": {
     "C": [
@@ -1959,9 +2148,11 @@
      161.34,
      344.128
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.013459,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.002243
+    "rel_sigma": 0.01025,
+    "rms_rel_dev": 0.002243,
+    "rms_rel_dev_05_09Tc": 0.001526
    },
    "psat101": {
     "C": [
@@ -1975,13 +2166,16 @@
      161.34,
      345.511
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003947,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.00059
+    "rel_sigma": 0.01002,
+    "rms_rel_dev": 0.00059,
+    "rms_rel_dev_05_09Tc": 0.000259
    }
   },
   "421-14-7": {
    "eos_ref": "Akasaka-IJR-2012",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "HFE143m",
    "hvap106": {
     "C": [
@@ -1995,9 +2189,11 @@
      240.0,
      376.028
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003931,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001047
+    "rel_sigma": 0.01005,
+    "rms_rel_dev": 0.001047,
+    "rms_rel_dev_05_09Tc": 0.00096
    },
    "psat101": {
     "C": [
@@ -2011,13 +2207,16 @@
      240.0,
      377.54
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.004461,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000749
+    "rel_sigma": 0.01003,
+    "rms_rel_dev": 0.000749,
+    "rms_rel_dev_05_09Tc": 0.000421
    }
   },
   "431-63-0": {
    "eos_ref": "Rui-FPE-2013",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R236EA",
    "hvap106": {
     "C": [
@@ -2031,9 +2230,11 @@
      243.0,
      410.347
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.014289,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.002325
+    "rel_sigma": 0.01027,
+    "rms_rel_dev": 0.002325,
+    "rms_rel_dev_05_09Tc": 0.001942
    },
    "psat101": {
     "C": [
@@ -2047,13 +2248,16 @@
      243.0,
      411.997
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.00231,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000368
+    "rel_sigma": 0.01001,
+    "rms_rel_dev": 0.000368,
+    "rms_rel_dev_05_09Tc": 0.000196
    }
   },
   "431-89-0": {
    "eos_ref": "Lemmon-JCED-2016-365227",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R227EA",
    "hvap106": {
     "C": [
@@ -2067,9 +2271,11 @@
      146.35,
      373.026
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.035343,
-    "rel_sigma": 0.00524,
-    "rms_rel_dev": 0.005235
+    "rel_sigma": 0.01129,
+    "rms_rel_dev": 0.005235,
+    "rms_rel_dev_05_09Tc": 0.003501
    },
    "psat101": {
     "C": [
@@ -2083,13 +2289,16 @@
      146.35,
      374.525
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.004133,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000603
+    "rel_sigma": 0.01002,
+    "rms_rel_dev": 0.000603,
+    "rms_rel_dev_05_09Tc": 0.000208
    }
   },
   "460-73-1": {
    "eos_ref": "Akasaka-JPCRD-2015-R245fa",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R245fa",
    "hvap106": {
     "C": [
@@ -2103,9 +2312,11 @@
      171.05,
      424.875
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.044398,
-    "rel_sigma": 0.00563,
-    "rms_rel_dev": 0.00563
+    "rel_sigma": 0.01148,
+    "rms_rel_dev": 0.00563,
+    "rms_rel_dev_05_09Tc": 0.003388
    },
    "psat101": {
     "C": [
@@ -2119,13 +2330,16 @@
      171.05,
      426.583
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.004378,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000695
+    "rel_sigma": 0.01002,
+    "rms_rel_dev": 0.000695,
+    "rms_rel_dev_05_09Tc": 0.00036
    }
   },
   "463-58-1": {
    "eos_ref": "Lemmon-JCED-2006",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "CarbonylSulfide",
    "hvap106": {
     "C": [
@@ -2139,9 +2353,11 @@
      134.3,
      376.876
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.006617,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001974
+    "rel_sigma": 0.01019,
+    "rms_rel_dev": 0.001974,
+    "rms_rel_dev_05_09Tc": 0.001355
    },
    "psat101": {
     "C": [
@@ -2155,13 +2371,16 @@
      134.3,
      378.391
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.0037,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.001116
+    "rel_sigma": 0.01006,
+    "rms_rel_dev": 0.001116,
+    "rms_rel_dev_05_09Tc": 0.000959
    }
   },
   "463-82-1": {
    "eos_ref": "Lemmon-JCED-2006",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "Neopentane",
    "hvap106": {
     "C": [
@@ -2175,9 +2394,11 @@
      256.6,
      431.571
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.008376,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001507
+    "rel_sigma": 0.01011,
+    "rms_rel_dev": 0.001507,
+    "rms_rel_dev_05_09Tc": 0.001243
    },
    "psat101": {
     "C": [
@@ -2191,13 +2412,16 @@
      256.6,
      433.306
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003512,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000629
+    "rel_sigma": 0.01002,
+    "rms_rel_dev": 0.000629,
+    "rms_rel_dev_05_09Tc": 0.000362
    }
   },
   "540-97-6": {
    "eos_ref": "Colonna-FPE-2008",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "D6",
    "hvap106": {
     "C": [
@@ -2211,9 +2435,11 @@
      270.2,
      639.301
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.039591,
-    "rel_sigma": 0.00585,
-    "rms_rel_dev": 0.005851
+    "rel_sigma": 0.01159,
+    "rms_rel_dev": 0.005851,
+    "rms_rel_dev_05_09Tc": 0.00369
    },
    "psat101": {
     "C": [
@@ -2227,13 +2453,16 @@
      270.2,
      645.113
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.010237,
-    "rel_sigma": 0.00285,
-    "rms_rel_dev": 0.002853
+    "rel_sigma": 0.0104,
+    "rms_rel_dev": 0.002853,
+    "rms_rel_dev_05_09Tc": 0.002461
    }
   },
   "541-02-6": {
    "eos_ref": "Thol-FPE-2019-siloxanes",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "D5",
    "hvap106": {
     "C": [
@@ -2247,9 +2476,11 @@
      226.0,
      612.117
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.046714,
-    "rel_sigma": 0.0075,
-    "rms_rel_dev": 0.007503
+    "rel_sigma": 0.0125,
+    "rms_rel_dev": 0.007503,
+    "rms_rel_dev_05_09Tc": 0.005114
    },
    "psat101": {
     "C": [
@@ -2263,13 +2494,16 @@
      226.0,
      617.682
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.009866,
-    "rel_sigma": 0.0022,
-    "rms_rel_dev": 0.002196
+    "rel_sigma": 0.01024,
+    "rms_rel_dev": 0.002196,
+    "rms_rel_dev_05_09Tc": 0.001725
    }
   },
   "556-67-2": {
    "eos_ref": "Thol-JCED-2016-D4",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "D4",
    "hvap106": {
     "C": [
@@ -2283,9 +2517,11 @@
      290.25,
      583.568
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.017475,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.003583
+    "rel_sigma": 0.01062,
+    "rms_rel_dev": 0.003583,
+    "rms_rel_dev_05_09Tc": 0.002985
    },
    "psat101": {
     "C": [
@@ -2299,13 +2535,16 @@
      290.25,
      585.914
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.008731,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.001529
+    "rel_sigma": 0.01012,
+    "rms_rel_dev": 0.001529,
+    "rms_rel_dev_05_09Tc": 0.000861
    }
   },
   "590-18-1": {
    "eos_ref": "Lemmon-FPE-2005",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "cis-2-Butene",
    "hvap106": {
     "C": [
@@ -2319,9 +2558,11 @@
      134.3,
      433.571
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.029026,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.004242
+    "rel_sigma": 0.01086,
+    "rms_rel_dev": 0.004242,
+    "rms_rel_dev_05_09Tc": 0.002478
    },
    "psat101": {
     "C": [
@@ -2335,13 +2576,16 @@
      134.3,
      435.314
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003603,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000717
+    "rel_sigma": 0.01003,
+    "rms_rel_dev": 0.000717,
+    "rms_rel_dev_05_09Tc": 0.000554
    }
   },
   "593-53-3": {
    "eos_ref": "Lemmon-JCED-2006",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R41",
    "hvap106": {
     "C": [
@@ -2355,9 +2599,11 @@
      129.82,
      315.693
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.001926,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.000524
+    "rel_sigma": 0.01001,
+    "rms_rel_dev": 0.000524,
+    "rms_rel_dev_05_09Tc": 0.000366
    },
    "psat101": {
     "C": [
@@ -2371,13 +2617,16 @@
      129.82,
      316.962
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.006089,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000996
+    "rel_sigma": 0.01005,
+    "rms_rel_dev": 0.000996,
+    "rms_rel_dev_05_09Tc": 0.000556
    }
   },
   "60-29-7": {
    "eos_ref": "Thol-IJT-2014",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "DiethylEther",
    "hvap106": {
     "C": [
@@ -2391,9 +2640,11 @@
      270.0,
      465.56
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.007953,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.000862
+    "rel_sigma": 0.01004,
+    "rms_rel_dev": 0.000862,
+    "rms_rel_dev_05_09Tc": 0.000481
    },
    "psat101": {
     "C": [
@@ -2407,13 +2658,16 @@
      270.0,
      467.432
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.004148,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000983
+    "rel_sigma": 0.01005,
+    "rms_rel_dev": 0.000983,
+    "rms_rel_dev_05_09Tc": 0.000667
    }
   },
   "616-38-6": {
    "eos_ref": "Zhou-JPCRD-2011",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "DimethylCarbonate",
    "hvap106": {
     "C": [
@@ -2427,9 +2681,11 @@
      277.06,
      554.215
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.008219,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.000818
+    "rel_sigma": 0.01003,
+    "rms_rel_dev": 0.000818,
+    "rms_rel_dev_05_09Tc": 0.000296
    },
    "psat101": {
     "C": [
@@ -2443,13 +2699,16 @@
      277.06,
      556.443
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.009315,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.00182
+    "rel_sigma": 0.01016,
+    "rms_rel_dev": 0.00182,
+    "rms_rel_dev_05_09Tc": 0.001156
    }
   },
   "624-64-6": {
    "eos_ref": "Lemmon-FPE-2005",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "trans-2-Butene",
    "hvap106": {
     "C": [
@@ -2463,9 +2722,11 @@
      167.6,
      426.467
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.010778,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001713
+    "rel_sigma": 0.01015,
+    "rms_rel_dev": 0.001713,
+    "rms_rel_dev_05_09Tc": 0.001133
    },
    "psat101": {
     "C": [
@@ -2479,13 +2740,16 @@
      167.6,
      428.182
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.006833,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.001159
+    "rel_sigma": 0.01007,
+    "rms_rel_dev": 0.001159,
+    "rms_rel_dev_05_09Tc": 0.000655
    }
   },
   "630-08-0": {
    "eos_ref": "Lemmon-JCED-2006",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "CarbonMonoxide",
    "hvap106": {
     "C": [
@@ -2499,9 +2763,11 @@
      68.16,
      132.196
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003314,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.000859
+    "rel_sigma": 0.01004,
+    "rms_rel_dev": 0.000859,
+    "rms_rel_dev_05_09Tc": 0.000776
    },
    "psat101": {
     "C": [
@@ -2515,13 +2781,16 @@
      68.16,
      132.727
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.002643,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000432
+    "rel_sigma": 0.01001,
+    "rms_rel_dev": 0.000432,
+    "rms_rel_dev_05_09Tc": 0.000218
    }
   },
   "64-17-5": {
    "eos_ref": "Schroeder-JPCRD-2014",
+   "eos_uncertainty_source": "Schroeder, Penoncello and Schroeder, J. Phys. Chem. Ref. Data 43, 043102 (2014), abstract: vapor pressure and saturated vapor density within +-1 % at 300 K and above (higher near the triple point). No Hvap uncertainty stated, so the vapor pressure value is used. Calorimetric Hvap at the normal boiling point (NIST WebBook: 38.56, 38.7, 38.8 kJ/mol) sits 0.9 to 1.5 % below the EOS, consistent with this.",
    "fluid": "Ethanol",
    "hvap106": {
     "C": [
@@ -2535,9 +2804,11 @@
      159.1,
      509.562
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.016831,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.004405
+    "rel_sigma": 0.01093,
+    "rms_rel_dev": 0.004405,
+    "rms_rel_dev_05_09Tc": 0.003824
    },
    "psat101": {
     "C": [
@@ -2551,13 +2822,16 @@
      159.1,
      514.195
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.014244,
-    "rel_sigma": 0.00268,
-    "rms_rel_dev": 0.002676
+    "rel_sigma": 0.01035,
+    "rms_rel_dev": 0.002676,
+    "rms_rel_dev_05_09Tc": 0.001995
    }
   },
   "66711-86-2": {
    "eos_ref": "Akasaka-IJT-2023",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R1336mzz(E)",
    "hvap106": {
     "C": [
@@ -2571,9 +2845,11 @@
      200.15,
      401.512
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.020893,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.004616
+    "rel_sigma": 0.01101,
+    "rms_rel_dev": 0.004616,
+    "rms_rel_dev_05_09Tc": 0.003993
    },
    "psat101": {
     "C": [
@@ -2587,13 +2863,16 @@
      200.15,
      403.126
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003379,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.00076
+    "rel_sigma": 0.01003,
+    "rms_rel_dev": 0.00076,
+    "rms_rel_dev_05_09Tc": 0.000647
    }
   },
   "67-56-1": {
    "eos_ref": "deReuck-BOOK-1993",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "Methanol",
    "hvap106": {
     "C": [
@@ -2607,9 +2886,11 @@
      175.61,
      510.813
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.017297,
-    "rel_sigma": 0.0051,
-    "rms_rel_dev": 0.005102
+    "rel_sigma": 0.01123,
+    "rms_rel_dev": 0.005102,
+    "rms_rel_dev_05_09Tc": 0.004167
    },
    "psat101": {
     "C": [
@@ -2623,13 +2904,16 @@
      175.61,
      512.866
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.014171,
-    "rel_sigma": 0.00313,
-    "rms_rel_dev": 0.003125
+    "rel_sigma": 0.01048,
+    "rms_rel_dev": 0.003125,
+    "rms_rel_dev_05_09Tc": 0.002311
    }
   },
   "67-64-1": {
    "eos_ref": "Lemmon-JCED-2006",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "Acetone",
    "hvap106": {
     "C": [
@@ -2643,9 +2927,11 @@
      178.5,
      505.56
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.038917,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.004932
+    "rel_sigma": 0.01115,
+    "rms_rel_dev": 0.004932,
+    "rms_rel_dev_05_09Tc": 0.002912
    },
    "psat101": {
     "C": [
@@ -2659,13 +2945,16 @@
      178.5,
      507.592
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.00595,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.001123
+    "rel_sigma": 0.01006,
+    "rms_rel_dev": 0.001123,
+    "rms_rel_dev_05_09Tc": 0.000717
    }
   },
   "677-21-4": {
    "eos_ref": "Akasaka-IJT-2025-R1243zf",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R1243zf",
    "hvap106": {
     "C": [
@@ -2679,9 +2968,11 @@
      122.35,
      373.161
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.037265,
-    "rel_sigma": 0.00528,
-    "rms_rel_dev": 0.005276
+    "rel_sigma": 0.01131,
+    "rms_rel_dev": 0.005276,
+    "rms_rel_dev_05_09Tc": 0.003106
    },
    "psat101": {
     "C": [
@@ -2695,13 +2986,16 @@
      122.35,
      376.553
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.002348,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.00055
+    "rel_sigma": 0.01002,
+    "rms_rel_dev": 0.00055,
+    "rms_rel_dev_05_09Tc": 0.000479
    }
   },
   "678-26-2": {
    "eos_ref": "Gao-2022-CxFy",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "n-Perfluoropentane",
    "hvap106": {
     "C": [
@@ -2715,9 +3009,11 @@
      148.21,
      418.895
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003657,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001203
+    "rel_sigma": 0.01007,
+    "rms_rel_dev": 0.001203,
+    "rms_rel_dev_05_09Tc": 0.000997
    },
    "psat101": {
     "C": [
@@ -2731,13 +3027,16 @@
      148.21,
      420.579
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.01506,
-    "rel_sigma": 0.00353,
-    "rms_rel_dev": 0.003527
+    "rel_sigma": 0.0106,
+    "rms_rel_dev": 0.003527,
+    "rms_rel_dev_05_09Tc": 0.002643
    }
   },
   "679-86-7": {
    "eos_ref": "Zhou-IJT-2016-R245ca",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R245ca",
    "hvap106": {
     "C": [
@@ -2751,9 +3050,11 @@
      196.0,
      445.332
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.0045,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.0013
+    "rel_sigma": 0.01008,
+    "rms_rel_dev": 0.0013,
+    "rms_rel_dev_05_09Tc": 0.001149
    },
    "psat101": {
     "C": [
@@ -2767,13 +3068,16 @@
      196.0,
      447.122
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003562,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.001091
+    "rel_sigma": 0.01006,
+    "rms_rel_dev": 0.001091,
+    "rms_rel_dev_05_09Tc": 0.000996
    }
   },
   "690-39-1": {
    "eos_ref": "Pan-FPE-2012",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R236FA",
    "hvap106": {
     "C": [
@@ -2787,9 +3091,11 @@
      179.6,
      396.08
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.022866,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.004022
+    "rel_sigma": 0.01078,
+    "rms_rel_dev": 0.004022,
+    "rms_rel_dev_05_09Tc": 0.002831
    },
    "psat101": {
     "C": [
@@ -2803,13 +3109,16 @@
      179.6,
      397.672
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.005064,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000837
+    "rel_sigma": 0.01003,
+    "rms_rel_dev": 0.000837,
+    "rms_rel_dev_05_09Tc": 0.000447
    }
   },
   "692-49-9": {
    "eos_ref": "McLinden-JCED-2020-R1336mzzZ",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R1336mzz(Z)",
    "hvap106": {
     "C": [
@@ -2823,9 +3132,11 @@
      182.65,
      442.277
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.025169,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.003824
+    "rel_sigma": 0.01071,
+    "rms_rel_dev": 0.003824,
+    "rms_rel_dev_05_09Tc": 0.002622
    },
    "psat101": {
     "C": [
@@ -2839,13 +3150,16 @@
      182.65,
      444.055
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.004377,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000645
+    "rel_sigma": 0.01002,
+    "rms_rel_dev": 0.000645,
+    "rms_rel_dev_05_09Tc": 0.000285
    }
   },
   "71-43-2": {
    "eos_ref": "Thol-HTHP-2012",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "Benzene",
    "hvap106": {
     "C": [
@@ -2859,9 +3173,11 @@
      278.674,
      559.21
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.010847,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.00141
+    "rel_sigma": 0.0101,
+    "rms_rel_dev": 0.00141,
+    "rms_rel_dev_05_09Tc": 0.00099
    },
    "psat101": {
     "C": [
@@ -2875,13 +3191,16 @@
      278.674,
      561.458
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003463,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000609
+    "rel_sigma": 0.01002,
+    "rms_rel_dev": 0.000609,
+    "rms_rel_dev_05_09Tc": 0.000355
    }
   },
   "74-82-8": {
    "eos_ref": "Setzmann-JPCRD-1991",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "Methane",
    "hvap106": {
     "C": [
@@ -2895,9 +3214,11 @@
      90.694,
      189.611
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.001034,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.000442
+    "rel_sigma": 0.01001,
+    "rms_rel_dev": 0.000442,
+    "rms_rel_dev_05_09Tc": 0.000355
    },
    "psat101": {
     "C": [
@@ -2911,13 +3232,16 @@
      90.694,
      190.373
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.002659,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000438
+    "rel_sigma": 0.01001,
+    "rms_rel_dev": 0.000438,
+    "rms_rel_dev_05_09Tc": 0.000221
    }
   },
   "74-84-0": {
    "eos_ref": "Buecker-JPCRD-2006",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "Ethane",
    "hvap106": {
     "C": [
@@ -2931,9 +3255,11 @@
      90.368,
      303.795
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.012215,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.0015
+    "rel_sigma": 0.01011,
+    "rms_rel_dev": 0.0015,
+    "rms_rel_dev_05_09Tc": 0.000709
    },
    "psat101": {
     "C": [
@@ -2947,13 +3273,16 @@
      90.368,
      305.017
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003873,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000931
+    "rel_sigma": 0.01004,
+    "rms_rel_dev": 0.000931,
+    "rms_rel_dev_05_09Tc": 0.00048
    }
   },
   "74-85-1": {
    "eos_ref": "Smukala-JPCRD-2000",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "Ethylene",
    "hvap106": {
     "C": [
@@ -2967,9 +3296,11 @@
      103.989,
      280.938
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.013457,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001809
+    "rel_sigma": 0.01016,
+    "rms_rel_dev": 0.001809,
+    "rms_rel_dev_05_09Tc": 0.001152
    },
    "psat101": {
     "C": [
@@ -2983,13 +3314,16 @@
      103.989,
      282.068
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.001795,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.0005
+    "rel_sigma": 0.01001,
+    "rms_rel_dev": 0.0005,
+    "rms_rel_dev_05_09Tc": 0.00047
    }
   },
   "74-87-3": {
    "eos_ref": "Thol-IJT-2014",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R40",
    "hvap106": {
     "C": [
@@ -3003,9 +3337,11 @@
      230.0,
      416.533
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.019228,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.002482
+    "rel_sigma": 0.0103,
+    "rms_rel_dev": 0.002482,
+    "rms_rel_dev_05_09Tc": 0.001483
    },
    "psat101": {
     "C": [
@@ -3019,13 +3355,16 @@
      230.0,
      418.207
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.000729,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000176
+    "rel_sigma": 0.01,
+    "rms_rel_dev": 0.000176,
+    "rms_rel_dev_05_09Tc": 0.000188
    }
   },
   "74-98-6": {
    "eos_ref": "Lemmon-JCED-2009",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "n-Propane",
    "hvap106": {
     "C": [
@@ -3039,9 +3378,11 @@
      85.525,
      368.041
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.022692,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.0028
+    "rel_sigma": 0.01038,
+    "rms_rel_dev": 0.0028,
+    "rms_rel_dev_05_09Tc": 0.001542
    },
    "psat101": {
     "C": [
@@ -3055,13 +3396,16 @@
      85.525,
      369.52
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.006649,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.00191
+    "rel_sigma": 0.01018,
+    "rms_rel_dev": 0.00191,
+    "rms_rel_dev_05_09Tc": 0.001249
    }
   },
   "74-99-7": {
    "eos_ref": "Polt-CT-1992",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "Propyne",
    "hvap106": {
     "C": [
@@ -3075,9 +3419,11 @@
      273.0,
      400.688
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.010915,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001415
+    "rel_sigma": 0.0101,
+    "rms_rel_dev": 0.001415,
+    "rms_rel_dev_05_09Tc": 0.000719
    },
    "psat101": {
     "C": [
@@ -3091,13 +3437,16 @@
      273.0,
      402.298
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.001412,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.00023
+    "rel_sigma": 0.01,
+    "rms_rel_dev": 0.00023,
+    "rms_rel_dev_05_09Tc": 0.000122
    }
   },
   "7439-90-9": {
    "eos_ref": "Lemmon-JCED-2006",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "Krypton",
    "hvap106": {
     "C": [
@@ -3111,9 +3460,11 @@
      115.77,
      208.432
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.009169,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001131
+    "rel_sigma": 0.01006,
+    "rms_rel_dev": 0.001131,
+    "rms_rel_dev_05_09Tc": 0.000808
    },
    "psat101": {
     "C": [
@@ -3127,13 +3478,16 @@
      115.77,
      209.27
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.002722,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000529
+    "rel_sigma": 0.01001,
+    "rms_rel_dev": 0.000529,
+    "rms_rel_dev_05_09Tc": 0.000318
    }
   },
   "7440-01-9": {
    "eos_ref": "Thol-JPCRD-2019-Neon",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "Neon",
    "hvap106": {
     "C": [
@@ -3147,9 +3501,11 @@
      24.56,
      44.178
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.009368,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001094
+    "rel_sigma": 0.01006,
+    "rms_rel_dev": 0.001094,
+    "rms_rel_dev_05_09Tc": 0.000748
    },
    "psat101": {
     "C": [
@@ -3163,13 +3519,16 @@
      24.56,
      44.356
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.001916,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.00031
+    "rel_sigma": 0.01,
+    "rms_rel_dev": 0.00031,
+    "rms_rel_dev_05_09Tc": 0.000164
    }
   },
   "7440-37-1": {
    "eos_ref": "Tegeler-JPCRD-1999",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "Argon",
    "hvap106": {
     "C": [
@@ -3183,9 +3542,11 @@
      83.806,
      149.934
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003815,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.00047
+    "rel_sigma": 0.01001,
+    "rms_rel_dev": 0.00047,
+    "rms_rel_dev_05_09Tc": 0.000189
    },
    "psat101": {
     "C": [
@@ -3199,13 +3560,16 @@
      83.806,
      150.536
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.002182,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000394
+    "rel_sigma": 0.01001,
+    "rms_rel_dev": 0.000394,
+    "rms_rel_dev_05_09Tc": 0.000221
    }
   },
   "7440-59-7": {
    "eos_ref": "OrtizVega-NISTIR-2023",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "Helium",
    "hvap106": {
     "C": [
@@ -3219,9 +3583,11 @@
      2.177,
      5.169
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.042357,
-    "rel_sigma": 0.0081,
-    "rms_rel_dev": 0.008104
+    "rel_sigma": 0.01287,
+    "rms_rel_dev": 0.008104,
+    "rms_rel_dev_05_09Tc": 0.006249
    },
    "psat101": {
     "C": [
@@ -3235,13 +3601,16 @@
      2.177,
      5.19
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.001758,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000355
+    "rel_sigma": 0.01001,
+    "rms_rel_dev": 0.000355,
+    "rms_rel_dev_05_09Tc": 0.000252
    }
   },
   "7440-63-3": {
    "eos_ref": "Lemmon-JCED-2006",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "Xenon",
    "hvap106": {
     "C": [
@@ -3255,9 +3624,11 @@
      161.4,
      288.284
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.004911,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.000535
+    "rel_sigma": 0.01001,
+    "rms_rel_dev": 0.000535,
+    "rms_rel_dev_05_09Tc": 0.000339
    },
    "psat101": {
     "C": [
@@ -3271,13 +3642,16 @@
      161.4,
      289.443
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.002868,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.00054
+    "rel_sigma": 0.01001,
+    "rms_rel_dev": 0.00054,
+    "rms_rel_dev_05_09Tc": 0.000318
    }
   },
   "7446-09-5": {
    "eos_ref": "Gao-JCED-2016",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "SulfurDioxide",
    "hvap106": {
     "C": [
@@ -3291,9 +3665,11 @@
      197.7,
      428.487
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.005415,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.000658
+    "rel_sigma": 0.01002,
+    "rms_rel_dev": 0.000658,
+    "rms_rel_dev_05_09Tc": 0.000331
    },
    "psat101": {
     "C": [
@@ -3307,13 +3683,16 @@
      197.7,
      430.209
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003782,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000589
+    "rel_sigma": 0.01002,
+    "rms_rel_dev": 0.000589,
+    "rms_rel_dev_05_09Tc": 0.000293
    }
   },
   "75-01-4": {
    "eos_ref": "Thol-IJT-2022-VinylChloride",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "VinylChloride",
    "hvap106": {
     "C": [
@@ -3327,9 +3706,11 @@
      119.31,
      422.875
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.049325,
-    "rel_sigma": 0.00589,
-    "rms_rel_dev": 0.005885
+    "rel_sigma": 0.0116,
+    "rms_rel_dev": 0.005885,
+    "rms_rel_dev_05_09Tc": 0.002751
    },
    "psat101": {
     "C": [
@@ -3343,13 +3724,16 @@
      119.31,
      424.575
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.007426,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.001351
+    "rel_sigma": 0.01009,
+    "rms_rel_dev": 0.001351,
+    "rms_rel_dev_05_09Tc": 0.000932
    }
   },
   "75-10-5": {
    "eos_ref": "TillnerRoth-JPCRD-1997",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R32",
    "hvap106": {
     "C": [
@@ -3363,9 +3747,11 @@
      136.34,
      349.499
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.027741,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.003569
+    "rel_sigma": 0.01062,
+    "rms_rel_dev": 0.003569,
+    "rms_rel_dev_05_09Tc": 0.002179
    },
    "psat101": {
     "C": [
@@ -3379,13 +3765,16 @@
      136.34,
      350.904
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.004275,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000623
+    "rel_sigma": 0.01002,
+    "rms_rel_dev": 0.000623,
+    "rms_rel_dev_05_09Tc": 0.000265
    }
   },
   "75-19-4": {
    "eos_ref": "Polt-CT-1992",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "CycloPropane",
    "hvap106": {
     "C": [
@@ -3399,9 +3788,11 @@
      273.0,
      396.699
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.006195,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001607
+    "rel_sigma": 0.01016,
+    "rms_rel_dev": 0.001607,
+    "rms_rel_dev_05_09Tc": 0.001792
    },
    "psat101": {
     "C": [
@@ -3415,13 +3806,16 @@
      273.0,
      398.293
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.001439,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000286
+    "rel_sigma": 0.01,
+    "rms_rel_dev": 0.000286,
+    "rms_rel_dev_05_09Tc": 0.000223
    }
   },
   "75-21-8": {
    "eos_ref": "Thol-CES-2015,Thol-CES-2015-CORR,Thol-THESIS-2015",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "EthyleneOxide",
    "hvap106": {
     "C": [
@@ -3435,9 +3829,11 @@
      160.65,
      466.575
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.015033,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.002227
+    "rel_sigma": 0.01024,
+    "rms_rel_dev": 0.002227,
+    "rms_rel_dev_05_09Tc": 0.001221
    },
    "psat101": {
     "C": [
@@ -3451,13 +3847,16 @@
      160.65,
      468.451
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.001949,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000298
+    "rel_sigma": 0.01,
+    "rms_rel_dev": 0.000298,
+    "rms_rel_dev_05_09Tc": 0.000196
    }
   },
   "75-28-5": {
    "eos_ref": "Buecker-JPCRD-2006B",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "IsoButane",
    "hvap106": {
     "C": [
@@ -3471,9 +3870,11 @@
      113.73,
      405.771
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.032879,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.004017
+    "rel_sigma": 0.01078,
+    "rms_rel_dev": 0.004017,
+    "rms_rel_dev_05_09Tc": 0.00218
    },
    "psat101": {
     "C": [
@@ -3487,13 +3888,16 @@
      113.73,
      407.402
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.007603,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.001832
+    "rel_sigma": 0.01017,
+    "rms_rel_dev": 0.001832,
+    "rms_rel_dev_05_09Tc": 0.001255
    }
   },
   "75-37-6": {
    "eos_ref": "Outcalt-JPCRD-1996-R152A",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R152A",
    "hvap106": {
     "C": [
@@ -3507,9 +3911,11 @@
      154.56,
      384.479
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.013648,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.002882
+    "rel_sigma": 0.01041,
+    "rms_rel_dev": 0.002882,
+    "rms_rel_dev_05_09Tc": 0.002118
    },
    "psat101": {
     "C": [
@@ -3523,13 +3929,16 @@
      154.56,
      386.025
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003896,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000653
+    "rel_sigma": 0.01002,
+    "rms_rel_dev": 0.000653,
+    "rms_rel_dev_05_09Tc": 0.000442
    }
   },
   "75-38-7": {
    "eos_ref": "Akasaka-IJT-2026-R1132a",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R1132a",
    "hvap106": {
     "C": [
@@ -3543,9 +3952,11 @@
      111.0,
      301.107
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.004097,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.00151
+    "rel_sigma": 0.01011,
+    "rms_rel_dev": 0.00151,
+    "rms_rel_dev_05_09Tc": 0.001239
    },
    "psat101": {
     "C": [
@@ -3559,13 +3970,16 @@
      111.0,
      302.317
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.006049,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000875
+    "rel_sigma": 0.01004,
+    "rms_rel_dev": 0.000875,
+    "rms_rel_dev_05_09Tc": 0.000397
    }
   },
   "75-43-4": {
    "eos_ref": "Platzer-BOOK-1990",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R21",
    "hvap106": {
     "C": [
@@ -3579,9 +3993,11 @@
      200.0,
      450.457
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.024659,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.003425
+    "rel_sigma": 0.01057,
+    "rms_rel_dev": 0.003425,
+    "rms_rel_dev_05_09Tc": 0.002444
    },
    "psat101": {
     "C": [
@@ -3595,13 +4011,16 @@
      200.0,
      452.267
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.009181,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.001927
+    "rel_sigma": 0.01018,
+    "rms_rel_dev": 0.001927,
+    "rms_rel_dev_05_09Tc": 0.001482
    }
   },
   "75-45-6": {
    "eos_ref": "Kamei-IJT-1995",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R22",
    "hvap106": {
     "C": [
@@ -3615,9 +4034,11 @@
      115.73,
      367.449
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.033245,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.004631
+    "rel_sigma": 0.01102,
+    "rms_rel_dev": 0.004631,
+    "rms_rel_dev_05_09Tc": 0.002936
    },
    "psat101": {
     "C": [
@@ -3631,13 +4052,16 @@
      115.73,
      368.926
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.001325,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.00084
+    "rel_sigma": 0.01004,
+    "rms_rel_dev": 0.00084,
+    "rms_rel_dev_05_09Tc": 0.000907
    }
   },
   "75-46-7": {
    "eos_ref": "Penoncello-JPCRD-2003",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R23",
    "hvap106": {
     "C": [
@@ -3651,9 +4075,11 @@
      118.02,
      297.797
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.011174,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.002037
+    "rel_sigma": 0.01021,
+    "rms_rel_dev": 0.002037,
+    "rms_rel_dev_05_09Tc": 0.001436
    },
    "psat101": {
     "C": [
@@ -3667,13 +4093,16 @@
      118.02,
      298.994
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.004583,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000726
+    "rel_sigma": 0.01003,
+    "rms_rel_dev": 0.000726,
+    "rms_rel_dev_05_09Tc": 0.000314
    }
   },
   "75-68-3": {
    "eos_ref": "Lemmon-JCED-2006",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R142b",
    "hvap106": {
     "C": [
@@ -3687,9 +4116,11 @@
      142.72,
      408.209
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.024759,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.004024
+    "rel_sigma": 0.01078,
+    "rms_rel_dev": 0.004024,
+    "rms_rel_dev_05_09Tc": 0.002649
    },
    "psat101": {
     "C": [
@@ -3703,13 +4134,16 @@
      142.72,
      409.85
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.005164,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000774
+    "rel_sigma": 0.01003,
+    "rms_rel_dev": 0.000774,
+    "rms_rel_dev_05_09Tc": 0.000426
    }
   },
   "75-69-4": {
    "eos_ref": "Jacobsen-FPE-1992",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R11",
    "hvap106": {
     "C": [
@@ -3723,9 +4157,11 @@
      162.68,
      468.754
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.029962,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.003877
+    "rel_sigma": 0.01073,
+    "rms_rel_dev": 0.003877,
+    "rms_rel_dev_05_09Tc": 0.002588
    },
    "psat101": {
     "C": [
@@ -3739,13 +4175,16 @@
      162.68,
      470.639
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.002152,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000675
+    "rel_sigma": 0.01002,
+    "rms_rel_dev": 0.000675,
+    "rms_rel_dev_05_09Tc": 0.000673
    }
   },
   "75-71-8": {
    "eos_ref": "Marx-BOOK-1992",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R12",
    "hvap106": {
     "C": [
@@ -3759,9 +4198,11 @@
      116.099,
      383.194
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.02827,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.004195
+    "rel_sigma": 0.01084,
+    "rms_rel_dev": 0.004195,
+    "rms_rel_dev_05_09Tc": 0.002387
    },
    "psat101": {
     "C": [
@@ -3775,13 +4216,16 @@
      116.099,
      384.735
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.00562,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.001322
+    "rel_sigma": 0.01009,
+    "rms_rel_dev": 0.001322,
+    "rms_rel_dev_05_09Tc": 0.00115
    }
   },
   "75-73-0": {
    "eos_ref": "Platzer-BOOK-1990",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R14",
    "hvap106": {
     "C": [
@@ -3795,9 +4239,11 @@
      120.0,
      226.259
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.009704,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001062
+    "rel_sigma": 0.01006,
+    "rms_rel_dev": 0.001062,
+    "rms_rel_dev_05_09Tc": 0.000595
    },
    "psat101": {
     "C": [
@@ -3811,13 +4257,16 @@
      120.0,
      227.169
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.004858,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000821
+    "rel_sigma": 0.01003,
+    "rms_rel_dev": 0.000821,
+    "rms_rel_dev_05_09Tc": 0.000474
    }
   },
   "754-12-1": {
    "eos_ref": "Lemmon-IJT-2022",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R1234yf",
    "hvap106": {
     "C": [
@@ -3831,9 +4280,11 @@
      121.6,
      366.011
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.033063,
-    "rel_sigma": 0.00556,
-    "rms_rel_dev": 0.005563
+    "rel_sigma": 0.01144,
+    "rms_rel_dev": 0.005563,
+    "rms_rel_dev_05_09Tc": 0.003478
    },
    "psat101": {
     "C": [
@@ -3847,13 +4298,16 @@
      121.6,
      367.482
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.008247,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.001556
+    "rel_sigma": 0.01012,
+    "rms_rel_dev": 0.001556,
+    "rms_rel_dev_05_09Tc": 0.001154
    }
   },
   "756-13-8": {
    "eos_ref": "McLinden-JCED-2015-Novec649",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "Novec649",
    "hvap106": {
     "C": [
@@ -3867,9 +4321,11 @@
      165.0,
      437.392
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.034415,
-    "rel_sigma": 0.00565,
-    "rms_rel_dev": 0.005654
+    "rel_sigma": 0.01149,
+    "rms_rel_dev": 0.005654,
+    "rms_rel_dev_05_09Tc": 0.003844
    },
    "psat101": {
     "C": [
@@ -3883,13 +4339,16 @@
      165.0,
      441.368
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.004594,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.001174
+    "rel_sigma": 0.01007,
+    "rms_rel_dev": 0.001174,
+    "rms_rel_dev_05_09Tc": 0.000895
    }
   },
   "76-13-1": {
    "eos_ref": "Marx-BOOK-1992",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R113",
    "hvap106": {
     "C": [
@@ -3903,9 +4362,11 @@
      236.93,
      484.774
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.019783,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.003069
+    "rel_sigma": 0.01046,
+    "rms_rel_dev": 0.003069,
+    "rms_rel_dev_05_09Tc": 0.002189
    },
    "psat101": {
     "C": [
@@ -3919,13 +4380,16 @@
      236.93,
      486.723
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003206,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.00053
+    "rel_sigma": 0.01001,
+    "rms_rel_dev": 0.00053,
+    "rms_rel_dev_05_09Tc": 0.000326
    }
   },
   "76-14-2": {
    "eos_ref": "Platzer-BOOK-1990",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R114",
    "hvap106": {
     "C": [
@@ -3939,9 +4403,11 @@
      273.15,
      418.505
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.006769,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.000985
+    "rel_sigma": 0.01005,
+    "rms_rel_dev": 0.000985,
+    "rms_rel_dev_05_09Tc": 0.000675
    },
    "psat101": {
     "C": [
@@ -3955,13 +4421,16 @@
      273.15,
      420.187
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.001562,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000346
+    "rel_sigma": 0.01001,
+    "rms_rel_dev": 0.000346,
+    "rms_rel_dev_05_09Tc": 0.00023
    }
   },
   "76-15-3": {
    "eos_ref": "Lemmon-JCED-2016-365227",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R115",
    "hvap106": {
     "C": [
@@ -3975,9 +4444,11 @@
      173.57,
      351.336
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003714,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001039
+    "rel_sigma": 0.01005,
+    "rms_rel_dev": 0.001039,
+    "rms_rel_dev_05_09Tc": 0.000875
    },
    "psat101": {
     "C": [
@@ -3991,13 +4462,16 @@
      173.57,
      352.749
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.007745,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.00131
+    "rel_sigma": 0.01009,
+    "rms_rel_dev": 0.00131,
+    "rms_rel_dev_05_09Tc": 0.000697
    }
   },
   "76-16-4": {
    "eos_ref": "Lemmon-JCED-2006",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R116",
    "hvap106": {
     "C": [
@@ -4011,9 +4485,11 @@
      173.1,
      291.565
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.005766,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001124
+    "rel_sigma": 0.01006,
+    "rms_rel_dev": 0.001124,
+    "rms_rel_dev_05_09Tc": 0.000946
    },
    "psat101": {
     "C": [
@@ -4027,13 +4503,16 @@
      173.1,
      292.737
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.00397,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000752
+    "rel_sigma": 0.01003,
+    "rms_rel_dev": 0.000752,
+    "rms_rel_dev_05_09Tc": 0.000456
    }
   },
   "76-19-7": {
    "eos_ref": "Lemmon-JCED-2006",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R218",
    "hvap106": {
     "C": [
@@ -4047,9 +4526,11 @@
      125.45,
      343.295
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.005013,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001451
+    "rel_sigma": 0.0101,
+    "rms_rel_dev": 0.001451,
+    "rms_rel_dev_05_09Tc": 0.001073
    },
    "psat101": {
     "C": [
@@ -4063,13 +4544,16 @@
      125.45,
      344.675
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.008679,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.001428
+    "rel_sigma": 0.0101,
+    "rms_rel_dev": 0.001428,
+    "rms_rel_dev_05_09Tc": 0.000825
    }
   },
   "7647-01-0": {
    "eos_ref": "Thol-JCED-2018-HCl",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "HydrogenChloride",
    "hvap106": {
     "C": [
@@ -4083,9 +4567,11 @@
      159.07,
      323.057
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.002762,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001091
+    "rel_sigma": 0.01006,
+    "rms_rel_dev": 0.001091,
+    "rms_rel_dev_05_09Tc": 0.000969
    },
    "psat101": {
     "C": [
@@ -4099,13 +4585,16 @@
      159.07,
      324.355
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003439,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000752
+    "rel_sigma": 0.01003,
+    "rms_rel_dev": 0.000752,
+    "rms_rel_dev_05_09Tc": 0.00051
    }
   },
   "7664-41-7": {
    "eos_ref": "Gao-JPCRD-2023",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "Ammonia",
    "hvap106": {
     "C": [
@@ -4119,9 +4608,11 @@
      195.495,
      403.532
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003988,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.000622
+    "rel_sigma": 0.01002,
+    "rms_rel_dev": 0.000622,
+    "rms_rel_dev_05_09Tc": 0.000464
    },
    "psat101": {
     "C": [
@@ -4135,13 +4626,16 @@
      195.495,
      405.154
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003506,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.0006
+    "rel_sigma": 0.01002,
+    "rms_rel_dev": 0.0006,
+    "rms_rel_dev_05_09Tc": 0.000306
    }
   },
   "7727-37-9": {
    "eos_ref": "Span-JPCRD-2000",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "Nitrogen",
    "hvap106": {
     "C": [
@@ -4155,9 +4649,11 @@
      63.151,
      125.561
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.005986,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.000665
+    "rel_sigma": 0.01002,
+    "rms_rel_dev": 0.000665,
+    "rms_rel_dev_05_09Tc": 0.000346
    },
    "psat101": {
     "C": [
@@ -4171,13 +4667,16 @@
      63.151,
      126.066
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.002359,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000389
+    "rel_sigma": 0.01001,
+    "rms_rel_dev": 0.000389,
+    "rms_rel_dev_05_09Tc": 0.00019
    }
   },
   "7732-18-5": {
    "eos_ref": "Wagner-JPCRD-2002",
+   "eos_uncertainty_source": "Assumed. IAPWS R6-95(2018) gives IAPWS-95's saturation uncertainties only as a figure (Fig. 4) and IAPWS Advisory Note No. 1 (2003) its Hvap uncertainty only as a figure; neither was read. IAPWS-95 is expected to be well inside 0.2 % and 0.5 % (not verified), so these are kept as before.",
    "fluid": "Water",
    "hvap106": {
     "C": [
@@ -4191,9 +4690,11 @@
      273.16,
      643.861
     ],
+    "eos_rel_uncertainty": 0.005,
     "max_rel_dev": 0.011627,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001522
+    "rel_sigma": 0.00523,
+    "rms_rel_dev": 0.001522,
+    "rms_rel_dev_05_09Tc": 0.000914
    },
    "psat101": {
     "C": [
@@ -4207,13 +4708,16 @@
      273.16,
      646.449
     ],
+    "eos_rel_uncertainty": 0.002,
     "max_rel_dev": 0.005948,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.001101
+    "rel_sigma": 0.00228,
+    "rms_rel_dev": 0.001101,
+    "rms_rel_dev_05_09Tc": 0.00065
    }
   },
   "7782-39-0": {
    "eos_ref": "Richardson-JPCRD-2013",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "Deuterium",
    "hvap106": {
     "C": [
@@ -4227,9 +4731,11 @@
      18.724,
      38.148
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.039676,
-    "rel_sigma": 0.00673,
-    "rms_rel_dev": 0.006725
+    "rel_sigma": 0.01205,
+    "rms_rel_dev": 0.006725,
+    "rms_rel_dev_05_09Tc": 0.005159
    },
    "psat101": {
     "C": [
@@ -4243,85 +4749,16 @@
      18.724,
      38.302
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.002161,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000418
-   }
-  },
-  "7782-39-0o": {
-   "eos_ref": "Richardson-JPCRD-2013",
-   "fluid": "OrthoDeuterium",
-   "hvap106": {
-    "C": [
-     38.3399990657,
-     2154.6094703,
-     1.87202447817,
-     -3.06911191273,
-     1.61832670078
-    ],
-    "T_range": [
-     18.724,
-     38.148
-    ],
-    "max_rel_dev": 0.039676,
-    "rel_sigma": 0.00673,
-    "rms_rel_dev": 0.006725
-   },
-   "psat101": {
-    "C": [
-     14.7452322066,
-     -140.637576009,
-     0.859086862449,
-     3.84015984478e-11,
-     6.0
-    ],
-    "T_range": [
-     18.724,
-     38.302
-    ],
-    "max_rel_dev": 0.002161,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000418
-   }
-  },
-  "7782-39-0p": {
-   "eos_ref": "Richardson-JPCRD-2013",
-   "fluid": "ParaDeuterium",
-   "hvap106": {
-    "C": [
-     38.3399990657,
-     2154.6094703,
-     1.87202447817,
-     -3.06911191273,
-     1.61832670078
-    ],
-    "T_range": [
-     18.724,
-     38.148
-    ],
-    "max_rel_dev": 0.039676,
-    "rel_sigma": 0.00673,
-    "rms_rel_dev": 0.006725
-   },
-   "psat101": {
-    "C": [
-     14.7452322066,
-     -140.637576009,
-     0.859086862449,
-     3.84015984478e-11,
-     6.0
-    ],
-    "T_range": [
-     18.724,
-     38.302
-    ],
-    "max_rel_dev": 0.002161,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000418
+    "rel_sigma": 0.01001,
+    "rms_rel_dev": 0.000418,
+    "rms_rel_dev_05_09Tc": 0.000272
    }
   },
   "7782-41-4": {
    "eos_ref": "deReuck-BOOK-1990",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "Fluorine",
    "hvap106": {
     "C": [
@@ -4335,9 +4772,11 @@
      53.481,
      143.692
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.021789,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.002652
+    "rel_sigma": 0.01035,
+    "rms_rel_dev": 0.002652,
+    "rms_rel_dev_05_09Tc": 0.001802
    },
    "psat101": {
     "C": [
@@ -4351,13 +4790,16 @@
      53.481,
      144.27
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.004683,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000767
+    "rel_sigma": 0.01003,
+    "rms_rel_dev": 0.000767,
+    "rms_rel_dev_05_09Tc": 0.000534
    }
   },
   "7782-44-7": {
    "eos_ref": "Schmidt-FPE-1985,Stewart-JPCRD-1991",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "Oxygen",
    "hvap106": {
     "C": [
@@ -4371,9 +4813,11 @@
      54.361,
      153.826
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.002093,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.000435
+    "rel_sigma": 0.01001,
+    "rms_rel_dev": 0.000435,
+    "rms_rel_dev_05_09Tc": 0.00031
    },
    "psat101": {
     "C": [
@@ -4387,13 +4831,16 @@
      54.361,
      154.445
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.001655,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000542
+    "rel_sigma": 0.01001,
+    "rms_rel_dev": 0.000542,
+    "rms_rel_dev_05_09Tc": 0.00051
    }
   },
   "7782-50-5": {
    "eos_ref": "Thol-AICHE-2021",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "Chlorine",
    "hvap106": {
     "C": [
@@ -4407,9 +4854,11 @@
      172.171,
      414.781
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.028879,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.004272
+    "rel_sigma": 0.01087,
+    "rms_rel_dev": 0.004272,
+    "rms_rel_dev_05_09Tc": 0.002873
    },
    "psat101": {
     "C": [
@@ -4423,13 +4872,16 @@
      172.171,
      416.449
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.00232,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000491
+    "rel_sigma": 0.01001,
+    "rms_rel_dev": 0.000491,
+    "rms_rel_dev_05_09Tc": 0.000394
    }
   },
   "7783-06-4": {
    "eos_ref": "Lemmon-JCED-2006",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "HydrogenSulfide",
    "hvap106": {
     "C": [
@@ -4443,9 +4895,11 @@
      187.7,
      371.235
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.012938,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001567
+    "rel_sigma": 0.01012,
+    "rms_rel_dev": 0.001567,
+    "rms_rel_dev_05_09Tc": 0.001021
    },
    "psat101": {
     "C": [
@@ -4459,13 +4913,16 @@
      187.7,
      372.728
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003715,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000616
+    "rel_sigma": 0.01002,
+    "rms_rel_dev": 0.000616,
+    "rms_rel_dev_05_09Tc": 0.000303
    }
   },
   "7789-20-0": {
    "eos_ref": "Herrig-JPCRD-2019",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "HeavyWater",
    "hvap106": {
     "C": [
@@ -4479,9 +4936,11 @@
      276.969,
      640.628
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.027121,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.003585
+    "rel_sigma": 0.01062,
+    "rms_rel_dev": 0.003585,
+    "rms_rel_dev_05_09Tc": 0.002209
    },
    "psat101": {
     "C": [
@@ -4495,13 +4954,16 @@
      276.969,
      643.203
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.004884,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000808
+    "rel_sigma": 0.01003,
+    "rms_rel_dev": 0.000808,
+    "rms_rel_dev_05_09Tc": 0.000372
    }
   },
   "78-78-4": {
    "eos_ref": "Lemmon-JCED-2006",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "Isopentane",
    "hvap106": {
     "C": [
@@ -4515,9 +4977,11 @@
      112.65,
      455.746
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.034062,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.004901
+    "rel_sigma": 0.01114,
+    "rms_rel_dev": 0.004901,
+    "rms_rel_dev_05_09Tc": 0.00267
    },
    "psat101": {
     "C": [
@@ -4531,13 +4995,16 @@
      112.65,
      459.889
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.013658,
-    "rel_sigma": 0.00227,
-    "rms_rel_dev": 0.002269
+    "rel_sigma": 0.01025,
+    "rms_rel_dev": 0.002269,
+    "rms_rel_dev_05_09Tc": 0.001283
    }
   },
   "811-97-2": {
    "eos_ref": "TillnerRoth-JPCRD-1994",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "R134a",
    "hvap106": {
     "C": [
@@ -4551,9 +5018,11 @@
      169.85,
      372.341
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.018525,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.003021
+    "rel_sigma": 0.01045,
+    "rms_rel_dev": 0.003021,
+    "rms_rel_dev_05_09Tc": 0.002032
    },
    "psat101": {
     "C": [
@@ -4567,13 +5036,16 @@
      169.85,
      373.838
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.003809,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.00059
+    "rel_sigma": 0.01002,
+    "rms_rel_dev": 0.00059,
+    "rms_rel_dev_05_09Tc": 0.000303
    }
   },
   "95-47-6": {
    "eos_ref": "Zhou-JPCRD-2012",
+   "eos_uncertainty_source": "Assumed 1 %: this EOS's stated uncertainty has not been looked up.",
    "fluid": "o-Xylene",
    "hvap106": {
     "C": [
@@ -4587,9 +5059,11 @@
      247.985,
      627.108
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.011512,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.003223
+    "rel_sigma": 0.01051,
+    "rms_rel_dev": 0.003223,
+    "rms_rel_dev_05_09Tc": 0.00232
    },
    "psat101": {
     "C": [
@@ -4603,239 +5077,34 @@
      247.985,
      629.629
     ],
+    "eos_rel_uncertainty": 0.01,
     "max_rel_dev": 0.00471,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.001275
-   }
-  },
-  "AIR.PPF": {
-   "eos_ref": "Lemmon-JPCRD-2000",
-   "fluid": "Air",
-   "hvap106": {
-    "C": [
-     132.5306,
-     7618.61948674,
-     0.368702842543,
-     -0.323995827421,
-     0.313673176146
-    ],
-    "T_range": [
-     59.75,
-     131.868
-    ],
-    "max_rel_dev": 0.009404,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001291
-   },
-   "psat101": {
-    "C": [
-     50.4542234195,
-     -1017.29083941,
-     -6.574626033,
-     0.0340138983496,
-     1.0
-    ],
-    "T_range": [
-     59.75,
-     132.398
-    ],
-    "max_rel_dev": 0.007653,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000938
-   }
-  },
-  "R404A.PPF": {
-   "eos_ref": "Lemmon-IJT-2003",
-   "fluid": "R404A",
-   "hvap106": {
-    "C": [
-     345.27,
-     28075.7849737,
-     0.30947914668,
-     -0.0202367508899,
-     0.0930172891071
-    ],
-    "T_range": [
-     200.0,
-     343.544
-    ],
-    "max_rel_dev": 0.007906,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001605
-   },
-   "psat101": {
-    "C": [
-     78.4635875785,
-     -4129.16004833,
-     -9.15476899372,
-     1.78639409279e-05,
-     2.0
-    ],
-    "T_range": [
-     200.0,
-     344.925
-    ],
-    "max_rel_dev": 0.002881,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.00048
-   }
-  },
-  "R407C.PPF": {
-   "eos_ref": "Lemmon-IJT-2003",
-   "fluid": "R407C",
-   "hvap106": {
-    "C": [
-     359.345,
-     30804.7980574,
-     0.386128841964,
-     -0.071548342596,
-     0.0738646809592
-    ],
-    "T_range": [
-     200.0,
-     357.548
-    ],
-    "max_rel_dev": 0.003112,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.000938
-   },
-   "psat101": {
-    "C": [
-     91.7964889893,
-     -4301.89329156,
-     -12.1328805006,
-     0.0192863696832,
-     1.0
-    ],
-    "T_range": [
-     200.0,
-     358.986
-    ],
-    "max_rel_dev": 0.006506,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000595
-   }
-  },
-  "R410A.PPF": {
-   "eos_ref": "Lemmon-IJT-2003",
-   "fluid": "R410A",
-   "hvap106": {
-    "C": [
-     344.494,
-     29886.1506185,
-     0.511962628699,
-     -0.295414311091,
-     0.185319032782
-    ],
-    "T_range": [
-     200.0,
-     342.772
-    ],
-    "max_rel_dev": 0.002945,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.000573
-   },
-   "psat101": {
-    "C": [
-     75.5875477144,
-     -4046.84049623,
-     -8.63482929424,
-     1.69191177849e-05,
-     2.0
-    ],
-    "T_range": [
-     200.0,
-     344.15
-    ],
-    "max_rel_dev": 0.001939,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.0004
-   }
-  },
-  "R507A.PPF": {
-   "eos_ref": "Lemmon-IJT-2003",
-   "fluid": "R507A",
-   "hvap106": {
-    "C": [
-     343.765,
-     28588.1380009,
-     0.375446217798,
-     -0.105884873848,
-     0.118154092413
-    ],
-    "T_range": [
-     200.0,
-     342.046
-    ],
-    "max_rel_dev": 0.005534,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.001258
-   },
-   "psat101": {
-    "C": [
-     80.0471408398,
-     -4171.78893475,
-     -9.41321005238,
-     1.84710809143e-05,
-     2.0
-    ],
-    "T_range": [
-     200.0,
-     343.421
-    ],
-    "max_rel_dev": 0.003219,
-    "rel_sigma": 0.002,
-    "rms_rel_dev": 0.000563
-   }
-  },
-  "SES36.ppf": {
-   "eos_ref": "Thol-2012",
-   "fluid": "SES36",
-   "hvap106": {
-    "C": [
-     450.7,
-     50534.6282033,
-     0.742050560058,
-     -0.573272002915,
-     0.26508994187
-    ],
-    "T_range": [
-     200.0,
-     448.447
-    ],
-    "max_rel_dev": 0.003218,
-    "rel_sigma": 0.005,
-    "rms_rel_dev": 0.000553
-   },
-   "psat101": {
-    "C": [
-     -112.042883787,
-     684.971927082,
-     22.9345401978,
-     -0.0328287821333,
-     1.0
-    ],
-    "T_range": [
-     200.0,
-     448.992
-    ],
-    "max_rel_dev": 0.028807,
-    "rel_sigma": 0.00844,
-    "rms_rel_dev": 0.008441
+    "rel_sigma": 0.01008,
+    "rms_rel_dev": 0.001275,
+    "rms_rel_dev_05_09Tc": 0.000992
    }
   }
  },
  "meta": {
   "coolprop_license": "MIT",
   "coolprop_version": "8.1.0",
-  "hvap_floor": 0.005,
   "max_dev": 0.05,
   "method": "Fit DIPPR-101 vapor pressure and DIPPR-106 heat of vaporization coefficients to the",
-  "psat_floor": 0.002,
+  "sigma": "hypot(eos_rel_uncertainty, max(rms_rel_dev, rms_rel_dev_05_09Tc))",
   "skipped": {
+   "Air": "pseudo-pure fluid (a mixture)",
    "MethylOleate": "fit deviates more than 5 % even up to 0.95 Tc",
+   "OrthoDeuterium": "no standard CAS number (7782-39-0o)",
+   "OrthoHydrogen": "no standard CAS number (1333-74-0o)",
+   "ParaDeuterium": "no standard CAS number (7782-39-0p)",
+   "ParaHydrogen": "no standard CAS number (1333-74-0p)",
    "PropyleneGlycol": "fit deviates more than 5 % even up to 0.95 Tc",
-   "R13": "fit deviates more than 5 % even up to 0.95 Tc"
+   "R13": "fit deviates more than 5 % even up to 0.95 Tc",
+   "R404A": "pseudo-pure fluid (a mixture)",
+   "R407C": "pseudo-pure fluid (a mixture)",
+   "R410A": "pseudo-pure fluid (a mixture)",
+   "R507A": "pseudo-pure fluid (a mixture)",
+   "SES36": "pseudo-pure fluid (a mixture)"
   }
  }
 }

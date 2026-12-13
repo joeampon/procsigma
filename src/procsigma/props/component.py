@@ -65,6 +65,23 @@ def open_table() -> dict:
     return json.loads(_OPEN_FILE.read_text())["compounds"]
 
 
+def _open_why(f: dict) -> str:
+    lo, hi = f["T_range"]
+    return (f"sigma = reference EOS uncertainty {100 * f['eos_rel_uncertainty']:.1f} % combined "
+            f"with the fit's RMS deviation from it, fitted {lo:.0f} to {hi:.0f} K")
+
+
+def _perrys_why(c: dict) -> str:
+    """Where a Perry's fit's sigma comes from: its RMS deviation from the reference EOS, or a
+    floor when that deviation is smaller (the floor then sets sigma, and the text says so)."""
+    lo, hi = c["T_range"]
+    rng = f"CoolProp {c['fluid']} reference EOS, {lo:.0f} to {hi:.0f} K"
+    if c["rel_sigma"] > c["rms_rel_dev"] + 1e-5:  # rel_sigma is rounded to 5 decimals
+        return (f"sigma = floor of {100 * c['rel_sigma']:.2g} % (the RMS deviation from the "
+                f"{rng} is smaller, {100 * c['rms_rel_dev']:.2g} %)")
+    return f"sigma = RMS deviation from the {rng}"
+
+
 @lru_cache(maxsize=1)
 def hvap_sigma_table() -> dict:
     """Per-compound DIPPR-106 sigma from deviations against CoolProp reference EOS
@@ -173,15 +190,11 @@ class Component:
         """Relative sigma of the DIPPR-106 heat of vaporization and where it comes from."""
         if self.hvap_data == "open":
             f = open_table()[self.cas]["hvap106"]
-            lo, hi = f["T_range"]
-            return f["rel_sigma"], (f"sigma = RMS deviation of the fit from the reference EOS, "
-                                    f"{lo:.0f} to {hi:.0f} K")
+            return f["rel_sigma"], _open_why(f)
         checked = hvap_sigma_table().get(self.cas)
         if checked is None:
             return HVAP_REL_SIGMA, "default sigma"
-        lo, hi = checked["T_range"]
-        return checked["rel_sigma"], (f"sigma = RMS deviation from CoolProp {checked['fluid']} "
-                                      f"reference EOS, {lo:.0f} to {hi:.0f} K")
+        return checked["rel_sigma"], _perrys_why(checked)
 
     @property
     def psat_value_source(self) -> tuple[Source, float, str, tuple[float, float] | None]:
@@ -191,13 +204,8 @@ class Component:
         if self.psat_data == "open":
             f = open_table()[self.cas]["psat101"]
             lo, hi = f["T_range"]
-            return (Source.CORRELATED, f["rel_sigma"],
-                    f"sigma = RMS deviation of the fit from the reference EOS, {lo:.0f} to {hi:.0f} K",
-                    (lo, hi))
+            return Source.CORRELATED, f["rel_sigma"], _open_why(f), (lo, hi)
         checked = psat_sigma_table().get(self.cas)
         if checked is None:
             return Source.CORRELATED, PSAT_REL_SIGMA, "default sigma", None
-        lo, hi = checked["T_range"]
-        why = (f"sigma = RMS deviation from CoolProp {checked['fluid']} reference EOS, "
-               f"{lo:.0f} to {hi:.0f} K")
-        return Source.CORRELATED, checked["rel_sigma"], why, (lo, hi)
+        return Source.CORRELATED, checked["rel_sigma"], _perrys_why(checked), tuple(checked["T_range"])

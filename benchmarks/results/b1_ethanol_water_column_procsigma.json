@@ -4,7 +4,7 @@
   "chemsep_defaults (shared parameters for the solver test)": {
    "distillate ethanol mole fraction": {
     "value": 0.8411932748156482,
-    "sigma": 0.014662841737719236,
+    "sigma": 0.01553682368384508,
     "source": "FITTED",
     "top_contributors": [
      {
@@ -30,14 +30,14 @@
       "index": [
        0
       ],
-      "sigma": 0.0013691288227921366,
-      "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
+      "sigma": 0.005287493774589035,
+      "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
      }
     ]
    },
    "bottoms ethanol mole fraction": {
     "value": 0.008391842438515179,
-    "sigma": 0.0018122613383697746,
+    "sigma": 0.0019202815789021816,
     "source": "FITTED",
     "top_contributors": [
      {
@@ -63,14 +63,14 @@
       "index": [
        0
       ],
-      "sigma": 0.00016921816910913913,
-      "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
+      "sigma": 0.0006535104665222351,
+      "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
      }
     ]
    },
    "condenser duty kW": {
     "value": 479.2806024297804,
-    "sigma": 2.073073300670099,
+    "sigma": 4.415094084717323,
     "source": "FITTED",
     "top_contributors": [
      {
@@ -78,16 +78,16 @@
       "index": [
        0
       ],
-      "sigma": 2.0035845419086415,
-      "ref": "Hvap multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-106 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 510 K)"
+      "sigma": 4.379835808612291,
+      "ref": "Hvap multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-106 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 510 K)"
      },
      {
       "param": "dhvap_f",
       "index": [
        1
       ],
-      "sigma": 0.4050642458120106,
-      "ref": "Hvap multiplier: Procsigma fit to the CoolProp Water reference EOS (Wagner-JPCRD-2002), DIPPR-106 form (sigma = RMS deviation of the fit from the reference EOS, 273 to 644 K)"
+      "sigma": 0.4236972011193631,
+      "ref": "Hvap multiplier: Procsigma fit to the CoolProp Water reference EOS (Wagner-JPCRD-2002), DIPPR-106 form (sigma = reference EOS uncertainty 0.5 % combined with the fit's RMS deviation from it, fitted 273 to 644 K)"
      },
      {
       "param": "nrtl_b",
@@ -102,7 +102,7 @@
    },
    "reboiler duty kW": {
     "value": 489.2972499094759,
-    "sigma": 2.1622835145402353,
+    "sigma": 4.467083841143452,
     "source": "FITTED",
     "top_contributors": [
      {
@@ -110,8 +110,8 @@
       "index": [
        0
       ],
-      "sigma": 1.9967049264789198,
-      "ref": "Hvap multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-106 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 510 K)"
+      "sigma": 4.364796969282919,
+      "ref": "Hvap multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-106 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 510 K)"
      },
      {
       "param": "nrtl_b",
@@ -127,17 +127,25 @@
       "index": [
        1
       ],
-      "sigma": 0.4675697878984832,
-      "ref": "Hvap multiplier: Procsigma fit to the CoolProp Water reference EOS (Wagner-JPCRD-2002), DIPPR-106 form (sigma = RMS deviation of the fit from the reference EOS, 273 to 644 K)"
+      "sigma": 0.48907799814181346,
+      "ref": "Hvap multiplier: Procsigma fit to the CoolProp Water reference EOS (Wagner-JPCRD-2002), DIPPR-106 form (sigma = reference EOS uncertainty 0.5 % combined with the fit's RMS deviation from it, fitted 273 to 644 K)"
      }
     ]
    },
    "stage temperatures K": [
     {
      "value": 351.3764357602905,
-     "sigma": 0.1531686596809366,
+     "sigma": 0.2669069235939973,
      "source": "FITTED",
      "top_contributors": [
+      {
+       "param": "psat_f",
+       "index": [
+        0
+       ],
+       "sigma": 0.22626849743486135,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
+      },
       {
        "param": "nrtl_alpha",
        "index": [
@@ -155,22 +163,22 @@
        ],
        "sigma": 0.0866752373776255,
        "ref": "ChemSep NRTL via thermo"
-      },
-      {
-       "param": "psat_f",
-       "index": [
-        0
-       ],
-       "sigma": 0.05858933073675637,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
       }
      ]
     },
     {
      "value": 351.3837457827279,
-     "sigma": 0.15696736488591187,
+     "sigma": 0.2684692531303701,
      "source": "FITTED",
      "top_contributors": [
+      {
+       "param": "psat_f",
+       "index": [
+        0
+       ],
+       "sigma": 0.2254561756961475,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
+      },
       {
        "param": "nrtl_alpha",
        "index": [
@@ -188,22 +196,22 @@
        ],
        "sigma": 0.0890231453805583,
        "ref": "ChemSep NRTL via thermo"
-      },
-      {
-       "param": "psat_f",
-       "index": [
-        0
-       ],
-       "sigma": 0.05837899042180439,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
       }
      ]
     },
     {
      "value": 351.39216411564826,
-     "sigma": 0.16099874284894097,
+     "sigma": 0.27019430741690476,
      "source": "FITTED",
      "top_contributors": [
+      {
+       "param": "psat_f",
+       "index": [
+        0
+       ],
+       "sigma": 0.2246147219870219,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
+      },
       {
        "param": "nrtl_alpha",
        "index": [
@@ -221,22 +229,22 @@
        ],
        "sigma": 0.09150593093822113,
        "ref": "ChemSep NRTL via thermo"
-      },
-      {
-       "param": "psat_f",
-       "index": [
-        0
-       ],
-       "sigma": 0.058161106756059774,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
       }
      ]
     },
     {
      "value": 351.4017206511116,
-     "sigma": 0.1652531704079851,
+     "sigma": 0.27208675223192136,
      "source": "FITTED",
      "top_contributors": [
+      {
+       "param": "psat_f",
+       "index": [
+        0
+       ],
+       "sigma": 0.22374806333208025,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
+      },
       {
        "param": "nrtl_alpha",
        "index": [
@@ -254,22 +262,22 @@
        ],
        "sigma": 0.09412025839794518,
        "ref": "ChemSep NRTL via thermo"
-      },
-      {
-       "param": "psat_f",
-       "index": [
-        0
-       ],
-       "sigma": 0.057936696592268126,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
       }
      ]
     },
     {
      "value": 351.41252492086653,
-     "sigma": 0.16974977682585363,
+     "sigma": 0.2741643723578496,
      "source": "FITTED",
      "top_contributors": [
+      {
+       "param": "psat_f",
+       "index": [
+        0
+       ],
+       "sigma": 0.22285460820147956,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
+      },
       {
        "param": "nrtl_alpha",
        "index": [
@@ -287,22 +295,22 @@
        ],
        "sigma": 0.09688153565359117,
        "ref": "ChemSep NRTL via thermo"
-      },
-      {
-       "param": "psat_f",
-       "index": [
-        0
-       ],
-       "sigma": 0.05770534782415123,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
       }
      ]
     },
     {
      "value": 351.424769316985,
-     "sigma": 0.17453189756059856,
+     "sigma": 0.2764581831944855,
      "source": "FITTED",
      "top_contributors": [
+      {
+       "param": "psat_f",
+       "index": [
+        0
+       ],
+       "sigma": 0.2219286938191747,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
+      },
       {
        "param": "nrtl_alpha",
        "index": [
@@ -320,22 +328,22 @@
        ],
        "sigma": 0.09982126933321614,
        "ref": "ChemSep NRTL via thermo"
-      },
-      {
-       "param": "psat_f",
-       "index": [
-        0
-       ],
-       "sigma": 0.05746559414834669,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
       }
      ]
     },
     {
      "value": 351.43874418671084,
-     "sigma": 0.17966708181695448,
+     "sigma": 0.2790145615758439,
      "source": "FITTED",
      "top_contributors": [
+      {
+       "param": "psat_f",
+       "index": [
+        0
+       ],
+       "sigma": 0.2209611311451297,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
+      },
       {
        "param": "nrtl_alpha",
        "index": [
@@ -353,22 +361,22 @@
        ],
        "sigma": 0.10298762240628752,
        "ref": "ChemSep NRTL via thermo"
-      },
-      {
-       "param": "psat_f",
-       "index": [
-        0
-       ],
-       "sigma": 0.057215056180574646,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
       }
      ]
     },
     {
      "value": 351.454867543767,
-     "sigma": 0.18525113985749014,
+     "sigma": 0.28189971206033476,
      "source": "FITTED",
      "top_contributors": [
+      {
+       "param": "psat_f",
+       "index": [
+        0
+       ],
+       "sigma": 0.21993909847416726,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
+      },
       {
        "param": "nrtl_alpha",
        "index": [
@@ -386,22 +394,22 @@
        ],
        "sigma": 0.1064489682818307,
        "ref": "ChemSep NRTL via thermo"
-      },
-      {
-       "param": "psat_f",
-       "index": [
-        0
-       ],
-       "sigma": 0.056950413904422056,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
       }
      ]
     },
     {
      "value": 351.47373604377185,
-     "sigma": 0.19141685597949618,
+     "sigma": 0.28520743851646563,
      "source": "FITTED",
      "top_contributors": [
+      {
+       "param": "psat_f",
+       "index": [
+        0
+       ],
+       "sigma": 0.2188454449050674,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
+      },
       {
        "param": "nrtl_alpha",
        "index": [
@@ -419,22 +427,22 @@
        ],
        "sigma": 0.11030112988165765,
        "ref": "ChemSep NRTL via thermo"
-      },
-      {
-       "param": "psat_f",
-       "index": [
-        0
-       ],
-       "sigma": 0.056667226313582675,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
       }
      ]
     },
     {
      "value": 351.4962103717675,
-     "sigma": 0.1983493418853635,
+     "sigma": 0.2890722036850925,
      "source": "FITTED",
      "top_contributors": [
+      {
+       "param": "psat_f",
+       "index": [
+        0
+       ],
+       "sigma": 0.21765730896251617,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
+      },
       {
        "param": "nrtl_alpha",
        "index": [
@@ -452,22 +460,22 @@
        ],
        "sigma": 0.11468016141013161,
        "ref": "ChemSep NRTL via thermo"
-      },
-      {
-       "param": "psat_f",
-       "index": [
-        0
-       ],
-       "sigma": 0.05635957372169501,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
       }
      ]
     },
     {
      "value": 351.52356055115825,
-     "sigma": 0.2063121924742604,
+     "sigma": 0.2936913447879637,
      "source": "FITTED",
      "top_contributors": [
+      {
+       "param": "psat_f",
+       "index": [
+        0
+       ],
+       "sigma": 0.21634377345167655,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
+      },
       {
        "param": "nrtl_alpha",
        "index": [
@@ -485,22 +493,22 @@
        ],
        "sigma": 0.11978456816065308,
        "ref": "ChemSep NRTL via thermo"
-      },
-      {
-       "param": "psat_f",
-       "index": [
-        0
-       ],
-       "sigma": 0.05601945051695586,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
       }
      ]
     },
     {
      "value": 351.557722277348,
-     "sigma": 0.21569283583503449,
+     "sigma": 0.29936418472972187,
      "source": "FITTED",
      "top_contributors": [
+      {
+       "param": "psat_f",
+       "index": [
+        0
+       ],
+       "sigma": 0.2148619879862788,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
+      },
       {
        "param": "nrtl_alpha",
        "index": [
@@ -518,22 +526,22 @@
        ],
        "sigma": 0.12591500186197832,
        "ref": "ChemSep NRTL via thermo"
-      },
-      {
-       "param": "psat_f",
-       "index": [
-        0
-       ],
-       "sigma": 0.05563576114040843,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
       }
      ]
     },
     {
      "value": 351.60177249831526,
-     "sigma": 0.22708456079173978,
+     "sigma": 0.3065643634533468,
      "source": "FITTED",
      "top_contributors": [
+      {
+       "param": "psat_f",
+       "index": [
+        0
+       ],
+       "sigma": 0.21315065578941925,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
+      },
       {
        "param": "nrtl_alpha",
        "index": [
@@ -551,22 +559,22 @@
        ],
        "sigma": 0.13354875470612418,
        "ref": "ChemSep NRTL via thermo"
-      },
-      {
-       "param": "psat_f",
-       "index": [
-        0
-       ],
-       "sigma": 0.05519263357639068,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
       }
      ]
     },
     {
      "value": 351.6608708111141,
-     "sigma": 0.24144407856199981,
+     "sigma": 0.3160823430315987,
      "source": "FITTED",
      "top_contributors": [
+      {
+       "param": "psat_f",
+       "index": [
+        0
+       ],
+       "sigma": 0.21111869962835736,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
+      },
       {
        "param": "nrtl_alpha",
        "index": [
@@ -584,22 +592,22 @@
        ],
        "sigma": 0.14348912193542823,
        "ref": "ChemSep NRTL via thermo"
-      },
-      {
-       "param": "psat_f",
-       "index": [
-        0
-       ],
-       "sigma": 0.05466648454144906,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
       }
      ]
     },
     {
      "value": 351.7442828630435,
-     "sigma": 0.26041888124745405,
+     "sigma": 0.32932951056092674,
      "source": "FITTED",
      "top_contributors": [
+      {
+       "param": "psat_f",
+       "index": [
+        0
+       ],
+       "sigma": 0.20862458385744562,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
+      },
       {
        "param": "nrtl_alpha",
        "index": [
@@ -617,20 +625,12 @@
        ],
        "sigma": 0.157191238334961,
        "ref": "ChemSep NRTL via thermo"
-      },
-      {
-       "param": "psat_f",
-       "index": [
-        0
-       ],
-       "sigma": 0.05402066519207288,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
       }
      ]
     },
     {
      "value": 351.8702190480674,
-     "sigma": 0.28710027971114893,
+     "sigma": 0.3490567580372443,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -643,6 +643,14 @@
        "ref": "ChemSep NRTL via thermo"
       },
       {
+       "param": "psat_f",
+       "index": [
+        0
+       ],
+       "sigma": 0.2054364189786738,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
+      },
+      {
        "param": "nrtl_b",
        "index": [
         1,
@@ -650,20 +658,12 @@
        ],
        "sigma": 0.177553658561638,
        "ref": "ChemSep NRTL via thermo"
-      },
-      {
-       "param": "psat_f",
-       "index": [
-        0
-       ],
-       "sigma": 0.05319513071138607,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
       }
      ]
     },
     {
      "value": 352.07918950499754,
-     "sigma": 0.32800330093912927,
+     "sigma": 0.38129248513072556,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -689,14 +689,14 @@
        "index": [
         0
        ],
-       "sigma": 0.05208525307329509,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
+       "sigma": 0.20115013780171798,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       }
      ]
     },
     {
      "value": 352.4791448385128,
-     "sigma": 0.39923142870386913,
+     "sigma": 0.4415133938106301,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -722,14 +722,14 @@
        "index": [
         0
        ],
-       "sigma": 0.050495196853475456,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
+       "sigma": 0.1950094356095041,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       }
      ]
     },
     {
      "value": 353.44999786213725,
-     "sigma": 0.5467835056894528,
+     "sigma": 0.575445860144582,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -755,14 +755,14 @@
        "index": [
         0
        ],
-       "sigma": 0.04798152337101383,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
+       "sigma": 0.18530177869029593,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       }
      ]
     },
     {
      "value": 356.62707816467156,
-     "sigma": 0.73836502500278,
+     "sigma": 0.7543029366978463,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -784,19 +784,18 @@
        "ref": "ChemSep NRTL via thermo"
       },
       {
-       "param": "nrtl_b",
+       "param": "psat_f",
        "index": [
-        0,
-        1
+        0
        ],
-       "sigma": 0.0532066429084741,
-       "ref": "ChemSep NRTL via thermo"
+       "sigma": 0.15862858534937432,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       }
      ]
     },
     {
      "value": 356.6272989912009,
-     "sigma": 0.7386289335005236,
+     "sigma": 0.7545594480557709,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -818,19 +817,18 @@
        "ref": "ChemSep NRTL via thermo"
       },
       {
-       "param": "nrtl_b",
+       "param": "psat_f",
        "index": [
-        0,
-        1
+        0
        ],
-       "sigma": 0.05322266050096025,
-       "ref": "ChemSep NRTL via thermo"
+       "sigma": 0.15861836358363846,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       }
      ]
     },
     {
      "value": 356.628194095005,
-     "sigma": 0.7395938371527038,
+     "sigma": 0.7554955836887725,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -852,19 +850,18 @@
        "ref": "ChemSep NRTL via thermo"
       },
       {
-       "param": "nrtl_b",
+       "param": "psat_f",
        "index": [
-        0,
-        1
+        0
        ],
-       "sigma": 0.05328152088256922,
-       "ref": "ChemSep NRTL via thermo"
+       "sigma": 0.15857196745184485,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       }
      ]
     },
     {
      "value": 356.63182188869956,
-     "sigma": 0.743079663434106,
+     "sigma": 0.758870221507253,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -886,19 +883,18 @@
        "ref": "ChemSep NRTL via thermo"
       },
       {
-       "param": "nrtl_b",
+       "param": "psat_f",
        "index": [
-        0,
-        1
+        0
        ],
-       "sigma": 0.053495463718951516,
-       "ref": "ChemSep NRTL via thermo"
+       "sigma": 0.15836383485617855,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       }
      ]
     },
     {
      "value": 356.6465177941674,
-     "sigma": 0.7554776717666948,
+     "sigma": 0.7708462709125236,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -920,19 +916,18 @@
        "ref": "ChemSep NRTL via thermo"
       },
       {
-       "param": "nrtl_b",
+       "param": "psat_f",
        "index": [
-        0,
-        1
+        0
        ],
-       "sigma": 0.05426196985550727,
-       "ref": "ChemSep NRTL via thermo"
+       "sigma": 0.15743972267326958,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       }
      ]
     },
     {
      "value": 356.7059287105566,
-     "sigma": 0.7985787189168945,
+     "sigma": 0.8124389317511469,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -954,19 +949,18 @@
        "ref": "ChemSep NRTL via thermo"
       },
       {
-       "param": "nrtl_b",
+       "param": "psat_f",
        "index": [
-        0,
-        1
+        0
        ],
-       "sigma": 0.05694913776845989,
-       "ref": "ChemSep NRTL via thermo"
+       "sigma": 0.15338398000392733,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       }
      ]
     },
     {
      "value": 356.9440463015565,
-     "sigma": 0.9418697866104936,
+     "sigma": 0.9512796489135715,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -988,19 +982,18 @@
        "ref": "ChemSep NRTL via thermo"
       },
       {
-       "param": "nrtl_b",
+       "param": "psat_f",
        "index": [
-        0,
-        1
+        0
        ],
-       "sigma": 0.0659695047239804,
-       "ref": "ChemSep NRTL via thermo"
+       "sigma": 0.13599167063097334,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       }
      ]
     },
     {
      "value": 357.86156265555115,
-     "sigma": 1.356465180794891,
+     "sigma": 1.3584959292319743,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1034,7 +1027,7 @@
     },
     {
      "value": 360.81935555523796,
-     "sigma": 2.026938913048215,
+     "sigma": 2.0308196968575065,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1068,7 +1061,7 @@
     },
     {
      "value": 366.3827932580564,
-     "sigma": 1.7200135939245895,
+     "sigma": 1.7374505338607982,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1090,19 +1083,18 @@
        "ref": "ChemSep NRTL via thermo"
       },
       {
-       "param": "nrtl_b",
+       "param": "psat_f",
        "index": [
-        0,
-        1
+        0
        ],
-       "sigma": 0.11977753257394037,
-       "ref": "ChemSep NRTL via thermo"
+       "sigma": 0.2467024074602621,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       }
      ]
     },
     {
      "value": 370.9724008510858,
-     "sigma": 0.5954507711928423,
+     "sigma": 0.6103249099290101,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1126,10 +1118,10 @@
       {
        "param": "psat_f",
        "index": [
-        1
+        0
        ],
-       "sigma": 0.08114495465564311,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Water reference EOS (Wagner-JPCRD-2002), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 273 to 646 K)"
+       "sigma": 0.13079813797687426,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       }
      ]
     }
@@ -1141,12 +1133,12 @@
     "flows_positive": true
    },
    "domain_warnings": [],
-   "seconds": 12.5
+   "seconds": 16.7
   },
   "calibrated (fitted to measured data, error bars checked on held-out studies)": {
    "distillate ethanol mole fraction": {
-    "value": 0.8397357204314824,
-    "sigma": 0.0459063049936334,
+    "value": 0.839735720429362,
+    "sigma": 0.045772903385899594,
     "source": "FITTED",
     "top_contributors": [
      {
@@ -1154,28 +1146,28 @@
       "index": [
        0
       ],
-      "sigma": 0.04584697743531893,
+      "sigma": 0.0453904038713008,
       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
-     },
-     {
-      "param": "group:ethanol_water_fit",
-      "index": [],
-      "sigma": 0.0015155308143558648,
-      "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
      },
      {
       "param": "psat_f",
       "index": [
        0
       ],
-      "sigma": 0.0014463728942557788,
-      "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
+      "sigma": 0.005585805767083033,
+      "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
+     },
+     {
+      "param": "group:ethanol_water_fit",
+      "index": [],
+      "sigma": 0.0015155308143520293,
+      "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
      }
     ]
    },
    "bottoms ethanol mole fraction": {
-    "value": 0.008571989609592127,
-    "sigma": 0.005673812976741184,
+    "value": 0.008571989609853864,
+    "sigma": 0.005657325137583087,
     "source": "FITTED",
     "top_contributors": [
      {
@@ -1183,87 +1175,87 @@
       "index": [
        0
       ],
-      "sigma": 0.005666480357174223,
+      "sigma": 0.0056100499166776225,
       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
-     },
-     {
-      "param": "group:ethanol_water_fit",
-      "index": [],
-      "sigma": 0.00018731279728004664,
-      "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
      },
      {
       "param": "psat_f",
       "index": [
        0
       ],
-      "sigma": 0.00017876518917768009,
-      "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
+      "sigma": 0.0006903804880664403,
+      "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
+     },
+     {
+      "param": "group:ethanol_water_fit",
+      "index": [],
+      "sigma": 0.00018731279727932201,
+      "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
      }
     ]
    },
    "condenser duty kW": {
-    "value": 485.27253418973885,
-    "sigma": 3.3764486069675614,
+    "value": 485.2725341917787,
+    "sigma": 5.136775430476766,
     "source": "FITTED",
     "top_contributors": [
-     {
-      "param": "gE_delta",
-      "index": [
-       0
-      ],
-      "sigma": 2.6383534626165965,
-      "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
-     },
      {
       "param": "dhvap_f",
       "index": [
        0
       ],
-      "sigma": 1.999332256989318,
-      "ref": "Hvap multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-106 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 510 K)"
+      "sigma": 4.370540313767355,
+      "ref": "Hvap multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-106 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 510 K)"
+     },
+     {
+      "param": "gE_delta",
+      "index": [
+       0
+      ],
+      "sigma": 2.612079049548764,
+      "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
      },
      {
       "param": "group:ethanol_water_fit",
       "index": [],
-      "sigma": 0.5209469933614652,
+      "sigma": 0.5209469933945604,
       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
      }
     ]
    },
    "reboiler duty kW": {
-    "value": 502.5728838121478,
-    "sigma": 3.906462295295311,
+    "value": 502.57288381656593,
+    "sigma": 5.499626546182185,
     "source": "FITTED",
     "top_contributors": [
-     {
-      "param": "gE_delta",
-      "index": [
-       0
-      ],
-      "sigma": 3.1262660314784547,
-      "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
-     },
      {
       "param": "dhvap_f",
       "index": [
        0
       ],
-      "sigma": 1.9929576725373648,
-      "ref": "Hvap multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-106 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 510 K)"
+      "sigma": 4.3566054721560326,
+      "ref": "Hvap multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-106 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 510 K)"
+     },
+     {
+      "param": "gE_delta",
+      "index": [
+       0
+      ],
+      "sigma": 3.095132672229882,
+      "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
      },
      {
       "param": "group:ethanol_water_fit",
       "index": [],
-      "sigma": 1.1279053192245403,
+      "sigma": 1.1279053192677915,
       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
      }
     ]
    },
    "stage temperatures K": [
     {
-     "value": 351.42342403152526,
-     "sigma": 0.5133428829493866,
+     "value": 351.4234240315146,
+     "sigma": 0.5525006990612731,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1271,7 +1263,7 @@
        "index": [
         0
        ],
-       "sigma": 0.5092819375074988,
+       "sigma": 0.504210181811457,
        "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
       },
       {
@@ -1279,20 +1271,20 @@
        "index": [
         0
        ],
-       "sigma": 0.05803352877617646,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
+       "sigma": 0.2241220234437635,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.02720064620537959,
+       "sigma": 0.027200646206440422,
        "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
       }
      ]
     },
     {
-     "value": 351.43168631772835,
-     "sigma": 0.53032776250658,
+     "value": 351.4316863177174,
+     "sigma": 0.5676242912144456,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1300,7 +1292,7 @@
        "index": [
         0
        ],
-       "sigma": 0.5263749013386235,
+       "sigma": 0.5211329229610022,
        "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
       },
       {
@@ -1308,20 +1300,20 @@
        "index": [
         0
        ],
-       "sigma": 0.057762782683974646,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
+       "sigma": 0.22307641819962307,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.028157717811294218,
+       "sigma": 0.028157717812397547,
        "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
       }
      ]
     },
     {
-     "value": 351.4409948511979,
-     "sigma": 0.5478261645549811,
+     "value": 351.4409948511863,
+     "sigma": 0.5833087421600189,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1329,7 +1321,7 @@
        "index": [
         0
        ],
-       "sigma": 0.5439755285646084,
+       "sigma": 0.5385582718681918,
        "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
       },
       {
@@ -1337,20 +1329,20 @@
        "index": [
         0
        ],
-       "sigma": 0.05748736929859561,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
+       "sigma": 0.2220127881478745,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.029138739935283667,
+       "sigma": 0.02913873993631803,
        "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
       }
      ]
     },
     {
-     "value": 351.45136235583584,
-     "sigma": 0.5658028284029605,
+     "value": 351.4513623558237,
+     "sigma": 0.5995225320258692,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1358,7 +1350,7 @@
        "index": [
         0
        ],
-       "sigma": 0.5620485646401666,
+       "sigma": 0.5564513250750939,
        "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
       },
       {
@@ -1366,20 +1358,20 @@
        "index": [
         0
        ],
-       "sigma": 0.05720800684592074,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
+       "sigma": 0.220933907033992,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.030140460341359723,
+       "sigma": 0.030140460342401768,
        "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
       }
      ]
     },
     {
-     "value": 351.4628826362495,
-     "sigma": 0.5843287766278615,
+     "value": 351.4628826362371,
+     "sigma": 0.6163298975712604,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1387,7 +1379,7 @@
        "index": [
         0
        ],
-       "sigma": 0.5806656206607449,
+       "sigma": 0.574882980527999,
        "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
       },
       {
@@ -1395,20 +1387,20 @@
        "index": [
         0
        ],
-       "sigma": 0.05692384871313289,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
+       "sigma": 0.21983650528981735,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.031165244306184885,
+       "sigma": 0.03116524430719842,
        "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
       }
      ]
     },
     {
-     "value": 351.4757300630326,
-     "sigma": 0.6035571391213758,
+     "value": 351.47573006301945,
+     "sigma": 0.6338714020857125,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1416,7 +1408,7 @@
        "index": [
         0
        ],
-       "sigma": 0.5999806730955526,
+       "sigma": 0.5940056812997823,
        "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
       },
       {
@@ -1424,20 +1416,20 @@
        "index": [
         0
        ],
-       "sigma": 0.056632929378280975,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
+       "sigma": 0.21871299218692622,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.032219514929598486,
+       "sigma": 0.032219514930630404,
        "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
       }
      ]
     },
     {
-     "value": 351.49017105334,
-     "sigma": 0.623717170527645,
+     "value": 351.4901710533265,
+     "sigma": 0.6523601870827133,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1445,7 +1437,7 @@
        "index": [
         0
        ],
-       "sigma": 0.6202239302546462,
+       "sigma": 0.614047343138727,
        "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
       },
       {
@@ -1453,20 +1445,20 @@
        "index": [
         0
        ],
-       "sigma": 0.05633233441236801,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
+       "sigma": 0.21755211237452335,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.03331312339951398,
+       "sigma": 0.033313123400539886,
        "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
       }
      ]
     },
     {
-     "value": 351.50658938813103,
-     "sigma": 0.6451225560317971,
+     "value": 351.5065893881167,
+     "sigma": 0.6720910755736946,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1474,7 +1466,7 @@
        "index": [
         0
        ],
-       "sigma": 0.6417100792475581,
+       "sigma": 0.6353195192985556,
        "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
       },
       {
@@ -1482,20 +1474,20 @@
        "index": [
         0
        ],
-       "sigma": 0.05601817764791035,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
+       "sigma": 0.21633885770580052,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.03445936309739768,
+       "sigma": 0.03445936309835304,
        "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
       }
      ]
     },
     {
-     "value": 351.5255309027512,
-     "sigma": 0.6681943528559561,
+     "value": 351.52553090273614,
+     "sigma": 0.6934633928184456,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1503,7 +1495,7 @@
        "index": [
         0
        ],
-       "sigma": 0.6648612210290844,
+       "sigma": 0.6582401071824083,
        "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
       },
       {
@@ -1511,20 +1503,20 @@
        "index": [
         0
        ],
-       "sigma": 0.05568540949292925,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
+       "sigma": 0.21505372695799974,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.03567552811186401,
+       "sigma": 0.03567552811279305,
        "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
       }
      ]
     },
     {
-     "value": 351.5477789545308,
-     "sigma": 0.6935031609319048,
+     "value": 351.5477789545146,
+     "sigma": 0.7170222892430678,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1532,7 +1524,7 @@
        "index": [
         0
        ],
-       "sigma": 0.6902490703468724,
+       "sigma": 0.683375128036282,
        "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
       },
       {
@@ -1540,20 +1532,20 @@
        "index": [
         0
        ],
-       "sigma": 0.055327433955252185,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
+       "sigma": 0.21367124680314545,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.03698405231221164,
+       "sigma": 0.036984052313150564,
        "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
       }
      ]
     },
     {
-     "value": 351.5744830422874,
-     "sigma": 0.7218412810640272,
+     "value": 351.5744830422702,
+     "sigma": 0.7435292791570436,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1561,7 +1553,7 @@
        "index": [
         0
        ],
-       "sigma": 0.7186671776772398,
+       "sigma": 0.7115102296525996,
        "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
       },
       {
@@ -1569,20 +1561,20 @@
        "index": [
         0
        ],
-       "sigma": 0.054935459332279064,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
+       "sigma": 0.21215746421067258,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.0384143978145887,
+       "sigma": 0.03841439781554167,
        "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
       }
      ]
     },
     {
-     "value": 351.60738557705866,
-     "sigma": 0.7543469805398175,
+     "value": 351.60738557704025,
+     "sigma": 0.7740838252005174,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1590,7 +1582,7 @@
        "index": [
         0
        ],
-       "sigma": 0.7512553074451104,
+       "sigma": 0.7437738259521216,
        "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
       },
       {
@@ -1598,20 +1590,20 @@
        "index": [
         0
        ],
-       "sigma": 0.05449742628760517,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
+       "sigma": 0.2104658067433447,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.040006030988586676,
+       "sigma": 0.040006030989484784,
        "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
       }
      ]
     },
     {
-     "value": 351.6492423582232,
-     "sigma": 0.7927269230950045,
+     "value": 351.6492423582028,
+     "sigma": 0.8103413612102032,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1619,7 +1611,7 @@
        "index": [
         0
        ],
-       "sigma": 0.7897220694125648,
+       "sigma": 0.781857511266558,
        "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
       },
       {
@@ -1627,20 +1619,20 @@
        "index": [
         0
        ],
-       "sigma": 0.053996207188704716,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
+       "sigma": 0.20853012850689023,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.04181306859928528,
+       "sigma": 0.041813068600127144,
        "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
       }
      ]
     },
     {
-     "value": 351.70465532308776,
-     "sigma": 0.8396784834310228,
+     "value": 351.7046553230652,
+     "sigma": 0.8549280774885748,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1648,7 +1640,7 @@
        "index": [
         0
        ],
-       "sigma": 0.8367676207307204,
+       "sigma": 0.8284345528526754,
        "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
       },
       {
@@ -1656,20 +1648,20 @@
        "index": [
         0
        ],
-       "sigma": 0.05340646520098588,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
+       "sigma": 0.20625258015876333,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.04391150734614777,
+       "sigma": 0.043911507346896216,
        "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
       }
      ]
     },
     {
-     "value": 351.7818675535382,
-     "sigma": 0.8997567500232304,
+     "value": 351.78186755351237,
+     "sigma": 0.9122942090128381,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1677,7 +1669,7 @@
        "index": [
         0
        ],
-       "sigma": 0.896951489783281,
+       "sigma": 0.8880190723901542,
        "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
       },
       {
@@ -1685,20 +1677,20 @@
        "index": [
         0
        ],
-       "sigma": 0.052688892987448374,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
+       "sigma": 0.20348135911017237,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.04641015721841259,
+       "sigma": 0.04641015721907665,
        "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
       }
      ]
     },
     {
-     "value": 351.89708628243676,
-     "sigma": 0.9813449055042659,
+     "value": 351.89708628240606,
+     "sigma": 0.9906571348777427,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1706,7 +1698,7 @@
        "index": [
         0
        ],
-       "sigma": 0.9786648974809593,
+       "sigma": 0.9689187256373127,
        "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
       },
       {
@@ -1714,20 +1706,20 @@
        "index": [
         0
        ],
-       "sigma": 0.05177899454008089,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
+       "sigma": 0.19996738562867855,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.0494649504066898,
+       "sigma": 0.0494649504072511,
        "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
       }
      ]
     },
     {
-     "value": 352.0865940241249,
-     "sigma": 1.1017688417593143,
+     "value": 352.08659402408625,
+     "sigma": 1.1070549156075098,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1735,13 +1727,303 @@
        "index": [
         0
        ],
-       "sigma": 1.0992505196709519,
+       "sigma": 1.0883034789673014,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+      },
+      {
+       "param": "psat_f",
+       "index": [
+        0
+       ],
+       "sigma": 0.19527439359795493,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
+      },
+      {
+       "param": "group:ethanol_water_fit",
+       "index": [],
+       "sigma": 0.05328391180720772,
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
+      }
+     ]
+    },
+    {
+     "value": 352.448983041762,
+     "sigma": 1.3028519649379766,
+     "source": "FITTED",
+     "top_contributors": [
+      {
+       "param": "gE_delta",
+       "index": [
+        0
+       ],
+       "sigma": 1.2877279009321707,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+      },
+      {
+       "param": "psat_f",
+       "index": [
+        0
+       ],
+       "sigma": 0.18858265423333162,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
+      },
+      {
+       "param": "group:ethanol_water_fit",
+       "index": [],
+       "sigma": 0.058030128821190574,
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
+      }
+     ]
+    },
+    {
+     "value": 353.3504005893751,
+     "sigma": 1.6914173128604926,
+     "source": "FITTED",
+     "top_contributors": [
+      {
+       "param": "gE_delta",
+       "index": [
+        0
+       ],
+       "sigma": 1.6807095036186679,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+      },
+      {
+       "param": "psat_f",
+       "index": [
+        0
+       ],
+       "sigma": 0.17815318749030176,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
+      },
+      {
+       "param": "group:ethanol_water_fit",
+       "index": [],
+       "sigma": 0.06312819822791539,
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
+      }
+     ]
+    },
+    {
+     "value": 356.523809633226,
+     "sigma": 2.0733694794528432,
+     "source": "FITTED",
+     "top_contributors": [
+      {
+       "param": "gE_delta",
+       "index": [
+        0
+       ],
+       "sigma": 2.066581303785721,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+      },
+      {
+       "param": "psat_f",
+       "index": [
+        0
+       ],
+       "sigma": 0.1519513984398222,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
+      },
+      {
+       "param": "group:ethanol_water_fit",
+       "index": [],
+       "sigma": 0.06441406541395023,
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
+      }
+     ]
+    },
+    {
+     "value": 356.5240263181719,
+     "sigma": 2.0739758867807816,
+     "source": "FITTED",
+     "top_contributors": [
+      {
+       "param": "gE_delta",
+       "index": [
+        0
+       ],
+       "sigma": 2.0671897927118383,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+      },
+      {
+       "param": "psat_f",
+       "index": [
+        0
+       ],
+       "sigma": 0.1519396999804276,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
+      },
+      {
+       "param": "group:ethanol_water_fit",
+       "index": [],
+       "sigma": 0.06443503604025343,
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
+      }
+     ]
+    },
+    {
+     "value": 356.524905483544,
+     "sigma": 2.076206169903145,
+     "source": "FITTED",
+     "top_contributors": [
+      {
+       "param": "gE_delta",
+       "index": [
+        0
+       ],
+       "sigma": 2.069428338919578,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+      },
+      {
+       "param": "psat_f",
+       "index": [
+        0
+       ],
+       "sigma": 0.15188807341301033,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
+      },
+      {
+       "param": "group:ethanol_water_fit",
+       "index": [],
+       "sigma": 0.06451213765732826,
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
+      }
+     ]
+    },
+    {
+     "value": 356.52847211087646,
+     "sigma": 2.0843194824408733,
+     "source": "FITTED",
+     "top_contributors": [
+      {
+       "param": "gE_delta",
+       "index": [
+        0
+       ],
+       "sigma": 2.0775742739446734,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+      },
+      {
+       "param": "psat_f",
+       "index": [
+        0
+       ],
+       "sigma": 0.15166177508133297,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
+      },
+      {
+       "param": "group:ethanol_water_fit",
+       "index": [],
+       "sigma": 0.06479277170931276,
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
+      }
+     ]
+    },
+    {
+     "value": 356.5429339146124,
+     "sigma": 2.113412258013173,
+     "source": "FITTED",
+     "top_contributors": [
+      {
+       "param": "gE_delta",
+       "index": [
+        0
+       ],
+       "sigma": 2.1067934864156577,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+      },
+      {
+       "param": "psat_f",
+       "index": [
+        0
+       ],
+       "sigma": 0.1506763032773399,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
+      },
+      {
+       "param": "group:ethanol_water_fit",
+       "index": [],
+       "sigma": 0.06580260953835416,
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
+      }
+     ]
+    },
+    {
+     "value": 356.60144999416315,
+     "sigma": 2.21550378472581,
+     "source": "FITTED",
+     "top_contributors": [
+      {
+       "param": "gE_delta",
+       "index": [
+        0
+       ],
+       "sigma": 2.209344891037602,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+      },
+      {
+       "param": "psat_f",
+       "index": [
+        0
+       ],
+       "sigma": 0.14642256825659733,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
+      },
+      {
+       "param": "group:ethanol_water_fit",
+       "index": [],
+       "sigma": 0.0693866447149317,
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
+      }
+     ]
+    },
+    {
+     "value": 356.8361346369897,
+     "sigma": 2.558716658939097,
+     "source": "FITTED",
+     "top_contributors": [
+      {
+       "param": "gE_delta",
+       "index": [
+        0
+       ],
+       "sigma": 2.5539103743646536,
+       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
+      },
+      {
+       "param": "psat_f",
+       "index": [
+        0
+       ],
+       "sigma": 0.12845147517331756,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
+      },
+      {
+       "param": "group:ethanol_water_fit",
+       "index": [],
+       "sigma": 0.08171739155375769,
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
+      }
+     ]
+    },
+    {
+     "value": 357.74067326074083,
+     "sigma": 3.5715692729766237,
+     "source": "FITTED",
+     "top_contributors": [
+      {
+       "param": "gE_delta",
+       "index": [
+        0
+       ],
+       "sigma": 3.5686805499861305,
        "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.053283911806786335,
+       "sigma": 0.11864807006160986,
        "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
       },
       {
@@ -1749,14 +2031,14 @@
        "index": [
         0
        ],
-       "sigma": 0.05056380433311342,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
+       "sigma": 0.0586937079791337,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       }
      ]
     },
     {
-     "value": 352.44898304181606,
-     "sigma": 1.302960885919211,
+     "value": 360.6645994861039,
+     "sigma": 5.312626207353648,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1764,13 +2046,13 @@
        "index": [
         0
        ],
-       "sigma": 1.3006809145226115,
+       "sigma": 5.3072097160214415,
        "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
       },
       {
        "param": "group:ethanol_water_fit",
        "index": [],
-       "sigma": 0.058030128821167044,
+       "sigma": 0.17957249561202235,
        "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
       },
       {
@@ -1778,14 +2060,14 @@
        "index": [
         0
        ],
-       "sigma": 0.048831064091878755,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
+       "sigma": 0.12741777046604666,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       }
      ]
     },
     {
-     "value": 353.35040058946396,
-     "sigma": 1.6994933845337399,
+     "value": 366.24123746610195,
+     "sigma": 4.71585330830612,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1793,28 +2075,28 @@
        "index": [
         0
        ],
-       "sigma": 1.6976154454992962,
+       "sigma": 4.704635317008504,
        "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
-      },
-      {
-       "param": "group:ethanol_water_fit",
-       "index": [],
-       "sigma": 0.06312819822843893,
-       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
       },
       {
        "param": "psat_f",
        "index": [
         0
        ],
-       "sigma": 0.046130487196186204,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
+       "sigma": 0.260632312261368,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
+      },
+      {
+       "param": "group:ethanol_water_fit",
+       "index": [],
+       "sigma": 0.15464210403351078,
+       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
       }
      ]
     },
     {
-     "value": 356.52380963336213,
-     "sigma": 2.088866807725576,
+     "value": 370.9263504339244,
+     "sigma": 1.7141364141635396,
      "source": "FITTED",
      "top_contributors": [
       {
@@ -1822,324 +2104,36 @@
        "index": [
         0
        ],
-       "sigma": 2.0873686577600594,
+       "sigma": 1.7051943085253445,
        "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
-      },
-      {
-       "param": "group:ethanol_water_fit",
-       "index": [],
-       "sigma": 0.06441406541409737,
-       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
       },
       {
        "param": "psat_f",
        "index": [
         0
        ],
-       "sigma": 0.03934586935506893,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
-      }
-     ]
-    },
-    {
-     "value": 356.5240263183083,
-     "sigma": 2.0894816188121164,
-     "source": "FITTED",
-     "top_contributors": [
-      {
-       "param": "gE_delta",
-       "index": [
-        0
-       ],
-       "sigma": 2.087983267362407,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
-      },
-      {
-       "param": "group:ethanol_water_fit",
-       "index": [],
-       "sigma": 0.06443503604069975,
-       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
-      },
-      {
-       "param": "psat_f",
-       "index": [
-        0
-       ],
-       "sigma": 0.03934284018877085,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
-      }
-     ]
-    },
-    {
-     "value": 356.52490548368036,
-     "sigma": 2.0917433943334065,
-     "source": "FITTED",
-     "top_contributors": [
-      {
-       "param": "gE_delta",
-       "index": [
-        0
-       ],
-       "sigma": 2.0902443306874208,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
-      },
-      {
-       "param": "group:ethanol_water_fit",
-       "index": [],
-       "sigma": 0.06451213765777716,
-       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
-      },
-      {
-       "param": "psat_f",
-       "index": [
-        0
-       ],
-       "sigma": 0.039329472150054536,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
-      }
-     ]
-    },
-    {
-     "value": 356.52847211101385,
-     "sigma": 2.0999737483457794,
-     "source": "FITTED",
-     "top_contributors": [
-      {
-       "param": "gE_delta",
-       "index": [
-        0
-       ],
-       "sigma": 2.098472204147898,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
-      },
-      {
-       "param": "group:ethanol_water_fit",
-       "index": [],
-       "sigma": 0.06479277170982754,
-       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
-      },
-      {
-       "param": "psat_f",
-       "index": [
-        0
-       ],
-       "sigma": 0.03927087509410892,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
-      }
-     ]
-    },
-    {
-     "value": 356.54293391475284,
-     "sigma": 2.1294954983903036,
-     "source": "FITTED",
-     "top_contributors": [
-      {
-       "param": "gE_delta",
-       "index": [
-        0
-       ],
-       "sigma": 2.127985327206043,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
-      },
-      {
-       "param": "group:ethanol_water_fit",
-       "index": [],
-       "sigma": 0.06580260953902194,
-       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
-      },
-      {
-       "param": "psat_f",
-       "index": [
-        0
-       ],
-       "sigma": 0.039015699786354295,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
-      }
-     ]
-    },
-    {
-     "value": 356.6014499943135,
-     "sigma": 2.2331100540061755,
-     "source": "FITTED",
-     "top_contributors": [
-      {
-       "param": "gE_delta",
-       "index": [
-        0
-       ],
-       "sigma": 2.2315682772022507,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
-      },
-      {
-       "param": "group:ethanol_water_fit",
-       "index": [],
-       "sigma": 0.06938664471607289,
-       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
-      },
-      {
-       "param": "psat_f",
-       "index": [
-        0
-       ],
-       "sigma": 0.0379142495585563,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
-      }
-     ]
-    },
-    {
-     "value": 356.8361346371738,
-     "sigma": 2.581274877244272,
-     "source": "FITTED",
-     "top_contributors": [
-      {
-       "param": "gE_delta",
-       "index": [
-        0
-       ],
-       "sigma": 2.5795996801883607,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
-      },
-      {
-       "param": "group:ethanol_water_fit",
-       "index": [],
-       "sigma": 0.08171739155703082,
-       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
-      },
-      {
-       "param": "psat_f",
-       "index": [
-        0
-       ],
-       "sigma": 0.03326086506862916,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 159 to 514 K)"
-      }
-     ]
-    },
-    {
-     "value": 357.74067326102266,
-     "sigma": 3.6068296360248695,
-     "source": "FITTED",
-     "top_contributors": [
-      {
-       "param": "gE_delta",
-       "index": [
-        0
-       ],
-       "sigma": 3.604577238890944,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
-      },
-      {
-       "param": "group:ethanol_water_fit",
-       "index": [],
-       "sigma": 0.11864807006798624,
-       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
+       "sigma": 0.13850007750372262,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Ethanol reference EOS (Schroeder-JPCRD-2014), DIPPR-101 form (sigma = reference EOS uncertainty 1.0 % combined with the fit's RMS deviation from it, fitted 159 to 514 K)"
       },
       {
        "param": "psat_f",
        "index": [
         1
        ],
-       "sigma": 0.03970119785434476,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Water reference EOS (Wagner-JPCRD-2002), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 273 to 646 K)"
-      }
-     ]
-    },
-    {
-     "value": 360.66459948654807,
-     "sigma": 5.364283931040241,
-     "source": "FITTED",
-     "top_contributors": [
-      {
-       "param": "gE_delta",
-       "index": [
-        0
-       ],
-       "sigma": 5.360593943917636,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
-      },
-      {
-       "param": "group:ethanol_water_fit",
-       "index": [],
-       "sigma": 0.1795724956172847,
-       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
-      },
-      {
-       "param": "psat_f",
-       "index": [
-        1
-       ],
-       "sigma": 0.07528467025704148,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Water reference EOS (Wagner-JPCRD-2002), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 273 to 646 K)"
-      }
-     ]
-    },
-    {
-     "value": 366.2412374664819,
-     "sigma": 4.756055941186865,
-     "source": "FITTED",
-     "top_contributors": [
-      {
-       "param": "gE_delta",
-       "index": [
-        0
-       ],
-       "sigma": 4.751958361725674,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
-      },
-      {
-       "param": "group:ethanol_water_fit",
-       "index": [],
-       "sigma": 0.15464210402996093,
-       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
-      },
-      {
-       "param": "psat_f",
-       "index": [
-        1
-       ],
-       "sigma": 0.1018119006634732,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Water reference EOS (Wagner-JPCRD-2002), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 273 to 646 K)"
-      }
-     ]
-    },
-    {
-     "value": 370.9263504340429,
-     "sigma": 1.725456219351888,
-     "source": "FITTED",
-     "top_contributors": [
-      {
-       "param": "gE_delta",
-       "index": [
-        0
-       ],
-       "sigma": 1.722346538390166,
-       "ref": "model error calibrated on held-out studies; nested 2-sigma coverage 93%"
-      },
-      {
-       "param": "psat_f",
-       "index": [
-        1
-       ],
-       "sigma": 0.08082332997076418,
-       "ref": "Psat multiplier: Procsigma fit to the CoolProp Water reference EOS (Wagner-JPCRD-2002), DIPPR-101 form (sigma = RMS deviation of the fit from the reference EOS, 273 to 646 K)"
-      },
-      {
-       "param": "group:ethanol_water_fit",
-       "index": [],
-       "sigma": 0.05387392411041464,
-       "ref": "fit to 214 ThermoML VLE points, 12 studies (data/README files)"
+       "sigma": 0.09213859616688859,
+       "ref": "Psat multiplier: Procsigma fit to the CoolProp Water reference EOS (Wagner-JPCRD-2002), DIPPR-101 form (sigma = reference EOS uncertainty 0.2 % combined with the fit's RMS deviation from it, fitted 273 to 646 K)"
       }
      ]
     }
    ],
    "checks": {
-    "max_residual": 2.3803181647963356e-13,
-    "component_balance_kmol_h": 2.842170943040401e-14,
-    "energy_balance_kW": 5.115907697472721e-13,
+    "max_residual": 2.671640686457977e-13,
+    "component_balance_kmol_h": 2.2870594307278225e-14,
+    "energy_balance_kW": 2.2737367544323206e-13,
     "flows_positive": true
    },
    "domain_warnings": [],
-   "seconds": 8.5
+   "seconds": 11.4
   }
  },
  "compare": [
